@@ -158,6 +158,13 @@
     box-shadow: 0 0 0 .1em #000, 0 .25em .7em rgba(0,0,0,.55), inset 0 .12em 0 rgba(255,255,255,.3), inset 0 0 0 .2em rgba(255,211,106,.16), inset 0 0 1.3em rgba(0,0,12,.6); }
   .bar { border-radius: .35em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 .15em .25em rgba(0,0,0,.55); }
   .bar i { transition: width .35s ease; position: relative; box-shadow: inset 0 .16em 0 rgba(255,255,255,.4); }
+  .tpic { text-align: center; font-size: 2.6em; line-height: 1.1; margin: .1em 0 .1em; }
+  .tp { text-align: center; }
+  .tpdots { display: flex; justify-content: center; gap: .4em; margin: .7em 0 .2em; }
+  .tpdots i { width: .55em; height: .55em; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .tpdots i.on { background: var(--gold); }
+  .bar.lbl { position: relative; height: 1.2em; width: 10em; }
+  .bar.lbl b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 .45em; font-size: .74em; font-weight: 700; color: #fff; text-shadow: 0 1px 0 #000, 0 0 2px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .bar.hp i { background: linear-gradient(#ffb0b0, #e84545 55%, #a82020); }
   .bar.mp i { background: linear-gradient(#b4e4ff, #3f95e8 55%, #2160a8); }
   .bar.xp i { background: linear-gradient(#c4f8cb, #4ec862 55%, #2f9a44); }
@@ -178,7 +185,7 @@
     <canvas id="cv" width="240" height="176" aria-label="Tela do jogo"></canvas>
 
     <div id="hud" hidden>
-      <div class="win" id="hudL"><div id="hudName"></div><div class="bars"><div class="bar hp"><i id="hudHp"></i></div><div class="bar mp"><i id="hudMp"></i></div><div class="bar xp"><i id="hudXp"></i></div></div></div>
+      <div class="win" id="hudL"><div id="hudName"></div><div class="bars"><div class="bar hp lbl"><i id="hudHp"></i><b id="hudHpT"></b></div><div class="bar mp lbl"><i id="hudMp"></i><b id="hudMpT"></b></div><div class="bar xp lbl"><i id="hudXp"></i><b id="hudXpT"></b></div></div></div>
       <div id="hudR"><div class="win" id="goldBox" style="padding:.25em .6em;font-size:.78em"><span id="hudGold">0</span>&nbsp;G</div><button class="win" id="menuBtn" type="button">Menu</button></div>
     </div>
     <div id="toast" class="win" role="status"></div>
@@ -202,7 +209,7 @@
         <button class="btn" id="newBtn" type="button">Começar aventura</button>
         <button class="btn ghost" id="contBtn" type="button" hidden>Continuar</button>
         <button class="btn ghost" id="tutBtn" type="button">Como jogar</button>
-        <p class="note" style="margin:.7em 0 0">Setas ou WASD andam. Enter, Espaço ou Z conversam e confirmam. Esc abre o menu. Q recolhe o painel de missões. No celular, use os botões abaixo da tela.</p>
+        <p class="note" style="margin:.8em 0 0;text-align:center;letter-spacing:.04em">Feito por <b style="color:var(--gold)">Breno Carvalho</b></p>
       </div>
     </section>
 
@@ -600,7 +607,7 @@
   var NA = [
     { id: 'pantano', n: 'Pântano Esquecido', fl: 34, ob: 35, pt: 12, mu: 'forest', bg: ['#13200f', '#2f4a2a', '#2a3a22'],
       e: [['sapo', 'Sapo venenoso', 'slime', { g: '#a8d84a', G: '#4a6a1a', w: '#fff', k: '#1a2a08' }, 0, 'poison'], ['paria', 'Pária do brejo', 'goblin', { g: '#7a9a6a', G: '#3a5a3a', y: '#ffb84d', k: '#111', w: '#fff', c: '#4a3a2a' }, 0, 'steal']],
-      b: ['hidra', 'Hidra do Pântano', 'lobo', { g: '#5fb86a', G: '#2a6a3a', w: '#fff', r: '#ffe04d', k: '#0a1a0a' }, 7, 'fogo', 'poison', 0, 'Cada cabeça cortada nasce em dobro. Ssss... você não é o primeiro.', 'A Hidra afunda na lama e deixa uma escama reluzente.', ['Escama da Hidra', '+7 Defesa, +4 PV/turno', '#5fb86a', { def: 7, regen: 4 }]] },
+      b: ['hidra', 'Hidra do Pântano', 'lobo', { g: '#5fb86a', G: '#2a6a3a', w: '#fff', r: '#ffe04d', k: '#0a1a0a' }, 7, 'fogo', 'poison', 0, 'Cada cabeça cortada nasce em dobro. Ssss... você não é o primeiro.', 'A Hidra afunda na lama e deixa uma escama reluzente.', ['Escama da Hidra', '+7 Defesa, +4 de vida/turno', '#5fb86a', { def: 7, regen: 4 }]] },
     { id: 'deserto', n: 'Areias Rubras', fl: 32, ob: 33, pt: 1, mu: 'world', bg: ['#e8a860', '#f4d08a', '#d8b878'],
       e: [['escorpiao', 'Escorpião gigante', 'aranha', { k: '#8a3a1a', p: '#d86a2a', r: '#ffe04d' }, 0, 'poison'], ['mumia', 'Múmia errante', 'esqueleto', { b: '#d8cfa8', k: '#2a2010', r: '#5cffb8' }, 0, 'drain']],
       b: ['colossoareia', 'Colosso de Areia', 'esqueleto', { b: '#d8b060', k: '#3a2a10', r: '#ff7a2a' }, 6, 'gelo', 'stun', 0, 'Sou a duna que engole reinos inteiros. Vire areia comigo!', 'O Colosso desmorona em uma tempestade de areia, deixando um olho dourado.', ['Olho do Colosso', '+12 Ataque', '#ffb84d', { atk: 12 }]] },
@@ -615,7 +622,7 @@
       b: ['rainha', 'Rainha das Fadas', 'morcego', { p: '#ff9aff', P: '#8a2ab8', r: '#fff', w: '#fff' }, 9, 'fogo', 'poison', 1, 'Meu bosque é lindo, não é? Fique para sempre... como enfeite.', 'A Rainha se estilhaça em mil cristais e sua coroa cai.', ['Coroa de Cristal', '+9 Defesa, +5% crítico', '#ff9aff', { def: 9, crit: 0.05 }]] },
     { id: 'ceus', n: 'Reino das Nuvens', fl: 42, ob: 43, pt: 26, mu: 'world', bg: ['#5ab8ff', '#bfe4ff', '#eaf2ff'],
       e: [['harpiaceu', 'Harpia tempestuosa', 'morcego', { p: '#ffe04d', P: '#b88a1a', r: '#ff4d4d', w: '#fff' }, 5, 'drain', 1], ['nuvem', 'Nuvem viva', 'slime', { g: '#dfe8ff', G: '#7a8ac8', w: '#fff', k: '#2a2a5a' }, 6, 'stun', 0, 'raio']],
-      b: ['grifo', 'Grifo Tempestuoso', 'lobo', { g: '#f4e08a', G: '#a8782a', w: '#fff', r: '#ff4d4d', k: '#111' }, 7, 'gelo', 'stun', 1, 'O céu é meu reino! Caia, verme sem asas!', 'O Grifo despenca entre as nuvens e solta uma pena radiante.', ['Pena do Grifo', '+10 Ataque, +4 PM/turno', '#f4e08a', { atk: 10, mpr: 4 }]] },
+      b: ['grifo', 'Grifo Tempestuoso', 'lobo', { g: '#f4e08a', G: '#a8782a', w: '#fff', r: '#ff4d4d', k: '#111' }, 7, 'gelo', 'stun', 1, 'O céu é meu reino! Caia, verme sem asas!', 'O Grifo despenca entre as nuvens e solta uma pena radiante.', ['Pena do Grifo', '+10 Ataque, +4 de mana/turno', '#f4e08a', { atk: 10, mpr: 4 }]] },
     { id: 'cripta', n: 'Cripta dos Reis', fl: 28, ob: 29, pt: 7, mu: 'tower', bg: ['#0a0a14', '#2a2a3a', '#1a1a26'],
       e: [['guardareal', 'Guarda real morto', 'esqueleto', { b: '#b8b0d8', k: '#0a0a14', r: '#ffd24d' }, 0, 'stun'], ['espectro', 'Espectro real', 'morcego', { p: '#8affd8', P: '#1a6a5a', r: '#fff', w: '#fff' }, 5, 'drain', 1, 'fogo']],
       b: ['lich', 'Rei Lich', 'esqueleto', { b: '#d8e8ff', k: '#08081a', r: '#5cffb8' }, 6, 'fogo', 'poison', 0, 'Reinei por mil anos e reinarei por mais mil. Ajoelhe-se!', 'O Rei Lich desmorona, e sua coroa gélida rola pelo chão.', ['Coroa do Lich', '+12 Magia, +5 Defesa', '#5cffb8', { mag: 12, def: 5 }]] },
@@ -629,7 +636,7 @@
       e: [['serafim', 'Serafim caído', 'morcego', { p: '#ffd8a8', P: '#a8501a', r: '#ff2d2d', w: '#fff' }, 5, 'drain', 1], ['carrasco', 'Carrasco do Vazio', 'goblin', { g: '#5a3a8a', G: '#2a1a4a', y: '#ff2d5a', k: '#05020a', w: '#fff', c: '#1a0a2a' }, 0, 'stun']],
       b: ['arauto', 'Arauto do Vazio', 'esqueleto', { b: '#ffe0a8', k: '#1a0a05', r: '#ff2d2d' }, 6, 'raio', 'stun', 0, 'Nihilus dorme além deste portal. Ninguém acorda o Soberano!', 'O Arauto se desfaz em poeira dourada. O portão do trono se abre.', ['Cetro do Arauto', '+14 Ataque', '#ffe0a8', { atk: 14 }]] }
   ];
-  var FIN = ['nihil', 'Nihilus, Soberano do Vazio', 'nihil', 0, 0, '', 'poison', 0, 'Malakar era só um servo. Eu sou o fim de todas as luzes, ' + 'pequeno herói.', '', ['Coroa do Vazio', '+12 ATQ/MAG, +8 DEF, +4 PM, +5 PV/turno', '#b84aff', { atk: 12, mag: 12, def: 8, mpr: 4, regen: 5 }]];
+  var FIN = ['nihil', 'Nihilus, Soberano do Vazio', 'nihil', 0, 0, '', 'poison', 0, 'Malakar era só um servo. Eu sou o fim de todas as luzes, ' + 'pequeno herói.', '', ['Coroa do Vazio', '+12 Ataque/Magia, +8 Defesa, +4 de mana, +5 de vida/turno', '#b84aff', { atk: 12, mag: 12, def: 8, mpr: 4, regen: 5 }]];
   ART.nihil = { sc: 5, pal: { k: '#14081f', r: '#ff2d2d', w: '#fff', p: '#8a3aff' }, rows: ['..k........k..', '..kk......kk..', '...kkkkkkkk...', '..kkkkkkkkkk..', '..kkrrkkrrkk..', '..kkrrkkrrkk..', '..kkkkkkkkkk..', '...kkwkkwkk...', '.kkkkkkkkkkkk.', 'kkpkkkppkkkpkk', 'kkpkkkppkkkpkk', 'kk.kkkkkkkk.kk', '...kkkkkkkk...', '..kkk....kkk..'] };
   NA.forEach(function (a) { a.e.forEach(function (q) { rcol(q[0], q[2], q[3], q[4] || undefined); }); rcol(a.b[0], a.b[2], a.b[3], a.b[4]); });
   /* ================= NOVOS INIMIGOS E VISUAIS DE CHEFES ================= */
@@ -659,7 +666,7 @@
       skills: [{ n: 'Golpe Poderoso', lvl: 1, mp: 4, t: 'dmg', s: 'atk', p: 2.0 }, { n: 'Segundo Fôlego', lvl: 3, mp: 6, t: 'healpct', p: 0.4 }, { n: 'Fúria', lvl: 5, mp: 8, t: 'dmg', s: 'atk', p: 3.0 }, { n: 'Terremoto', lvl: 7, mp: 14, t: 'dmg', s: 'atk', p: 4.6 }, { n: 'Lâmina Celeste', lvl: 9, mp: 18, t: 'dmg', s: 'atk', p: 6.0 }, { n: 'Grito de Guerra', lvl: 11, mp: 10, t: 'buff' }, { n: 'Fim dos Tempos', lvl: 13, mp: 30, t: 'dmg', s: 'atk', p: 9.0 }]
     },
     mago: {
-      n: 'Mago', d: 'Frágil, mas com magias devastadoras e cura. Gasta muito PM.', base: { maxhp: 28, maxmp: 24, atk: 4, def: 3, mag: 10 },
+      n: 'Mago', d: 'Frágil, mas com magias devastadoras e cura. Gasta muita mana.', base: { maxhp: 28, maxmp: 24, atk: 4, def: 3, mag: 10 },
       grow: { maxhp: [4, 6], maxmp: [4, 6], atk: [0, 1], def: [0, 2], mag: [2, 3] }, crit: 0.06,
       pal: { body: '#5b4bd1', hair: '#e8e8f5', skin: '#f2c9a0', legs: '#2d2570' }, w: ['Cajado de galho', 'Cajado de carvalho', 'Cajado rúnico', 'Cajado lunar', 'Cajado da Aurora'],
       skills: [{ n: 'Bola de Fogo', lvl: 1, mp: 5, t: 'dmg', s: 'mag', p: 2.2, el: 'fogo' }, { n: 'Cura', lvl: 2, mp: 6, t: 'heal', p: 2.2 }, { n: 'Raio', lvl: 4, mp: 9, t: 'dmg', s: 'mag', p: 3.4, el: 'raio' }, { n: 'Nova Estelar', lvl: 7, mp: 16, t: 'dmg', s: 'mag', p: 5.2 }, { n: 'Meteoro', lvl: 9, mp: 22, t: 'dmg', s: 'mag', p: 7.0, el: 'fogo' }, { n: 'Cura Maior', lvl: 11, mp: 16, t: 'heal', p: 4.5 }, { n: 'Ruptura Arcana', lvl: 13, mp: 36, t: 'dmg', s: 'mag', p: 10 }]
@@ -696,14 +703,14 @@
     boss: { crown: 1, n: 'Rei Gosma', hp: 240, atk: 27, def: 6, xp: 220, gold: 250, spr: 'bslime', boss: 1 }
   };
   var ITEMS = {
-    potion: { n: 'Poção', d: 'Recupera 40 PV', price: 15, hp: 40 },
-    super: { n: 'Super Poção', d: 'Recupera 120 PV', price: 50, hp: 120 },
-    ether2: { n: 'Éter Maior', d: 'Recupera 60 PM', price: 70, mp: 60 },
+    potion: { n: 'Poção', d: 'Recupera 40 de vida', price: 15, hp: 40 },
+    super: { n: 'Super Poção', d: 'Recupera 120 de vida', price: 50, hp: 120 },
+    ether2: { n: 'Éter Maior', d: 'Recupera 60 de mana', price: 70, mp: 60 },
     antidote: { n: 'Antídoto', d: 'Cura veneno', price: 12 },
     erva: { n: 'Erva Luminosa', d: 'Item de missão', price: 0 },
-    ether: { n: 'Éter', d: 'Recupera 20 PM', price: 25, mp: 20 },
+    ether: { n: 'Éter', d: 'Recupera 20 de mana', price: 25, mp: 20 },
     bomb: { n: 'Bomba', d: 'Causa dano forte ao inimigo', price: 30 },
-    elixir: { n: 'Elixir da Aurora', d: 'Recupera todo o PV', price: 0, hp: 9999 }
+    elixir: { n: 'Elixir da Aurora', d: 'Recupera toda a vida', price: 0, hp: 9999 }
   };
 
   /* ================= MAPAS ================= */
@@ -817,7 +824,7 @@
   var SHN = [['Tobias', 'Loja do Tobias'], ['Hana', 'Mercado do Arvoredo'], ['Orik', 'Feira de Musgo'], ['Mira', 'Empório da Mira'], ['Dorn', 'Arsenal do Cume'], ['Selene', 'Bazar do Refúgio']];
   var LOOK = { skin: ['#f9dcc0', '#f2c9a0', '#d9a273', '#b57a4d', '#8a5632', '#5e3a22'], hair: ['#2b2b2b', '#6b3a1d', '#c9a227', '#c0392b', '#e8e8f5', '#3a6ad0', '#7a3fd0'], body: ['#c0392b', '#5b4bd1', '#2f7d5b', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8'], legs: ['#c0392b', '#5b4bd1', '#2f7d5b', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8', '#4a2c1a', '#2d2570', '#1f3d33', '#6b2a4a', '#5a5a60'] };
   var STY = ['Curto', 'Longo', 'Espetado', 'Careca'], MT = 'main', MF = '';
-  function heroPal() { var p = CLS[H.cls].pal, c = H.cu || {}, o = cosOn('traje'); return { body: o ? o.body : c.body || p.body, hair: c.hair || p.hair, skin: c.skin || p.skin, legs: o ? o.legs : c.legs || p.legs, hs: c.hs | 0, o: o, cls: H.cls, mn: cosOn('mana') }; }
+  function heroPal() { var p = CLS[H.cls].pal, c = H.cu || {}, o = cosOn('traje'); return { body: o ? o.body : c.body || p.body, hair: c.hair || p.hair, skin: c.skin || p.skin, legs: o ? o.legs : c.legs || p.legs, hs: c.hs | 0, o: o, cls: H.cls, mn: cosOn('mana'), hd: c.hd || '' }; }
   function hairX(r, p) { if (p.hs === 1) { r(p.hair, 2, 4, 2, 5); r(p.hair, 9, 4, 2, 5); } else if (p.hs === 2) { r(p.hair, 4, -1, 2, 1); r(p.hair, 7, -2, 2, 2); } else if (p.hs === 3) r(p.skin, 3, 0, 7, 5); }
   function drawPv(c2) { var og = g; g = c2.getContext('2d'); g.clearRect(0, 0, 20, 24); drawChar(2, 8, 'down', heroPal(), 0, false, H.aLv); g = og; }
   function town(id, name, fill, mus, rf, ic, w, e, seed) {
@@ -854,7 +861,7 @@
     if (H.bLv < bc) { var bp = BOWPR[H.bLv]; row(BOWN[H.bLv + 1], 'arco, poder ' + BOWP[H.bLv + 1], bp + ' G', function () { buyX(bp, function () { H.bLv++; toast('Novo arco equipado!'); }, 'b'); }).dataset.k = 'b'; }
     else row(BOWN[H.bLv], 'arco equipado', '—', function () {}, true);
     if (H.bLv) ['arrow', 'farrow', 'rarrow'].forEach(function (k) { if (k === 'arrow' || t >= 1) row(ITEMS[k].n + ' (' + H.inv[k] + ')', ITEMS[k].d, ITEMS[k].price + ' G', function () { buyX(ITEMS[k].price, function () { H.inv[k] += 10; }, k); }).dataset.k = k; });
-    SPELLS.forEach(function (s) { if (!H.sp[s.id] && t >= s.tier) row('Tomo: ' + s.n, 'magia, ' + s.mp + ' PM', s.price + ' G', function () { buyX(s.price, function () { H.sp[s.id] = 1; toast('Magia aprendida: ' + s.n); }, 's' + s.id); }).dataset.k = 's' + s.id; });
+    SPELLS.forEach(function (s) { if (!H.sp[s.id] && t >= s.tier) row('Tomo: ' + s.n, 'magia, ' + s.mp + ' de mana', s.price + ' G', function () { buyX(s.price, function () { H.sp[s.id] = 1; toast('Magia aprendida: ' + s.n); }, 's' + s.id); }).dataset.k = 's' + s.id; });
   }
   function renderLook(box) {
     var h = document.createElement('h2'); h.id = 'menuH'; h.textContent = 'Aparência'; box.appendChild(h);
@@ -867,6 +874,9 @@
         b.addEventListener('click', function () { H.cu[c[1]] = col; SFX.ok(); MF = b.dataset.f; renderMenu(); }); w.appendChild(b);
       });
     });
+    var HDN = { mago: 'Cor do chapéu', guerreiro: 'Cor da faixa', ladino: 'Cor do capuz' }, HDC = ['#3a2a90', '#c0392b', '#2a4a34', '#2d2570', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8', '#6b4423', '#5b4bd1', '#2f7d5b', '#14141c', '#ffffff'];
+    if (HDN[H.cls]) { var wh = sec(HDN[H.cls]), cur = heroPal().hd || (heroPal().o ? heroPal().o.gear : GEAR[H.cls].hd);
+      HDC.forEach(function (col, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = col; b.setAttribute('aria-label', HDN[H.cls] + ' ' + (i + 1)); b.setAttribute('aria-pressed', cur === col ? 'true' : 'false'); b.dataset.f = 'hd' + i; b.addEventListener('click', function () { H.cu.hd = col; SFX.ok(); MF = b.dataset.f; renderMenu(); }); wh.appendChild(b); }); }
     var w2 = sec('Estilo do cabelo');
     STY.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw t'; b.textContent = s; b.setAttribute('aria-pressed', heroPal().hs === i ? 'true' : 'false'); b.dataset.f = 'hs' + i; b.addEventListener('click', function () { H.cu.hs = i; SFX.ok(); MF = b.dataset.f; renderMenu(); }); w2.appendChild(b); });
     H.ow = H.ow || {};
@@ -1192,7 +1202,7 @@
       { id: 'ruan', map: 'vila', name: 'Guarda Ruan', x: 18, y: 7, pal: { body: '#5a6a7a', hair: '#3a2a1a', skin: '#e8b88a', legs: '#2a3a4a' }, wander: 0, dir: 'left', talk: function () {
         if (H.lvl < 3) say([{ n: 'Ruan', t: 'Os campos a leste têm gosmas, lobos e morcegos. Treine até o nível 3 antes de pensar na caverna.' }]);
         else say([{ n: 'Ruan', t: 'Você parece forte, ' + H.name + '. A trilha segue para o norte, depois da ponte sobre o lago.' }]); } },
-      { id: 'teo', map: 'vila', name: 'Teo', x: 12, y: 12, pal: { body: '#e0a030', hair: '#2a1a0a', skin: '#f2c9a0', legs: '#5a3a1a' }, wander: 3, talk: function () { say([{ n: 'Teo', t: 'Quando eu crescer, vou ser um herói que nem você!' }, { n: 'Teo', t: 'Dica: mago sem PM é só um sujeito de camisola. Compre éter!' }]); } },
+      { id: 'teo', map: 'vila', name: 'Teo', x: 12, y: 12, pal: { body: '#e0a030', hair: '#2a1a0a', skin: '#f2c9a0', legs: '#5a3a1a' }, wander: 3, talk: function () { say([{ n: 'Teo', t: 'Quando eu crescer, vou ser um herói que nem você!' }, { n: 'Teo', t: 'Dica: mago sem mana é só um sujeito de camisola. Compre éter!' }]); } },
       { id: 'dara', map: 'campo', name: 'Caçadora Dara', x: 22, y: 12, pal: { body: '#3a7a4a', hair: '#8a3a1a', skin: '#e8b88a', legs: '#2a4a2a' }, wander: 0, dir: 'left', talk: function () {
         say([{ n: 'Dara', t: 'Já enfrentei o Rei Gosma de longe. Quando ele se enche de ar, vem um golpe terrível.' }, { n: 'Dara', t: 'Escolha Defender nessa hora e o dano cai pela metade.' }]); } }
     ];
@@ -1298,7 +1308,7 @@
     say([{ n: 'Estalajadeira', t: 'Quer descansar? Uma noite custa ' + cost + ' de ouro e você acorda novinho em folha. Seu ouro: ' + H.gold + '.' }], null, [
       { t: 'Descansar', fn: function () {
         if (H.gold < cost) { SFX.no(); say([{ n: 'Estalajadeira', t: 'Ah, parece que faltou ouro. Volte quando tiver.' }]); return; }
-        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: 'Estalajadeira', t: 'Bom dia! PV e PM totalmente restaurados. Seu progresso foi salvo.' }]); });
+        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: 'Estalajadeira', t: 'Bom dia! Vida e mana totalmente restauradas. Seu progresso foi salvo.' }]); });
       } }, { t: 'Marcar retorno', fn: function () { F.sp = { map: U.map, x: spot[0], y: spot[1] }; SFX.heal(); saveGame(); say([{ n: 'Estalajadeira', t: 'Pronto! Se você cair em batalha, acordará aqui: ' + MAPS[U.map].name + '.' }]); } }, { t: 'Agora não' }]);
   }
   function openChest(m, x, y) {
@@ -1357,7 +1367,7 @@
     if (MT === 'look') return renderLook(box); if (MT === 'pts') return renderPts(box); if (MT === 'rel') return renderRel(box);
     var h = document.createElement('h2'); h.id = 'menuH'; h.textContent = H.name + ' · ' + CLS[H.cls].n + ' nv ' + H.lvl; box.appendChild(h);
     var st = document.createElement('div'); st.className = 'grid2';
-    [['PV', H.hp + ' / ' + H.maxhp], ['PM', H.mp + ' / ' + H.maxmp], ['Ataque', Math.floor(atkT())], ['Defesa', Math.floor(defT())], ['Magia', Math.floor(magT())], ['XP', H.xp + ' / ' + need(H.lvl)], ['Ouro', H.gold + ' G'], ['Vitórias', H.kills]].forEach(function (p) {
+    [['Vida', H.hp + ' / ' + H.maxhp], ['Mana', H.mp + ' / ' + H.maxmp], ['Ataque', Math.floor(atkT())], ['Defesa', Math.floor(defT())], ['Magia', Math.floor(magT())], ['XP', H.xp + ' / ' + need(H.lvl)], ['Ouro', H.gold + ' G'], ['Vitórias', H.kills]].forEach(function (p) {
       var a = document.createElement('span'); a.textContent = p[0]; var b = document.createElement('span'); b.textContent = p[1]; st.appendChild(a); st.appendChild(b);
     });
     box.appendChild(st);
@@ -1371,8 +1381,8 @@
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.disabled = H.inv[k] <= 0;
       var l = document.createElement('span'); l.textContent = ITEMS[k].n + ' ×' + H.inv[k]; var r = document.createElement('span'); r.className = 'r'; r.textContent = ITEMS[k].d; b.appendChild(l); b.appendChild(r);
       b.addEventListener('click', function () {
-        var I = ITEMS[k]; if (I.hp) { if (H.hp >= H.maxhp) { toast('PV já está cheio'); return; } H.inv[k]--; H.hp = Math.min(H.maxhp, H.hp + I.hp); SFX.heal(); }
-        else if (I.mp) { if (H.mp >= H.maxmp) { toast('PM já está cheio'); return; } H.inv[k]--; H.mp = Math.min(H.maxmp, H.mp + I.mp); SFX.heal(); }
+        var I = ITEMS[k]; if (I.hp) { if (H.hp >= H.maxhp) { toast('A vida já está cheia'); return; } H.inv[k]--; H.hp = Math.min(H.maxhp, H.hp + I.hp); SFX.heal(); }
+        else if (I.mp) { if (H.mp >= H.maxmp) { toast('A mana já está cheia'); return; } H.inv[k]--; H.mp = Math.min(H.maxmp, H.mp + I.mp); SFX.heal(); }
         renderMenu(); var f = $('menuBox').querySelector('.opt:not(:disabled)'); if (f) f.focus({ preventScroll: true });
       });
       box.appendChild(b);
@@ -1407,11 +1417,11 @@
 
   /* ================= RELÍQUIAS E DROPS DE CHEFES ================= */
   var RELICS = {
-    gosma: { n: 'Núcleo Gelatinoso', d: 'Recupera 4 PV por turno', c: '#a566f0', regen: 4 },
+    gosma: { n: 'Núcleo Gelatinoso', d: 'Recupera 4 de vida por turno', c: '#a566f0', regen: 4 },
     ent: { n: 'Semente do Ent', d: '+7 Defesa', c: '#7be08a', def: 7 },
     guard: { n: 'Coração de Pedra', d: '+9 Ataque', c: '#9ab0c8', atk: 9 },
     dragao: { n: 'Presa de Gelo', d: '+10 Magia, +6% crítico', c: '#7fd0ff', mag: 10, crit: 0.06 },
-    malakar: { n: 'Coroa de Malakar', d: '+8 ATQ/MAG, +5 DEF, +3 PM/turno', c: '#ff2d5a', atk: 8, mag: 8, def: 5, mpr: 3 }
+    malakar: { n: 'Coroa de Malakar', d: '+8 Ataque/Magia, +5 Defesa, +3 de mana/turno', c: '#ff2d5a', atk: 8, mag: 8, def: 5, mpr: 3 }
   };
   var DROPS = {
     boss: [['r', 'gosma'], ['i', 'super', 1, 0.8], ['i', 'bomb', 2, 0.6], ['i', 'elixir', 1, 0.15]],
@@ -1495,9 +1505,9 @@
       dr: [['i', 'potion', 3, 1], ['i', 'bomb', 2, 0.6], ['i', 'ether', 1, 0.5]] },
     { q: ['ogro', 'Ogro das Colinas', 0, 0, 0, 'raio', 'stun', 0, 'Ogro com fome! Você parece pequeno... e crocante!', 'O Ogro desaba como uma árvore cortada. A trilha para a Floresta Sombria, a leste, está aberta.', ['Clava do Ogro', '+6 Ataque, +2 Defesa', '#8aa05a', { atk: 6, def: 2 }]], st: [430, 36, 8, 340, 260], lv: 9, map: 'colinas', o: 'x2', at: 'b2',
       dr: [['i', 'super', 1, 1], ['i', 'ether', 2, 0.7], ['i', 'bomb', 3, 0.5]] },
-    { q: ['verme', 'Grande Verme', 0, 0, 0, 'gelo', 'poison', 0, 'GRRRHHH... O chão treme e uma bocarra cheia de dentes rasga a rocha!', 'O Grande Verme se enterra para sempre. O túnel para as Ruínas Esquecidas está livre.', ['Couro do Verme', '+8 Defesa, +3 PV/turno', '#c87a8a', { def: 8, regen: 3 }]], st: [650, 50, 16, 520, 380], lv: 14, map: 'minas', o: 'x3', at: 'b3',
+    { q: ['verme', 'Grande Verme', 0, 0, 0, 'gelo', 'poison', 0, 'GRRRHHH... O chão treme e uma bocarra cheia de dentes rasga a rocha!', 'O Grande Verme se enterra para sempre. O túnel para as Ruínas Esquecidas está livre.', ['Couro do Verme', '+8 Defesa, +3 de vida/turno', '#c87a8a', { def: 8, regen: 3 }]], st: [650, 50, 16, 520, 380], lv: 14, map: 'minas', o: 'x3', at: 'b3',
       dr: [['i', 'super', 2, 1], ['i', 'ether2', 1, 0.7], ['i', 'antidote', 3, 0.8]] },
-    { q: ['sentinela', 'Sentinela da Sombra', 0, 0, 0, 'raio', 'stun', 0, 'Sou a última muralha de Malakar. Os Portões da Sombra não se abrem para os vivos.', 'A armadura vazia da Sentinela desaba. Os portões rangem e se abrem: a Torre da Sombra espera.', ['Elmo Sombrio', '+6 DEF, +6 MAG, +3% crítico', '#ff3a5a', { def: 6, mag: 6, crit: 0.03 }]], st: [1250, 80, 20, 1100, 800], lv: 21, map: 'portoes', o: 'x4', at: 'b5',
+    { q: ['sentinela', 'Sentinela da Sombra', 0, 0, 0, 'raio', 'stun', 0, 'Sou a última muralha de Malakar. Os Portões da Sombra não se abrem para os vivos.', 'A armadura vazia da Sentinela desaba. Os portões rangem e se abrem: a Torre da Sombra espera.', ['Elmo Sombrio', '+6 Defesa, +6 Magia, +3% crítico', '#ff3a5a', { def: 6, mag: 6, crit: 0.03 }]], st: [1250, 80, 20, 1100, 800], lv: 21, map: 'portoes', o: 'x4', at: 'b5',
       dr: [['i', 'super', 3, 1], ['i', 'ether2', 2, 0.8], ['i', 'elixir', 1, 0.35]] }
   ];
   function bIdx(f) { for (var i = 0; i < BOSSES.length; i++) if (BOSSES[i].f === f) return i; return BOSSES.length; }
@@ -1636,7 +1646,7 @@
   /* equipamento de cada classe, no mapa: mago (chapéu, túnica, cajado), guerreiro (faixa, espada, escudo), ladino (capuz, máscara, adagas) */
   function classGear(rc, p, dir, bob, al) {
     var G = GEAR[p.cls]; if (!G) return;
-    var hd = p.o ? p.o.gear : G.hd, dk = shade(hd, -0.3), up = dir === 'up', L = dir === 'left', Rt = dir === 'right', i;
+    var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3), up = dir === 'up', L = dir === 'left', Rt = dir === 'right', i;
     if (p.cls === 'mago') {
       rc(shade(p.body, -0.12), 3, 12 + bob, 10, 2); rc(G.tr, 3, 13 + bob, 10, 1);
       var sx = L ? 1 : 14; rc('#6b4423', sx, 3 + bob, 1, 12);
@@ -1665,7 +1675,7 @@
   }
   /* equipamento da classe visto de costas, na batalha (grade de 13 de largura) */
   function classGearBack(r, p, al) {
-    var G = GEAR[p.cls]; if (!G) return; var hd = p.o ? p.o.gear : G.hd, dk = shade(hd, -0.3);
+    var G = GEAR[p.cls]; if (!G) return; var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3);
     if (p.cls === 'mago') { r(shade(p.body, -0.12), 2, 12, 9, 3); r(G.tr, 2, 14, 9, 1); r(hd, 0, 0, 13, 2); r(dk, 1, 1, 11, 1); r(hd, 3, -2, 7, 2); r(G.tr, 3, -1, 7, 1); r(hd, 4, -4, 5, 2); r(hd, 5, -6, 3, 2); r(hd, 7, -7, 3, 1); r(hd, 9, -8, 2, 1); }
     else if (p.cls === 'guerreiro') { if (al < 2) { r(hd, 3, 2, 7, 1); r(hd, 5, 3, 1, 3); r(hd, 7, 3, 1, 2); } r(G.sh, 3, 7, 7, 6); r(G.tr, 3, 7, 7, 1); r(shade(G.sh, -0.3), 3, 12, 7, 1); r(G.tr, 6, 9, 1, 2); r(G.tr, 5, 10, 3, 1); }
     else { if (al < 2) { r(hd, 2, -1, 9, 8); r(dk, 6, 0, 1, 6); } r(dk, 2, 6, 9, 5); r(hd, 2, 6, 9, 1); r('#5a3a1c', 2, 10, 9, 1); }
@@ -1877,7 +1887,7 @@
     H.poison = 0; H.stun = 0; SFX.enc(); MU.set(null);
     fadeTo(function () {
       scene = 'battle'; $('hud').hidden = true; $('battleUi').hidden = false; MU.set(boss ? 'boss' : 'battle');
-      blog(boss ? 'Você enfrenta ' + def.n + '!' : 'Um(a) ' + def.n + ' apareceu!'); if (!F.tipB) { F.tipB = 1; blog('Dica: Habilidades gastam PM. Defender reduz o dano à metade.'); } renderBattle();
+      blog(boss ? 'Você enfrenta ' + def.n + '!' : 'Um(a) ' + def.n + ' apareceu!'); if (!F.tipB) { F.tipB = 1; blog('Dica: Habilidades gastam mana. Defender reduz o dano à metade.'); } renderBattle();
       B.intro = { t: 0, d: boss ? 2.1 : 1.35 }; SFX.intro(); later(B.intro.d * 1000, function () { B.intro = null; B.busy = false; renderBattle(); });
     }, null, 'white');
   }
@@ -1886,7 +1896,7 @@
     var st = $('bstat'); st.innerHTML = '';
     function line(a, b) { var r = document.createElement('div'); r.className = 'row'; var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b; r.appendChild(x); r.appendChild(y); st.appendChild(r); }
     function bar(cls, f) { var d = document.createElement('div'); d.className = 'bar ' + cls; var i = document.createElement('i'); i.style.width = Math.round(clamp(f, 0, 1) * 100) + '%'; d.appendChild(i); st.appendChild(d); }
-    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nv ' + H.lvl); line('PV', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('PM', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
+    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nível ' + H.lvl); line('Vida', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('Mana', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
     line(B.name + (B.poison > 0 ? ' ☠' : ''), ''); bar('hp', B.hp / B.maxhp);
     var c = $('bcmd'); c.innerHTML = ''; c.className = 'win';
     function opt(label, right, fn, dis, wide) {
@@ -1900,7 +1910,7 @@
     }
     if (B.sub === 'skills') {
       c.className = 'win list';
-      mySkills().forEach(function (s) { opt(s.n, s.mp + ' PM', function () { useSkill(s); }, B.busy || H.mp < s.mp, true); });
+      mySkills().forEach(function (s) { opt(s.n, s.mp + ' de mana', function () { useSkill(s); }, B.busy || H.mp < s.mp, true); });
       opt('Voltar', '', function () { B.sub = null; renderBattle(); }, false, true);
     } else if (B.sub === 'bow') {
       c.className = 'win list';
@@ -1943,7 +1953,7 @@
     renderBattle();
   }
   function heroDefend() {
-    B.busy = true; B.defend = true; H.mp = Math.min(H.maxmp, H.mp + 2); SFX.guard(); addFx('ring', { x: 46, y: 80, r0: 6, r1: 24, c: '#7ec8ff', w: 3, d: 0.4 }); blog(H.name + ' se protege e respira fundo (+2 PM).'); afterAction();
+    B.busy = true; B.defend = true; H.mp = Math.min(H.maxmp, H.mp + 2); SFX.guard(); addFx('ring', { x: 46, y: 80, r0: 6, r1: 24, c: '#7ec8ff', w: 3, d: 0.4 }); blog(H.name + ' se protege e respira fundo (+2 de mana).'); afterAction();
   }
   function heroRun() {
     if (B.boss) { blog('Não dá para fugir do chefe!'); SFX.no(); return; }
@@ -1958,20 +1968,20 @@
       var r, n;
       if (s.t === 'dmg') { r = s.s === 'mag' ? magDmg(s.p, s.el) : physDmg(s.p, s.crit); hurtEnemy(r, s.s === 'mag' ? 'magic' : null); blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano' + (r.crit ? ' (crítico!)' : '') + (r.weak ? ' Fraqueza!' : '') + '.'); }
       else if (s.t === 'heal' || s.t === 'healpct') {
-        n = s.t === 'heal' ? Math.round(magT() * s.p + 10) : Math.round(H.maxhp * s.p); n = Math.min(n, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog(H.name + ' usa ' + s.n + ' e recupera ' + n + ' PV.');
+        n = s.t === 'heal' ? Math.round(magT() * s.p + 10) : Math.round(H.maxhp * s.p); n = Math.min(n, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog(H.name + ' usa ' + s.n + ' e recupera ' + n + ' de vida.');
       } else if (s.t === 'poison') { r = physDmg(s.p); hurtEnemy(r); B.poison = 3; B.pdmg = 4 + H.lvl; blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano e o inimigo foi envenenado.'); }
       else if (s.t === 'multi') {
         var tot = 0, i; for (i = 0; i < s.hits; i++) { r = physDmg(s.p); tot += r.d; (function (rr, k) { later(k * 140, function () { if (B.hp > 0) hurtEnemy(rr); }); })(r, i); }
         blog(H.name + ' usa ' + s.n + '! ' + s.hits + ' golpes, ' + tot + ' de dano no total.'); later(s.hits * 140 + 120, afterAction); return;
-      } else if (s.t === 'buff') { B.buff = 4; SFX.heal(); pop('ATQ+', 40, 78, '#ffd36a'); blog(H.name + ' ruge! Ataque aumentado por 4 turnos.');
+      } else if (s.t === 'buff') { B.buff = 4; SFX.heal(); pop('Ataque+', 40, 78, '#ffd36a'); blog(H.name + ' ruge! Ataque aumentado por 4 turnos.');
       } else if (s.t === 'exec') { r = physDmg(s.p); if (B.hp < B.maxhp * 0.4) { r.d = Math.round(r.d * 1.6); } hurtEnemy(r); blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano.'); }
       afterAction();
     });
   }
   function useItem(k) {
     if (H.inv[k] <= 0) return; H.inv[k]--; B.sub = null; B.busy = true; renderBattle();
-    if (ITEMS[k].hp) { var n = Math.min(ITEMS[k].hp, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + n + ' PV.'); afterAction(); }
-    else if (ITEMS[k].mp) { var m = Math.min(ITEMS[k].mp, H.maxmp - H.mp); H.mp += m; SFX.heal(); pop('+' + m + ' PM', 40, 78, '#5cb8ff'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + m + ' PM.'); afterAction(); }
+    if (ITEMS[k].hp) { var n = Math.min(ITEMS[k].hp, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + n + ' de vida.'); afterAction(); }
+    else if (ITEMS[k].mp) { var m = Math.min(ITEMS[k].mp, H.maxmp - H.mp); H.mp += m; SFX.heal(); pop('+' + m + ' de mana', 40, 78, '#5cb8ff'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + m + ' de mana.'); afterAction(); }
     else if (k === 'antidote') { H.poison = 0; SFX.heal(); blog('Você usa um Antídoto e o veneno some.'); afterAction(); }
     else { heroAnim('cast', 0.6); var e2 = ePos(); proj(54, 66, e2.x - 10, e2.y, '#333', 4, 0.2, 0.3, function () { blast(e2, '#ff8a3a', 2); SFX.boom(); }); later(520, function () { var d = Math.round((22 + H.lvl * 4 + irnd(0, 6)) * (B.def.weak === 'fogo' ? 1.5 : 1)); hurtEnemy({ d: d, crit: false }, 'magic'); blog('A Bomba explode! ' + d + ' de dano.'); afterAction(); }); }
   }
@@ -2032,7 +2042,7 @@
       H.xp -= need(H.lvl); H.lvl++; var gr = CLS[H.cls].grow, up = {};
       ['maxhp', 'maxmp', 'atk', 'def', 'mag'].forEach(function (k) { up[k] = irnd(gr[k][0], gr[k][1]); H[k] += up[k]; });
       H.hp = Math.min(H.maxhp, H.hp + up.maxhp); H.mp = Math.min(H.maxmp, H.mp + up.maxmp);
-      msg.push('Nível ' + H.lvl + '! PV+' + up.maxhp + ' PM+' + up.maxmp + ' ATQ+' + up.atk + ' DEF+' + up.def + ' MAG+' + up.mag);
+      msg.push('Nível ' + H.lvl + '! Vida +' + up.maxhp + ' · Mana +' + up.maxmp + ' · Ataque +' + up.atk + ' · Defesa +' + up.def + ' · Magia +' + up.mag);
       H.pts = (H.pts || 0) + 3; msg.push('+3 pontos de atributo!');
       CLS[H.cls].skills.forEach(function (s) { if (s.lvl === H.lvl) msg.push('Nova habilidade: ' + s.n + '!'); });
       later(300, SFX.lvl);
@@ -2399,9 +2409,10 @@
   }
   function updateHud() {
     if (!H || $('hud').hidden) return;
-    var s = H.name + ' · Nv ' + H.lvl + '|' + H.hp + '|' + H.maxhp + '|' + H.mp + '|' + H.maxmp + '|' + H.xp + '|' + H.gold;
+    var s = H.name + ' · Nível ' + H.lvl + '|' + H.hp + '|' + H.maxhp + '|' + H.mp + '|' + H.maxmp + '|' + H.xp + '|' + H.gold;
     if (s === hudCache) return; hudCache = s;
-    $('hudName').textContent = H.name + ' · Nv ' + H.lvl;
+    $('hudName').textContent = H.name + ' · Nível ' + H.lvl;
+    $('hudHpT').innerHTML = '<span>Vida</span><span>' + H.hp + ' / ' + H.maxhp + '</span>'; $('hudMpT').innerHTML = '<span>Mana</span><span>' + H.mp + ' / ' + H.maxmp + '</span>'; $('hudXpT').innerHTML = '<span>Experiência</span><span>' + H.xp + ' / ' + need(H.lvl) + '</span>';
     $('hudHp').style.width = Math.round(H.hp / H.maxhp * 100) + '%'; $('hudMp').style.width = Math.round(H.mp / H.maxmp * 100) + '%'; $('hudXp').style.width = Math.round(H.xp / need(H.lvl) * 100) + '%';
     $('hudGold').textContent = H.gold;
   }
@@ -2410,7 +2421,7 @@
     var box = $('classes'); box.innerHTML = '';
     ['guerreiro', 'mago', 'ladino'].forEach(function (k) {
       var c = CLS[k], b = document.createElement('button'); b.type = 'button'; b.className = 'cls'; b.setAttribute('aria-pressed', k === selected ? 'true' : 'false'); b.dataset.k = k;
-      b.innerHTML = '<b>' + c.n + '</b><small>' + c.d + ' PV ' + c.base.maxhp + ' · PM ' + c.base.maxmp + ' · ATQ ' + c.base.atk + ' · MAG ' + c.base.mag + '</small>';
+      b.innerHTML = '<b>' + c.n + '</b><small>' + c.d + ' Vida ' + c.base.maxhp + ' · Mana ' + c.base.maxmp + ' · Ataque ' + c.base.atk + ' · Magia ' + c.base.mag + '</small>';
       b.addEventListener('click', function () { selected = k; SFX.ok(); buildTitle(); var nb = $('classes').querySelector('[data-k="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); });
       box.appendChild(b);
     });
@@ -2437,55 +2448,33 @@
   /* ================= TUTORIAL ================= */
   var TP = { page: 0, from: 'title', after: null };
   function tutPages() {
-    var areas = Object.keys(LVREQ).map(function (k) { return [MAPS[k].name, 'nível ' + LVREQ[k]]; });
-    var bosses = [['Rei Gosma', 'nível ' + GOSMA_LV]].concat(BOSSES.map(function (b) { return [ENEMIES[b.key].n, 'nível ' + b.lv]; }));
-    var weak = [['Rei Gosma', 'sem fraqueza']].concat(BOSSES.map(function (b) { return [ENEMIES[b.key].n, ENEMIES[b.key].weak || 'sem fraqueza']; }));
-    var ctl = [['Andar', 'Setas ou WASD'], ['Confirmar / falar', 'Enter, Espaço, Z ou E'], ['Menu / voltar', 'Esc, X ou M'], ['Painel de missões', 'Q ou clique nele'], ['Batalha: comandos', 'Setas + Enter, ou 1 a 5'], ['Celular', 'direcional + A / B']];
     return [
-      { t: 'Seu objetivo', l: ['A vila de Alvorada está sem água e a luz da Aurora se apagou. Derrote os chefes corrompidos, reúna os 4 fragmentos do Cristal da Aurora e enfrente Malakar na Torre da Sombra.', 'Comece falando com o Ancião Bram, perto da trilha principal da vila. O objetivo atual sempre aparece no painel de missões, no canto da tela.'] },
-      { t: 'Controles', l: ['Tudo pode ser feito pelo teclado, pelo mouse ou pelo toque.'], g: ctl },
-      { t: 'Painel de missões', l: ['• No canto superior direito aparece o Objetivo principal e cada missão aceita, com o que fazer, o progresso (ex.: 2/3) e onde ir.', '• Quando uma missão fica pronta, ela ganha um ✔ e o painel diz com quem falar para receber a recompensa.', '• Clique no painel ou aperte Q para recolher e abrir. O jogo lembra sua escolha.', '• Missões vêm de moradores como Lia e o Guarda Ruan e de muitos NPCs espalhados pelo mundo. Procure o ! dourado sobre a cabeça deles; o ? azul significa que há uma entrega ou recompensa à espera. Converse com todo mundo!'] },
-      { t: 'Explorando', l: ['• Baús marrons guardam ouro e itens. Placas e inscrições dão dicas.', '• Nas pousadas você recupera PV e PM e salva. "Marcar retorno" define onde você acorda se for derrotado (e você perde metade do ouro).', '• As lojas vendem poções, armas, armaduras, arcos e magias. Cidades mais distantes têm itens melhores.', '• O jogo salva em pontos importantes e em Menu > Salvar jogo.'] },
-      { t: 'Batalha', l: ['• Inimigos andam pelo mapa. Um "!" sobre um deles quer dizer que ele viu você e vai perseguir.', '• Cada turno: Atacar, Habilidade (gasta PM), Item, Defender, Arco (se tiver) ou Fugir.', '• Defender reduz o dano pela metade e recupera 2 PM.', '• Chefes não deixam você fugir. Quando um chefe se enche de ar ou carrega energia, o próximo golpe é devastador: Defenda!'] },
-      { t: 'Fraquezas e status', l: ['• Alguns inimigos têm fraqueza a fogo, raio ou gelo: magias, flechas e bombas do elemento certo causam 50% a mais de dano. Aparece "Fraqueza!" no registro da batalha.', '• Veneno (☠) tira PV a cada turno: use Antídoto ou descanse numa pousada.', '• Atordoado = você perde um turno.', '• Golpes críticos causam dano extra; o Ladino acerta mais deles.'] },
-      { t: 'Evolução', l: ['• Vencer dá XP e ouro. Ao subir de nível você ganha atributos, 3 pontos para distribuir (Menu > Atributos) e novas habilidades.', '• Guerreiro é resistente, Mago usa magias e cura (gasta muito PM) e Ladino tem críticos, veneno e vários golpes.', '• Chefes soltam Relíquias com bônus; equipe uma por vez em Menu > Relíquias.'] },
-      { t: 'Equipamento', l: ['• Armas aumentam ATQ e MAG; armaduras aumentam a DEFESA e aparecem no seu herói.', '• Com armadura equipada, a cor de roupa da Aparência fica coberta por ela.', '• Arcos e flechas (comuns, de fogo e elétricas) também são vendidos nas lojas, e tomos ensinam magias novas.'] },
-      { t: 'Nível mínimo: áreas', l: ['Cada região exige um nível mínimo. Se você tentar entrar antes da hora, será empurrado de volta.'], g: areas },
-      { t: 'Nível mínimo: chefes', l: ['Você também precisa de um nível mínimo para enfrentar cada chefe. Treine, compre equipamento e volte!'], g: bosses },
-      { t: 'Fraquezas dos chefes', l: ['Os moradores dão pistas, mas aqui vai um resumo do elemento que mais machuca cada chefe:'], g: weak },
-      { t: 'Dicas rápidas', l: ['• Leve sempre poções e antídotos antes de chefes.', '• Magos: compre éter. Sem PM, o mago perde a força.', '• Se o painel de missões mostrar ✔, volte ao NPC para receber a recompensa.', '• Gaste seus pontos de atributo assim que subir de nível.', '• Descanse na pousada antes de cada chefe e marque o retorno.'] }
+      { ic: '🎯', t: 'Seu objetivo', l: ['Salve a vila de Alvorada: derrote os chefes e reúna os 4 fragmentos da Aurora.', 'Não sabe para onde ir? Olhe o painel de missões, no canto da tela.'] },
+      { ic: '🎮', t: 'Controles', g: [['Andar', 'Setas ou WASD'], ['Falar e confirmar', 'Enter ou Espaço'], ['Menu', 'Esc'], ['No celular', 'botões na tela']] },
+      { ic: '⚔️', t: 'Batalha', l: ['Ataque, use habilidades ou itens.', 'Quando um chefe carregar um golpe forte, use Defender.', 'Fogo, raio e gelo machucam mais quem é fraco a eles.'] },
+      { ic: '💡', t: 'Dicas', l: ['Quem tem ! na cabeça tem uma missão para você.', 'Nas pousadas você recupera vida e mana e salva o jogo.', 'Cada região pede um nível mínimo: treine antes de seguir.'] }
     ];
   }
-  function tutLabel() { return TP.from === 'menu' ? 'Voltar ao menu' : TP.from === 'game' ? 'Pular tutorial' : 'Voltar ao título'; }
+  function tutLabel() { return TP.from === 'menu' ? 'Voltar ao menu' : TP.from === 'game' ? 'Pular' : 'Voltar ao título'; }
   function renderTut() {
-    var box = $('tutBox'); box.innerHTML = ''; var P = tutPages(), n = P.length;
+    var box = $('tutBox'); box.innerHTML = ''; var P = tutPages(), n = P.length; if (TP.page < 0) TP.page = 0;
     function btn(par, txt, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.addEventListener('click', function () { SFX.ok(); fn(); }); par.appendChild(b); return b; }
-    if (TP.page < 0) {
-      var h0 = document.createElement('h2'); h0.id = 'tutH'; h0.textContent = 'Como jogar'; box.appendChild(h0);
-      var d0 = document.createElement('div'); d0.className = 'note'; d0.style.marginBottom = '.4em'; d0.textContent = 'Escolha um tópico:'; box.appendChild(d0);
-      P.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.dataset.i = i; var l = document.createElement('span'); l.textContent = p.t; var r = document.createElement('span'); r.className = 'r'; r.textContent = (i + 1) + '/' + n; b.appendChild(l); b.appendChild(r); b.addEventListener('click', function () { SFX.ok(); TP.page = i; renderTut(); }); box.appendChild(b); });
-      var sp = document.createElement('div'); sp.className = 'sep'; box.appendChild(sp);
-      var go = btn(box, tutLabel(), 'btn', closeTut);
-      var tg = box.querySelector('[data-i="' + (TP.last || 0) + '"]') || go; tg.focus({ preventScroll: true });
-      return;
-    }
     var p = P[TP.page], last = TP.page === n - 1;
-    var h = document.createElement('h2'); h.id = 'tutH'; h.textContent = p.t; box.appendChild(h);
-    var pb = document.createElement('div'); pb.className = 'bar xp wide tpbar'; var pi = document.createElement('i'); pi.style.width = Math.round((TP.page + 1) / n * 100) + '%'; pb.appendChild(pi); box.appendChild(pb);
-    p.l.forEach(function (s) { var d = document.createElement('div'); d.className = 'tp'; d.textContent = s; box.appendChild(d); });
-    if (p.g) { var gr = document.createElement('div'); gr.className = 'grid2'; gr.style.marginTop = '.5em'; p.g.forEach(function (q) { var a = document.createElement('span'); a.textContent = q[0]; var b = document.createElement('span'); b.textContent = q[1]; gr.appendChild(a); gr.appendChild(b); }); box.appendChild(gr); }
-    var nt = document.createElement('div'); nt.className = 'note'; nt.style.marginTop = '.4em'; nt.textContent = 'Página ' + (TP.page + 1) + ' de ' + n + ' · use ◀ ▶ para trocar de página'; box.appendChild(nt);
+    var ic = document.createElement('div'); ic.className = 'tpic'; ic.textContent = p.ic; box.appendChild(ic);
+    var h = document.createElement('h2'); h.id = 'tutH'; h.textContent = p.t; h.style.textAlign = 'center'; box.appendChild(h);
+    (p.l || []).forEach(function (s) { var d = document.createElement('div'); d.className = 'tp'; d.textContent = s; box.appendChild(d); });
+    if (p.g) { var gr = document.createElement('div'); gr.className = 'grid2'; gr.style.marginTop = '.3em'; p.g.forEach(function (q) { var a = document.createElement('span'); a.textContent = q[0]; var b = document.createElement('span'); b.textContent = q[1]; gr.appendChild(a); gr.appendChild(b); }); box.appendChild(gr); }
+    var dots = document.createElement('div'); dots.className = 'tpdots'; P.forEach(function (q, i) { var d = document.createElement('i'); if (i === TP.page) d.className = 'on'; dots.appendChild(d); }); box.appendChild(dots);
     var row = document.createElement('div'); row.className = 'navrow'; box.appendChild(row);
     if (TP.page > 0) btn(row, 'Anterior', 'btn ghost', function () { tutGo(-1); });
-    btn(row, 'Índice', 'btn ghost', function () { TP.last = TP.page; TP.page = -1; renderTut(); });
-    var nx = btn(row, last ? 'Concluir' : 'Próxima', 'btn', function () { if (last) closeTut(); else tutGo(1); });
-    var bk = btn(box, tutLabel(), 'btn ghost', closeTut);
+    var nx = btn(row, last ? 'Começar' : 'Próxima', 'btn', function () { if (last) closeTut(); else tutGo(1); });
+    if (!last) btn(box, tutLabel(), 'btn ghost', closeTut);
     nx.focus({ preventScroll: true });
   }
   function tutGo(dl) { var n = tutPages().length, p = TP.page + dl; if (p < 0 || p >= n) return; TP.page = p; SFX.cur(); renderTut(); }
-  function tutBack() { if (TP.page >= 0) { TP.last = TP.page; TP.page = -1; SFX.close(); renderTut(); } else closeTut(); }
+  function tutBack() { SFX.close(); closeTut(); }
   function openTut(from, after) {
-    TP = { page: from === 'game' ? 0 : -1, from: from, after: after || null, last: 0 };
+    TP = { page: 0, from: from, after: after || null, last: 0 };
     if (from === 'menu') $('menuP').hidden = true;
     scene = 'tut'; $('tutP').hidden = false; renderTut(); syncUi(); SFX.ok();
   }
