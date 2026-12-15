@@ -321,67 +321,126 @@
     tower: { bpm: 92, lead: [329.63, 0, 311.13, 0, 293.66, 0, 277.18, 0, 293.66, 0, 311.13, 0, 329.63, 0, 0, 0], bass: [82.41, 82.41, 0, 82.41, 0, 0, 87.31, 0, 77.78, 77.78, 0, 77.78, 0, 0, 73.42, 0], v: 0.032, hat: true },
     title: { bpm: 84, lead: [392, 0, 0, 523.25, 0, 0, 659.25, 0, 587.33, 0, 0, 523.25, 0, 0, 392, 0], bass: [98, 0, 0, 0, 130.81, 0, 0, 0, 110, 0, 0, 0, 98, 0, 0, 0], v: 0.03 }
   };
-  /* música: a melodia original de cada tema vira o motivo e ganha variações a cada compasso, sobre uma progressão de acordes */
-  var MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], har: [0, 2, 3, 5, 7, 8, 11] };
-  var THX = { world: ['maj', 261.63, [0, 5, 3, 4]], cave: ['min', 146.83, [0, 5, 3, 4]], battle: ['min', 220, [0, 5, 6, 4]], boss: ['har', 220, [0, 0, 5, 4]], forest: ['maj', 196, [0, 3, 5, 4]], snow: ['min', 164.81, [0, 3, 5, 6]], tower: ['har', 164.81, [0, 5, 1, 4]], title: ['maj', 261.63, [0, 3, 5, 4]] };
+  /* ================= MÚSICA =================
+     Cada tema compõe músicas inteiras (introdução, partes A, B, A', C, A' e final), com melodias novas a cada música.
+     No mapa há uma pausa de silêncio entre uma música e outra; na batalha emenda uma música nova na outra. */
+  var MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], har: [0, 2, 3, 5, 7, 8, 11], dor: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11] };
+  var SONGS = {
+    title: { md: 'maj', root: 261.63, bpm: 78, prog: [[0, 5, 3, 4], [3, 4, 0, 0], [5, 3, 4, 4], [0, 2, 3, 4]], ld: 'tri', l2: 'bell', dens: 0.4, dr: 0, v: 0.03, gap: [4, 8] },
+    world: { md: 'maj', root: 261.63, bpm: 96, prog: [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5], [5, 3, 4, 4], [0, 3, 1, 4]], ld: 'tri', l2: 'pulse', dens: 0.5, dr: 0, v: 0.028, gap: [16, 32] },
+    forest: { md: 'dor', root: 196, bpm: 84, prog: [[0, 3, 0, 6], [0, 6, 3, 4], [5, 3, 0, 0], [0, 1, 3, 0]], ld: 'tri', l2: 'bell', dens: 0.42, dr: 0, v: 0.028, gap: [18, 34] },
+    cave: { md: 'min', root: 146.83, bpm: 70, prog: [[0, 5, 0, 4], [0, 3, 5, 4], [5, 5, 3, 4], [0, 6, 5, 4]], ld: 'bell', l2: 'tri', dens: 0.3, dr: 0, v: 0.03, gap: [20, 40] },
+    snow: { md: 'lyd', root: 164.81, bpm: 66, prog: [[0, 1, 0, 4], [0, 5, 1, 4], [3, 1, 0, 0], [5, 4, 1, 0]], ld: 'bell', l2: 'tri', dens: 0.32, dr: 0, v: 0.028, gap: [20, 40] },
+    tower: { md: 'har', root: 164.81, bpm: 88, prog: [[0, 5, 3, 4], [0, 1, 0, 4], [5, 3, 1, 4], [0, 3, 5, 4]], ld: 'pulse', l2: 'bell', dens: 0.48, dr: 1, v: 0.03, gap: [10, 22] },
+    battle: { md: 'min', root: 220, bpm: 146, prog: [[0, 5, 6, 4], [0, 3, 4, 4], [5, 6, 0, 0], [3, 4, 5, 4], [0, 6, 5, 6]], ld: 'pulse', l2: 'tri', dens: 0.7, dr: 2, v: 0.03, gap: null },
+    boss: { md: 'har', root: 220, bpm: 156, prog: [[0, 0, 5, 4], [0, 1, 0, 4], [5, 3, 4, 4], [0, 5, 1, 4], [3, 3, 4, 4]], ld: 'pulse', l2: 'pulse', dens: 0.75, dr: 2, v: 0.032, gap: null }
+  };
+  var RS = ['1000100010001000', '1000000010001000', '1000101000001000', '1000000010000000', '1010100010000000', '1000100000101000', '1001001000001000', '1000001010001000'];
+  var RD = ['1010101010101000', '1000101010001010', '1011101000101010', '1010100010101010', '1000101110001010', '1010001010100010', '1000101000101110'];
+  function muFit(d, lo, hi) { while (d > hi) d -= 7; while (d < lo) d += 7; return d; }
+  function muBar(r, pat, ch, prev, lo, hi, cad) {
+    var out = [], st = [], i, tones = [ch, ch + 2, ch + 4, ch + 7, ch + 9, ch + 11, ch + 14];
+    for (i = 0; i < 16; i++) if (pat[i] === '1') st.push(i);
+    st.forEach(function (s, j) {
+      var d;
+      if (s % 8 === 0) d = tones.reduce(function (a, t) { return Math.abs(t - prev) < Math.abs(a - prev) ? t : a; }, tones[0]);
+      else d = prev + [-2, -1, -1, 1, 1, 2, 3, -3][Math.floor(r() * 8)];
+      if (cad && j === st.length - 1) d = ch + 7;
+      d = muFit(d, lo, hi); out.push({ s: s, d: d, n: (j + 1 < st.length ? st[j + 1] : 16) - s }); prev = d;
+    });
+    return { notes: out, prev: prev };
+  }
+  function muPhrase(r, p, S, lo, hi) {
+    var L = S.dens > 0.6 ? RD : RS, pk = function () { return L[Math.floor(r() * L.length)]; };
+    var rh = [pk(), pk(), 0, 0, pk(), pk()], bars = [], prev = lo + 3, i, res;
+    for (i = 0; i < 8; i++) {
+      var ch = p[i % p.length];
+      if (i === 2 || i === 3 || i === 6) {
+        var src = bars[i === 6 ? 0 : i - 2], sh = ch - src.ch;
+        var nn = src.notes.map(function (o) { return { s: o.s, d: muFit(o.d + sh, lo, hi), n: o.n }; });
+        if (nn.length && r() < 0.6) nn[nn.length - 1].d = muFit(nn[nn.length - 1].d + (r() < 0.5 ? 1 : -1), lo, hi);
+        bars.push({ ch: ch, notes: nn }); if (nn.length) prev = nn[nn.length - 1].d;
+      } else { res = muBar(r, i === 7 ? '1000100000000000' : rh[i], ch, prev, lo, hi, i === 7); bars.push({ ch: ch, notes: res.notes }); prev = res.prev; }
+    }
+    return bars;
+  }
+  function muVary(r, ph, lo, hi) {
+    return ph.map(function (b, i) { return { ch: b.ch, notes: b.notes.map(function (o) { return { s: o.s, n: o.n, d: (o.s % 8 && i < 7 && r() < 0.3) ? muFit(o.d + (r() < 0.5 ? 1 : -1), lo, hi) : o.d }; }) }; });
+  }
   var MU = {
-    theme: null, step: 0, next: 0, timer: 0, seed: 1, cur: null, motifFor: null,
+    theme: null, timer: 0, next: 0, song: null, bi: 0, si: 0, seed: 1,
     set: function (name) {
       if (this.theme === name) return;
-      this.theme = name; this.step = 0; this.seed = Math.floor(Math.random() * 1e6); this.motifFor = null;
+      this.theme = name; this.song = null; this.seed = Math.floor(Math.random() * 1e6);
       if (!AU.ac) return;
-      if (name && !this.timer) { this.next = AU.ac.currentTime + 0.1; var self = this; this.timer = setInterval(function () { self.pump(); }, 40); }
+      if (this.out) { var o = this.out; o.gain.setTargetAtTime(0.0001, AU.ac.currentTime, 0.12); setTimeout(function () { try { o.disconnect(); } catch (e) {} }, 1500); this.out = null; }
+      if (name && !this.timer) { this.next = AU.ac.currentTime + 0.15; var self = this; this.timer = setInterval(function () { self.pump(); }, 40); }
+      if (name) { this.next = AU.ac.currentTime + 0.15; this.bi = 0; this.si = 0; }
       if (!name && this.timer) { clearInterval(this.timer); this.timer = 0; }
     },
     resume: function () { if (this.theme && !this.timer && AU.ac) { var t = this.theme; this.theme = null; this.set(t); } },
-    x: function () { return THX[this.theme] || ['maj', 261.63, [0, 3, 4, 0]]; },
-    deg: function (f) { var x = this.x(), sc = MODES[x[0]], s = Math.round(12 * Math.log2(f / x[1])), o = Math.floor(s / 12), r = s - o * 12, bi = 0; sc.forEach(function (v, i) { if (Math.abs(v - r) < Math.abs(sc[bi] - r)) bi = i; }); return o * 7 + bi; },
-    fq: function (d) { var x = this.x(), sc = MODES[x[0]], o = Math.floor(d / 7), i = d - o * 7; return x[1] * Math.pow(2, (o * 12 + sc[i]) / 12); },
-    prep: function (th) {
-      var self = this; this.motif = th.lead.map(function (f) { return f ? self.deg(f) : null; });
-      var ds = this.motif.filter(function (d) { return d != null; }); this.lo = Math.min.apply(null, ds) - 3; this.hi = Math.max.apply(null, ds) + 4;
-      var n = 0; this.bassR = th.bass.map(function (b) { return b ? ++n : 0; }); this.dense = n > 4; this.motifFor = this.theme;
-    },
-    genBar: function (b) {
-      var pr = this.x()[2], ch = pr[b % pr.length], k = b % 8, r = rng(this.seed + Math.floor(b / 8) * 977 + k * 131), m = this.motif, out = [], last = null, i, d, self = this;
-      var tones = [ch, ch + 2, ch + 4, ch + 7];
-      for (i = 0; i < 16; i++) {
-        d = m[i];
-        if (k === 0 || k === 4) out.push(d);
-        else if (k === 7) out.push(i % 8 === 0 && d != null ? d + ch : null);
-        else if (k === 2) out.push(d == null ? null : d + ch);
-        else if (k === 3 || k === 6) {
-          if (d == null && r() < 0.8) { out.push(null); continue; }
-          var nd = (last == null ? ch + 7 : last) + [-2, -1, -1, 1, 1, 2, 0][Math.floor(r() * 7)];
-          if (i % 4 === 0) nd = tones.reduce(function (a, t) { return Math.abs(t + 7 - nd) < Math.abs(a - nd) ? t + 7 : a; }, tones[0] + 7);
-          out.push(nd); last = nd;
-        } else {
-          if (d == null) out.push(r() < 0.2 && out[i - 1] != null ? out[i - 1] + (r() < 0.5 ? 1 : -1) : null);
-          else out.push(r() < 0.12 ? null : d + (k === 5 ? ch : 0) + (r() < 0.3 ? (r() < 0.5 ? 1 : -1) : 0));
-        }
+    S: function () { return SONGS[this.theme] || SONGS.world; },
+    fq: function (d) { var S = this.S(), sc = MODES[S.md], o = Math.floor(d / 7), i = d - o * 7; return S.root * Math.pow(2, (o * 12 + sc[i]) / 12); },
+    newSong: function () {
+      var S = this.S(), r = rng(this.seed++ * 7919 + 13), P = S.prog, pk = function () { return P[Math.floor(r() * P.length)]; };
+      var pA = pk(), pB = pk(), pC = pk(), n = 0; while ((pC === pA || pC === pB) && n++ < 8) pC = pk();
+      var A = muPhrase(r, pA, S, 5, 13), A2 = muVary(r, A, 5, 13), B = muPhrase(r, pB, S, 7, 15), C = muPhrase(r, pC, S, 2, 10), bars = [];
+      function add(ph, o) { ph.forEach(function (b) { bars.push({ ch: b.ch, lead: o.l ? b.notes : null, l2: o.l2 ? b.notes : null, pad: !!o.pad, arp: !!o.arp, bass: !!o.bass, dr: o.dr | 0 }); }); }
+      var D = S.dr;
+      if (S.gap) {
+        add([{ ch: pA[0], notes: [] }, { ch: pA[1], notes: [] }], { pad: 1 });
+        add(A, { l: 1, pad: 1, bass: 1, dr: D });
+        add(B, { l2: 1, arp: 1, bass: 1, dr: D });
+        add(A2, { l: 1, pad: 1, arp: r() < 0.5, bass: 1, dr: D });
+        add(C, { l2: 1, pad: 1, bass: 1 });
+        add(A2, { l: 1, arp: 1, bass: 1, dr: D });
+        add([{ ch: pA[0], notes: [{ s: 0, d: 7, n: 16 }] }, { ch: 0, notes: [] }], { l: 1, pad: 1 });
+      } else {
+        add(A, { l: 1, bass: 1, dr: D, pad: 1 });
+        add(B, { l2: 1, arp: 1, bass: 1, dr: D });
+        add(A2, { l: 1, bass: 1, dr: D, arp: 1 });
+        add(C, { l2: 1, pad: 1, bass: 1, dr: 1 });
       }
-      if (k === 3) { out[14] = ch + 8; out[15] = ch + 9; }
-      return out.map(function (v) { if (v == null) return v; while (v > self.hi) v -= 7; while (v < self.lo) v += 7; return v; });
+      return bars;
     },
-    tn: function (t, f, dur, type, vol, f2) {
-      var ac = AU.ac, o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-      gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(gn); gn.connect(this.bus); o.start(t); o.stop(t + dur + 0.03);
+    tn: function (t, f, dur, type, vol, att, vib, det) {
+      var ac = AU.ac, o = ac.createOscillator(), gn = ac.createGain(), a = att || 0.01, hold = Math.max(a, dur * 0.65), rel = dur * 0.22 + 0.03;
+      o.type = type; o.frequency.setValueAtTime(f, t); if (det) o.detune.setValueAtTime(det, t);
+      if (vib && dur > 0.3) { var lf = ac.createOscillator(), lg = ac.createGain(); lf.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(0.4, dur)); lf.connect(lg); lg.connect(o.frequency); lf.start(t); lf.stop(t + hold + rel * 5); }
+      gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + a); gn.gain.setTargetAtTime(0.0001, t + hold, rel);
+      o.connect(gn); gn.connect(this.out); o.start(t); o.stop(t + hold + rel * 5);
     },
+    voice: function (t, f, dur, kind, v) {
+      if (kind === 'tri') this.tn(t, f, dur, 'triangle', v * 1.7, 0.03, 1);
+      else if (kind === 'bell') { this.tn(t, f, Math.min(dur + 0.5, 1.8), 'sine', v * 1.7, 0.005); this.tn(t, f * 2, 0.45, 'sine', v * 0.35, 0.005); }
+      else this.tn(t, f, Math.min(dur, 0.9), 'square', v * 0.65, 0.008, 1);
+    },
+    kick: function (t, v) { var ac = AU.ac, o = ac.createOscillator(), gn = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14); gn.gain.setValueAtTime(v, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(gn); gn.connect(this.out); o.start(t); o.stop(t + 0.22); },
     pump: function () {
-      var th = THEMES[this.theme]; if (!th || !AU.ac) return;
-      if (!this.bus) { this.bus = AU.ac.createBiquadFilter(); this.bus.type = 'lowpass'; this.bus.frequency.value = 2400; this.bus.Q.value = 0.5; this.bus.connect(AU.master); }
-      if (this.motifFor !== this.theme) this.prep(th);
-      var sd = 60 / th.bpm / 4, pr = this.x()[2];
-      while (this.next < AU.ac.currentTime + 0.2) {
-        var s = this.step % 16, b = Math.floor(this.step / 16), ch = pr[b % pr.length], br = this.bassR[s];
-        if (s === 0 || !this.cur) this.cur = this.genBar(b);
-        var l = this.cur[s];
-        if (l != null) this.tn(this.next, this.fq(l), sd * (th.hat ? 1.5 : 1.9), 'square', th.v * 0.85);
-        if (br) this.tn(this.next, this.fq(ch - 7 + (this.dense ? (s >= 12 ? 4 : 0) : (br % 2 ? 0 : 4))), sd * 2, 'triangle', th.v * 2.2);
-        if (s % 4 === 2 && b % 8 !== 7) this.tn(this.next, this.fq(ch + [0, 2, 4, 2][s >> 2]), sd * 3, 'sine', th.v * 0.8);
-        if (th.hat) { if (s % 2 === 1) AU.noiseAt(this.next, 0.04, 0.02, 6000); if (s % 8 === 0) this.tn(this.next, 95, 0.16, 'sine', 0.1, 45); if (s % 8 === 4 && b % 8 !== 7) AU.noiseAt(this.next, 0.08, 0.035, 2500); }
-        this.next += sd; this.step++;
+      if (!AU.ac || !this.theme) return;
+      var ac = AU.ac, S = this.S(), sd = 60 / S.bpm / 4, v = S.v;
+      if (!this.bus) { this.bus = ac.createBiquadFilter(); this.bus.type = 'lowpass'; this.bus.frequency.value = 3200; var dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); dl.delayTime.value = 0.33; fb.gain.value = 0.28; wet.gain.value = 0.2; this.bus.connect(AU.master); this.bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(AU.master); }
+      if (!this.out) { this.out = ac.createGain(); this.out.gain.value = 1; this.out.connect(this.bus); }
+      while (this.next < ac.currentTime + 0.25) {
+        if (!this.song || this.bi >= this.song.length) {
+          var hadSong = !!this.song; this.song = this.newSong(); this.bi = 0; this.si = 0;
+          if (hadSong && S.gap) { this.next += S.gap[0] + Math.random() * (S.gap[1] - S.gap[0]); break; }
+        }
+        var b = this.song[this.bi], s = this.si, t = this.next, self = this, ch = b.ch;
+        if (b.lead) b.lead.forEach(function (o) { if (o.s === s) self.voice(t, self.fq(o.d), o.n * sd * 0.95, S.ld, v); });
+        if (b.l2) b.l2.forEach(function (o) { if (o.s === s) self.voice(t, self.fq(o.d), o.n * sd * 0.95, S.l2, v * 0.9); });
+        if (b.pad && s === 0) [0, 2, 4].forEach(function (k, i) { self.tn(t, self.fq(ch + k - 7), 16 * sd, 'triangle', v * 0.42, 0.35, 0, i === 1 ? 5 : -5); });
+        if (b.arp && s % 2 === 0) self.tn(t, self.fq(ch + [0, 2, 4, 7, 9, 7, 4, 2][s >> 1]), sd * 2.2, 'sine', v * 0.7, 0.005);
+        if (b.bass) {
+          if (S.dr >= 2) { if (s % 2 === 0) self.tn(t, self.fq(ch - 7 + (s === 6 || s === 14 ? 4 : 0)), sd * 1.8, 'triangle', v * 2, 0.005); }
+          else if (s === 0 || s === 8 || (s === 12 && this.bi % 2)) self.tn(t, self.fq(ch - 7 + (s === 8 && this.bi % 2 ? 4 : 0)), sd * (s === 12 ? 3 : 7), 'triangle', v * 2, 0.01);
+        }
+        if (b.dr) {
+          if (s === 0 || s === 8 || (b.dr > 1 && s === 10)) self.kick(t, b.dr > 1 ? 0.11 : 0.07);
+          if (b.dr > 1 && (s === 4 || s === 12)) AU.noiseAt(t, 0.09, 0.04, 2600);
+          if (s % 2 === 0) AU.noiseAt(t, 0.03, b.dr > 1 ? 0.018 : 0.01, 7000);
+        }
+        this.next += sd; this.si++; if (this.si >= 16) { this.si = 0; this.bi++; }
       }
     }
   };
