@@ -3,7 +3,7 @@
 <meta name="claude:search" content="RPG de aventura em pixels para jogar no navegador, no computador ou no celular. Escolha guerreiro, mago ou ladino, explore a vila, campos, floresta, ruínas, montanha e a Torre da Sombra, lute em batalhas por turnos contra chefes, suba de nível, cumpra missões, compre equipamentos e reúna os fragmentos da Aurora. Mapa visto de cima, diálogos, cidades com mercado e pousada, arcos, magias, personagem customizável, pontos de atributo e jogo salvo. Também chamado de JRPG clássico, estilo Dragon Quest ou Final Fantasy antigo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;600;700&display=swap">
 <style>
   /* Layout: o jogo ocupa a janela inteira. O canvas pixelado se alarga para mostrar mais do mapa; janelas azuis de RPG em HTML por cima; controles de toque abaixo. */
   :root {
@@ -17,7 +17,7 @@
     --xp: #7be08a;
     --ink: #fbf8ee;
     --dim: #c9d2f7;
-    --font: "Pixelify Sans", "Courier New", monospace;
+    --font: "Tektur", "Segoe UI", sans-serif;
     --tfont: var(--font);
     --padh: 0px;
     color-scheme: dark;
@@ -28,7 +28,7 @@
     color: var(--ink);
     font-family: var(--font);
     font-weight: 600;
-    letter-spacing: .02em;
+    letter-spacing: .01em;
     text-shadow: 0 .07em 0 rgba(0, 0, 0, .55);
     font-size: 14px;
     padding: 0;
@@ -158,6 +158,13 @@
     box-shadow: 0 0 0 .1em #000, 0 .25em .7em rgba(0,0,0,.55), inset 0 .12em 0 rgba(255,255,255,.3), inset 0 0 0 .2em rgba(255,211,106,.16), inset 0 0 1.3em rgba(0,0,12,.6); }
   .bar { border-radius: .35em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 .15em .25em rgba(0,0,0,.55); }
   .bar i { transition: width .35s ease; position: relative; box-shadow: inset 0 .16em 0 rgba(255,255,255,.4); }
+  .tpic { text-align: center; font-size: 2.6em; line-height: 1.1; margin: .1em 0 .1em; }
+  .tp { text-align: center; }
+  .tpdots { display: flex; justify-content: center; gap: .4em; margin: .7em 0 .2em; }
+  .tpdots i { width: .55em; height: .55em; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .tpdots i.on { background: var(--gold); }
+  .bar.lbl { position: relative; height: 1.2em; width: 10em; }
+  .bar.lbl b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 .45em; font-size: .74em; font-weight: 700; color: #fff; text-shadow: 0 1px 0 #000, 0 0 2px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .bar.hp i { background: linear-gradient(#ffb0b0, #e84545 55%, #a82020); }
   .bar.mp i { background: linear-gradient(#b4e4ff, #3f95e8 55%, #2160a8); }
   .bar.xp i { background: linear-gradient(#c4f8cb, #4ec862 55%, #2f9a44); }
@@ -178,7 +185,7 @@
     <canvas id="cv" width="240" height="176" aria-label="Tela do jogo"></canvas>
 
     <div id="hud" hidden>
-      <div class="win" id="hudL"><div id="hudName"></div><div class="bars"><div class="bar hp"><i id="hudHp"></i></div><div class="bar mp"><i id="hudMp"></i></div><div class="bar xp"><i id="hudXp"></i></div></div></div>
+      <div class="win" id="hudL"><div id="hudName"></div><div class="bars"><div class="bar hp lbl"><i id="hudHp"></i><b id="hudHpT"></b></div><div class="bar mp lbl"><i id="hudMp"></i><b id="hudMpT"></b></div><div class="bar xp lbl"><i id="hudXp"></i><b id="hudXpT"></b></div></div></div>
       <div id="hudR"><div class="win" id="goldBox" style="padding:.25em .6em;font-size:.78em"><span id="hudGold">0</span>&nbsp;G</div><button class="win" id="menuBtn" type="button">Menu</button></div>
     </div>
     <div id="toast" class="win" role="status"></div>
@@ -202,7 +209,7 @@
         <button class="btn" id="newBtn" type="button">Começar aventura</button>
         <button class="btn ghost" id="contBtn" type="button" hidden>Continuar</button>
         <button class="btn ghost" id="tutBtn" type="button">Como jogar</button>
-        <p class="note" style="margin:.7em 0 0">Setas ou WASD andam. Enter, Espaço ou Z conversam e confirmam. Esc abre o menu. Q recolhe o painel de missões. No celular, use os botões abaixo da tela.</p>
+        <p class="note" style="margin:.8em 0 0;text-align:center;letter-spacing:.04em">Feito por <b style="color:var(--gold)">Breno Carvalho</b></p>
       </div>
     </section>
 
@@ -225,7 +232,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('cv'), g = cv.getContext('2d'), frame = $('frame'), stage = $('stage'), pad = $('pad');
   g.imageSmoothingEnabled = false;
-  var FONT = '"Pixelify Sans", "Courier New", monospace';
+  var FONT = '"Tektur", "Segoe UI", sans-serif';
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function irnd(a, b) { return Math.floor(rnd(a, b + 1)); }
@@ -235,6 +242,7 @@
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function load(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  /* versão de teste: save separado, que começa como cópia do save da versão principal */
   var SAVE_KEY = 'cr-save-v1', muted = load('cr-mute', false);
 
   /* ================= ÁUDIO ================= */
@@ -319,32 +327,135 @@
     tower: { bpm: 92, lead: [329.63, 0, 311.13, 0, 293.66, 0, 277.18, 0, 293.66, 0, 311.13, 0, 329.63, 0, 0, 0], bass: [82.41, 82.41, 0, 82.41, 0, 0, 87.31, 0, 77.78, 77.78, 0, 77.78, 0, 0, 73.42, 0], v: 0.032, hat: true },
     title: { bpm: 84, lead: [392, 0, 0, 523.25, 0, 0, 659.25, 0, 587.33, 0, 0, 523.25, 0, 0, 392, 0], bass: [98, 0, 0, 0, 130.81, 0, 0, 0, 110, 0, 0, 0, 98, 0, 0, 0], v: 0.03 }
   };
+  /* ================= MÚSICA =================
+     Cada tema compõe músicas inteiras (introdução, partes A, B, A', C, A' e final), com melodias novas a cada música.
+     No mapa há uma pausa de silêncio entre uma música e outra; na batalha emenda uma música nova na outra. */
+  var MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], har: [0, 2, 3, 5, 7, 8, 11], dor: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11] };
+  var SONGS = {
+    title: { md: 'maj', root: 261.63, bpm: 78, prog: [[0, 5, 3, 4], [3, 4, 0, 0], [5, 3, 4, 4], [0, 2, 3, 4]], ld: 'tri', l2: 'bell', dens: 0.4, dr: 0, v: 0.03, gap: [4, 8] },
+    vila: { md: 'maj', root: 293.66, bpm: 86, prog: [[0, 3, 4, 0], [5, 3, 1, 4], [0, 5, 3, 4], [3, 4, 0, 0]], ld: 'bell', l2: 'tri', dens: 0.36, dr: 0, v: 0.026, gap: [14, 28] },
+    vila2: { md: 'dor', root: 220, bpm: 92, prog: [[0, 6, 3, 0], [0, 3, 6, 4], [5, 6, 0, 0], [3, 0, 6, 4]], ld: 'tri', l2: 'bell', dens: 0.4, dr: 0, v: 0.026, gap: [14, 28] },
+    world: { md: 'maj', root: 261.63, bpm: 96, prog: [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5], [5, 3, 4, 4], [0, 3, 1, 4]], ld: 'tri', l2: 'pulse', dens: 0.5, dr: 0, v: 0.028, gap: [16, 32] },
+    forest: { md: 'dor', root: 196, bpm: 84, prog: [[0, 3, 0, 6], [0, 6, 3, 4], [5, 3, 0, 0], [0, 1, 3, 0]], ld: 'tri', l2: 'bell', dens: 0.42, dr: 0, v: 0.028, gap: [18, 34] },
+    cave: { md: 'min', root: 146.83, bpm: 70, prog: [[0, 5, 0, 4], [0, 3, 5, 4], [5, 5, 3, 4], [0, 6, 5, 4]], ld: 'bell', l2: 'tri', dens: 0.3, dr: 0, v: 0.03, gap: [20, 40] },
+    snow: { md: 'lyd', root: 164.81, bpm: 66, prog: [[0, 1, 0, 4], [0, 5, 1, 4], [3, 1, 0, 0], [5, 4, 1, 0]], ld: 'bell', l2: 'tri', dens: 0.32, dr: 0, v: 0.028, gap: [20, 40] },
+    tower: { md: 'har', root: 164.81, bpm: 88, prog: [[0, 5, 3, 4], [0, 1, 0, 4], [5, 3, 1, 4], [0, 3, 5, 4]], ld: 'pulse', l2: 'bell', dens: 0.48, dr: 1, v: 0.03, gap: [10, 22] },
+    battle: { md: 'min', root: 220, bpm: 146, prog: [[0, 5, 6, 4], [0, 3, 4, 4], [5, 6, 0, 0], [3, 4, 5, 4], [0, 6, 5, 6]], ld: 'pulse', l2: 'tri', dens: 0.7, dr: 2, v: 0.03, gap: null },
+    boss: { md: 'har', root: 220, bpm: 156, prog: [[0, 0, 5, 4], [0, 1, 0, 4], [5, 3, 4, 4], [0, 5, 1, 4], [3, 3, 4, 4]], ld: 'pulse', l2: 'pulse', dens: 0.75, dr: 2, v: 0.032, gap: null }
+  };
+  var RS = ['1000100010001000', '1000000010001000', '1000101000001000', '1000000010000000', '1010100010000000', '1000100000101000', '1001001000001000', '1000001010001000'];
+  var RD = ['1010101010101000', '1000101010001010', '1011101000101010', '1010100010101010', '1000101110001010', '1010001010100010', '1000101000101110'];
+  function muFit(d, lo, hi) { while (d > hi) d -= 7; while (d < lo) d += 7; return d; }
+  function muBar(r, pat, ch, prev, lo, hi, cad) {
+    var out = [], st = [], i, tones = [ch, ch + 2, ch + 4, ch + 7, ch + 9, ch + 11, ch + 14];
+    for (i = 0; i < 16; i++) if (pat[i] === '1') st.push(i);
+    st.forEach(function (s, j) {
+      var d;
+      if (s % 8 === 0) d = tones.reduce(function (a, t) { return Math.abs(t - prev) < Math.abs(a - prev) ? t : a; }, tones[0]);
+      else d = prev + [-2, -1, -1, 1, 1, 2, 3, -3][Math.floor(r() * 8)];
+      if (cad && j === st.length - 1) d = ch + 7;
+      d = muFit(d, lo, hi); out.push({ s: s, d: d, n: (j + 1 < st.length ? st[j + 1] : 16) - s }); prev = d;
+    });
+    return { notes: out, prev: prev };
+  }
+  function muPhrase(r, p, S, lo, hi) {
+    var L = S.dens > 0.6 ? RD : RS, pk = function () { return L[Math.floor(r() * L.length)]; };
+    var rh = [pk(), pk(), 0, 0, pk(), pk()], bars = [], prev = lo + 3, i, res;
+    for (i = 0; i < 8; i++) {
+      var ch = p[i % p.length];
+      if (i === 2 || i === 3 || i === 6) {
+        var src = bars[i === 6 ? 0 : i - 2], sh = ch - src.ch;
+        var nn = src.notes.map(function (o) { return { s: o.s, d: muFit(o.d + sh, lo, hi), n: o.n }; });
+        if (nn.length && r() < 0.6) nn[nn.length - 1].d = muFit(nn[nn.length - 1].d + (r() < 0.5 ? 1 : -1), lo, hi);
+        bars.push({ ch: ch, notes: nn }); if (nn.length) prev = nn[nn.length - 1].d;
+      } else { res = muBar(r, i === 7 ? '1000100000000000' : rh[i], ch, prev, lo, hi, i === 7); bars.push({ ch: ch, notes: res.notes }); prev = res.prev; }
+    }
+    return bars;
+  }
+  function muVary(r, ph, lo, hi) {
+    return ph.map(function (b, i) { return { ch: b.ch, notes: b.notes.map(function (o) { return { s: o.s, n: o.n, d: (o.s % 8 && i < 7 && r() < 0.3) ? muFit(o.d + (r() < 0.5 ? 1 : -1), lo, hi) : o.d }; }) }; });
+  }
   var MU = {
-    theme: null, step: 0, next: 0, timer: 0,
+    theme: null, timer: 0, next: 0, song: null, bi: 0, si: 0, seed: 1,
     set: function (name) {
       if (this.theme === name) return;
-      this.theme = name; this.step = 0;
+      this.theme = name; this.song = null; this.seed = Math.floor(Math.random() * 1e6);
       if (!AU.ac) return;
-      if (name && !this.timer) { this.next = AU.ac.currentTime + 0.1; var self = this; this.timer = setInterval(function () { self.pump(); }, 40); }
+      if (this.out) { var o = this.out; o.gain.setTargetAtTime(0.0001, AU.ac.currentTime, 0.12); setTimeout(function () { try { o.disconnect(); } catch (e) {} }, 1500); this.out = null; }
+      if (name && !this.timer) { this.next = AU.ac.currentTime + 0.15; var self = this; this.timer = setInterval(function () { self.pump(); }, 40); }
+      if (name) { this.next = AU.ac.currentTime + 0.15; this.bi = 0; this.si = 0; }
       if (!name && this.timer) { clearInterval(this.timer); this.timer = 0; }
     },
     resume: function () { if (this.theme && !this.timer && AU.ac) { var t = this.theme; this.theme = null; this.set(t); } },
+    S: function () { return SONGS[this.theme] || SONGS.world; },
+    fq: function (d) { var S = this.S(), sc = MODES[S.md], o = Math.floor(d / 7), i = d - o * 7; return S.root * Math.pow(2, (o * 12 + sc[i]) / 12); },
+    newSong: function () {
+      var S = this.S(), r = rng(this.seed++ * 7919 + 13), P = S.prog, pk = function () { return P[Math.floor(r() * P.length)]; };
+      var pA = pk(), pB = pk(), pC = pk(), n = 0; while ((pC === pA || pC === pB) && n++ < 8) pC = pk();
+      var A = muPhrase(r, pA, S, 5, 13), A2 = muVary(r, A, 5, 13), B = muPhrase(r, pB, S, 7, 15), C = muPhrase(r, pC, S, 2, 10), bars = [];
+      function add(ph, o) { ph.forEach(function (b) { bars.push({ ch: b.ch, lead: o.l ? b.notes : null, l2: o.l2 ? b.notes : null, pad: !!o.pad, arp: !!o.arp, bass: !!o.bass, dr: o.dr | 0 }); }); }
+      var D = S.dr;
+      if (S.gap) {
+        add([{ ch: pA[0], notes: [] }, { ch: pA[1], notes: [] }], { pad: 1 });
+        add(A, { l: 1, pad: 1, bass: 1, dr: D });
+        add(B, { l2: 1, arp: 1, bass: 1, dr: D });
+        add(A2, { l: 1, pad: 1, arp: r() < 0.5, bass: 1, dr: D });
+        add(C, { l2: 1, pad: 1, bass: 1 });
+        add(A2, { l: 1, arp: 1, bass: 1, dr: D });
+        add([{ ch: pA[0], notes: [{ s: 0, d: 7, n: 16 }] }, { ch: 0, notes: [] }], { l: 1, pad: 1 });
+      } else {
+        add(A, { l: 1, bass: 1, dr: D, pad: 1 });
+        add(B, { l2: 1, arp: 1, bass: 1, dr: D });
+        add(A2, { l: 1, bass: 1, dr: D, arp: 1 });
+        add(C, { l2: 1, pad: 1, bass: 1, dr: 1 });
+      }
+      return bars;
+    },
+    tn: function (t, f, dur, type, vol, att, vib, det) {
+      var ac = AU.ac, o = ac.createOscillator(), gn = ac.createGain(), a = att || 0.01, hold = Math.max(a, dur * 0.65), rel = dur * 0.22 + 0.03;
+      o.type = type; o.frequency.setValueAtTime(f, t); if (det) o.detune.setValueAtTime(det, t);
+      if (vib && dur > 0.3) { var lf = ac.createOscillator(), lg = ac.createGain(); lf.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(0.4, dur)); lf.connect(lg); lg.connect(o.frequency); lf.start(t); lf.stop(t + hold + rel * 5); }
+      gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + a); gn.gain.setTargetAtTime(0.0001, t + hold, rel);
+      o.connect(gn); gn.connect(this.out); o.start(t); o.stop(t + hold + rel * 5);
+    },
+    voice: function (t, f, dur, kind, v) {
+      if (kind === 'tri') this.tn(t, f, dur, 'triangle', v * 1.7, 0.03, 1);
+      else if (kind === 'bell') { this.tn(t, f, Math.min(dur + 0.5, 1.8), 'sine', v * 1.7, 0.005); this.tn(t, f * 2, 0.45, 'sine', v * 0.35, 0.005); }
+      else this.tn(t, f, Math.min(dur, 0.9), 'square', v * 0.65, 0.008, 1);
+    },
+    kick: function (t, v) { var ac = AU.ac, o = ac.createOscillator(), gn = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14); gn.gain.setValueAtTime(v, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(gn); gn.connect(this.out); o.start(t); o.stop(t + 0.22); },
     pump: function () {
-      var th = THEMES[this.theme]; if (!th || !AU.ac) return;
-      var sd = 60 / th.bpm / 4;
-      while (this.next < AU.ac.currentTime + 0.2) {
-        var s = this.step % 16, l = th.lead[s], b = th.bass[s];
-        if (l) AU.toneAt(this.next, l, sd * 1.6, 'square', th.v);
-        if (b) AU.toneAt(this.next, b, sd * 2, 'triangle', th.v * 2.2);
-        if (th.hat && s % 2 === 1) AU.noiseAt(this.next, 0.04, 0.025, 6000);
-        this.next += sd; this.step++;
+      if (!AU.ac || !this.theme) return;
+      var ac = AU.ac, S = this.S(), sd = 60 / S.bpm / 4, v = S.v;
+      if (!this.bus) { this.bus = ac.createBiquadFilter(); this.bus.type = 'lowpass'; this.bus.frequency.value = 3200; var dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); dl.delayTime.value = 0.33; fb.gain.value = 0.28; wet.gain.value = 0.2; this.bus.connect(AU.master); this.bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(AU.master); }
+      if (!this.out) { this.out = ac.createGain(); this.out.gain.value = 1; this.out.connect(this.bus); }
+      while (this.next < ac.currentTime + 0.25) {
+        if (!this.song || this.bi >= this.song.length) {
+          var hadSong = !!this.song; this.song = this.newSong(); this.bi = 0; this.si = 0;
+          if (hadSong && S.gap) { this.next += S.gap[0] + Math.random() * (S.gap[1] - S.gap[0]); break; }
+        }
+        var b = this.song[this.bi], s = this.si, t = this.next, self = this, ch = b.ch;
+        if (b.lead) b.lead.forEach(function (o) { if (o.s === s) self.voice(t, self.fq(o.d), o.n * sd * 0.95, S.ld, v); });
+        if (b.l2) b.l2.forEach(function (o) { if (o.s === s) self.voice(t, self.fq(o.d), o.n * sd * 0.95, S.l2, v * 0.9); });
+        if (b.pad && s === 0) [0, 2, 4].forEach(function (k, i) { self.tn(t, self.fq(ch + k - 7), 16 * sd, 'triangle', v * 0.42, 0.35, 0, i === 1 ? 5 : -5); });
+        if (b.arp && s % 2 === 0) self.tn(t, self.fq(ch + [0, 2, 4, 7, 9, 7, 4, 2][s >> 1]), sd * 2.2, 'sine', v * 0.7, 0.005);
+        if (b.bass) {
+          if (S.dr >= 2) { if (s % 2 === 0) self.tn(t, self.fq(ch - 7 + (s === 6 || s === 14 ? 4 : 0)), sd * 1.8, 'triangle', v * 2, 0.005); }
+          else if (s === 0 || s === 8 || (s === 12 && this.bi % 2)) self.tn(t, self.fq(ch - 7 + (s === 8 && this.bi % 2 ? 4 : 0)), sd * (s === 12 ? 3 : 7), 'triangle', v * 2, 0.01);
+        }
+        if (b.dr) {
+          if (s === 0 || s === 8 || (b.dr > 1 && s === 10)) self.kick(t, b.dr > 1 ? 0.11 : 0.07);
+          if (b.dr > 1 && (s === 4 || s === 12)) AU.noiseAt(t, 0.09, 0.04, 2600);
+          if (s % 2 === 0) AU.noiseAt(t, 0.03, b.dr > 1 ? 0.018 : 0.01, 7000);
+        }
+        this.next += sd; this.si++; if (this.si >= 16) { this.si = 0; this.bi++; }
       }
     }
   };
 
   /* ================= TILES ================= */
   var SOLID = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 8: 1, 9: 1, 10: 1, 14: 1, 17: 1, 18: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 27: 1, 29: 1 };
-  var AT = document.createElement('canvas'); AT.width = 16 * 48; AT.height = 16;
+  var AT = document.createElement('canvas'); AT.width = 16 * 84; AT.height = 16;
   (function buildAtlas() {
     var a = AT.getContext('2d'), r = rng(11);
     function T(id, fn) { a.save(); a.translate(id * 16, 0); a.beginPath(); a.rect(0, 0, 16, 16); a.clip(); fn(); a.restore(); }
@@ -418,6 +529,46 @@
     T(44, met); T(45, function () { met(); rc('#6a6a78', 3, 3, 10, 10); rc('#8a8a98', 5, 5, 6, 6); rc('#2a2a33', 7, 7, 2, 2); rc('#ff8a2a', 1, 7, 2, 2); });
     T(46, vd); T(47, function () { vd(); rc('#3a1a6a', 5, 4, 6, 10); rc('#6a2aff', 7, 2, 2, 12); rc('#b88aff', 7, 2, 1, 6); rc('#0f0818', 4, 13, 8, 2); });
     [33, 35, 37, 39, 41, 43, 45, 47].forEach(function (k) { SOLID[k] = 1; });
+    /* peças novas das vilas */
+    function door2() { rc('#000', 3, 3, 10, 13); rc('#6b3f1d', 4, 4, 8, 12); rc('#8a5528', 4, 4, 8, 2); rc('#4e2c12', 7, 4, 1, 12); rc('#ffd36a', 10, 10, 1, 2); }
+    function win2() { rc('#000', 3, 3, 10, 9); rc('#6bb4ff', 4, 4, 8, 7); rc('#b9e0ff', 4, 4, 3, 3); rc('#000', 7, 4, 1, 7); rc('#000', 4, 7, 8, 1); }
+    function stoneW() { fill('#8a8a9a'); for (var y = 0; y < 16; y += 4) { rc('#5a5a6a', 0, y + 3, 16, 1); for (var x = (y / 4 % 2) * 4; x < 16; x += 8) rc('#5a5a6a', x, y, 1, 3); } rc('#a8a8b8', 1, 0, 6, 1); rc('#a8a8b8', 9, 4, 5, 1); }
+    function adobeW() { fill('#d89a5a'); dots('#c0844a', 14); dots('#e8b478', 10); rc('#b8783e', 0, 15, 16, 1); rc('#e8b478', 0, 0, 16, 1); }
+    function obsW() { fill('#2a2030'); dots('#3a2c44', 12); rc('#ff6a1a', 3, 5, 1, 3); rc('#ff6a1a', 4, 8, 2, 1); rc('#ff9a3a', 11, 10, 1, 3); rc('#1a1220', 0, 15, 16, 1); }
+    function logW() { fill('#8a5a30'); for (var y = 0; y < 16; y += 4) { rc('#5a3a1c', 0, y + 3, 16, 1); rc('#a8743a', 0, y, 16, 1); } rc('#6b4423', 4, 1, 1, 1); rc('#6b4423', 11, 9, 1, 1); }
+    T(48, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#d9c8a0', 5, 6, 6, 9); rc('#b9a77c', 9, 6, 2, 9); rc('#000', 4, 15, 8, 1); rc('#6b3f1d', 7, 11, 2, 4); rc('#8e342b', 4, 4, 8, 2); rc('#b8473a', 5, 3, 6, 1);
+      for (var i = 0; i < 6; i++) { rc('#f4ecd2', 7 - i, 4 - i, 1, 1); rc('#f4ecd2', 8 + i, 4 - i, 1, 1); rc('#f4ecd2', 7 - i, 5 + i, 1, 1); rc('#f4ecd2', 8 + i, 5 + i, 1, 1); }
+      rc('#6b4423', 7, 4, 2, 2); });
+    T(49, function () { fill('#b8902e'); dots('#9a7420', 12); for (var i = 0; i < 8; i++) { var x = (i * 2 + (i % 3)) % 15, y = 3 + (i * 5) % 9; rc('#e8c860', x, y, 1, 4); rc('#fff0a0', x, y, 1, 1); rc('#8a6a18', x + 1, y + 3, 1, 2); } });
+    T(50, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); for (var y = 2; y < 15; y++) { var w = Math.round((y - 1) * 0.55); rc('#000', 7 - w, y, w * 2 + 2, 1); rc('#d8c8a0', 8 - w, y, w * 2, 1); rc('#b8a47a', 8, y, w, 1); }
+      for (y = 9; y < 15; y++) { var w2 = Math.round((y - 8) * 0.5); rc('#3a2a1a', 8 - w2, y, w2 * 2, 1); } rc('#6b4423', 7, 0, 2, 3); rc('#c0392b', 9, 0, 3, 2); });
+    T(51, function () { rc('#5a4a3a', 1, 3, 2, 10); rc('#5a4a3a', 7, 3, 2, 10); rc('#5a4a3a', 13, 3, 2, 10); rc('#9aa0b0', 0, 5, 16, 1); rc('#9aa0b0', 0, 10, 16, 1); rc('#5a6070', 0, 6, 16, 1); rc('#5a6070', 0, 11, 16, 1); });
+    T(52, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#2a2a33', 7, 6, 2, 9); rc('#2a2a33', 5, 14, 6, 1); rc('#000', 5, 1, 6, 6); rc('#ffd36a', 6, 2, 4, 4); rc('#fff4c0', 7, 3, 2, 2); rc('#2a2a33', 5, 0, 6, 1); });
+    T(53, stoneW);
+    T(54, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#6b4423', 4, 1, 2, 14); rc('#ffd36a', 3, 0, 4, 1); rc('#000', 6, 2, 8, 10); rc('#a82a2a', 6, 2, 7, 9); rc('#c0392b', 6, 2, 7, 3); rc('#ffd36a', 8, 5, 3, 3); rc('#a82a2a', 6, 11, 2, 1); rc('#a82a2a', 11, 11, 2, 1); });
+    T(55, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#3a3a44', 7, 9, 2, 6); rc('#000', 3, 6, 10, 4); rc('#5a5a68', 4, 6, 8, 3); rc('#ff6a1a', 4, 3, 8, 3); rc('#ffb84d', 5, 1, 6, 4); rc('#fff0a0', 7, 2, 2, 3); });
+    T(56, adobeW);
+    T(57, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#000', 7, 5, 3, 11); rc('#8a6a3a', 8, 5, 1, 10); rc('#6b4a22', 8, 7, 1, 1); rc('#6b4a22', 8, 10, 1, 1); rc('#6b4a22', 8, 13, 1, 1);
+      rc('#1f6a28', 2, 3, 13, 2); rc('#2f8a3a', 3, 2, 11, 2); rc('#2f8a3a', 1, 4, 3, 3); rc('#2f8a3a', 13, 4, 3, 3); rc('#5ac850', 5, 1, 7, 1); rc('#1f6a28', 6, 0, 5, 1); rc('#c8782a', 7, 4, 2, 2); });
+    T(58, function () { fill('#2a64c8'); rc('#3677dc', 0, 0, 16, 4); rc('#8fc0ff', 1, 14, 4, 1); rc('#000', 1, 9, 14, 5); rc('#8a5a2b', 2, 9, 12, 4); rc('#a8743a', 2, 9, 12, 1); rc('#5a3a1c', 3, 12, 10, 1); rc('#4e2c12', 7, 1, 1, 8); rc('#f4ecd2', 8, 2, 5, 6); rc('#d8c8a0', 8, 6, 5, 1); });
+    T(59, obsW);
+    T(60, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#000', 5, 1, 6, 14); rc('#5ad8ff', 6, 2, 4, 12); rc('#bff4ff', 7, 2, 2, 8); rc('#2a8ac8', 9, 6, 1, 8); rc('#3a3a78', 4, 13, 8, 2); });
+    T(61, function () { roof('#d8a830', '#a87a18', '#f4d060'); });
+    T(62, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#000', 6, 1, 4, 14); rc('#000', 3, 4, 10, 4); rc('#9a9aa8', 7, 2, 2, 12); rc('#9a9aa8', 4, 5, 8, 2); rc('#c8c8d4', 7, 2, 1, 5); rc('#5a5a68', 5, 13, 6, 2); });
+    T(63, function () { rc('rgba(0,0,0,.25)', 2, 14, 12, 2); rc('#000', 2, 2, 12, 12); rc('#8a6a3a', 3, 3, 10, 10); rc('#c8963a', 4, 4, 8, 8); rc('#000', 6, 6, 4, 4); rc('#3a2a1a', 7, 7, 2, 2);
+      rc('#c8963a', 7, 0, 2, 3); rc('#c8963a', 7, 13, 2, 3); rc('#c8963a', 0, 7, 3, 2); rc('#c8963a', 13, 7, 3, 2); rc('#f4d070', 5, 4, 3, 1); });
+    T(64, function () { rc('rgba(0,0,0,.3)', 2, 13, 12, 3); rc('#5a3a1c', 2, 12, 12, 2); rc('#7a5230', 3, 11, 10, 1); rc('#8a8a9a', 1, 13, 2, 2); rc('#8a8a9a', 13, 13, 2, 2); rc('#ff4a1a', 4, 6, 8, 6); rc('#ff9a2a', 5, 4, 6, 7); rc('#ffe066', 6, 7, 4, 4); rc('#fff8c0', 7, 9, 2, 2); rc('#ff9a2a', 7, 2, 2, 2); });
+    T(65, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); rc('#6b4423', 1, 4, 2, 11); rc('#6b4423', 13, 4, 2, 11); rc('#000', 0, 0, 16, 5); for (var x = 0; x < 16; x += 4) { rc('#e04a3a', x, 1, 2, 3); rc('#f4ecd2', x + 2, 1, 2, 3); }
+      rc('#000', 1, 9, 14, 5); rc('#a8743a', 2, 9, 12, 4); rc('#ff7a3a', 3, 8, 2, 2); rc('#ffe066', 6, 8, 2, 2); rc('#7be08a', 9, 8, 2, 2); rc('#c84a8a', 11, 8, 2, 2); });
+    T(66, function () { roof('#2a9a8a', '#1f6a60', '#4ac8b8'); });
+    T(67, function () { roof('#7a3ab8', '#5a2a8a', '#a86ae8'); });
+    T(68, function () { roof('#5a6070', '#3a404e', '#7a8090'); });
+    T(69, function () { roof('#c8a050', '#9a7830', '#e0c070'); });
+    T(70, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); rc('#6b4423', 2, 1, 2, 9); rc('#6b4423', 12, 1, 2, 9); rc('#8e342b', 1, 0, 14, 2); rc('#000', 1, 8, 14, 7); rc('#8a8a9a', 2, 8, 12, 6); rc('#5a5a6a', 2, 11, 12, 1); rc('#2a64c8', 4, 9, 8, 2); rc('#8fc0ff', 5, 9, 3, 1); rc('#3a2a1a', 7, 2, 2, 1); rc('#9a6128', 8, 3, 1, 5); });
+    T(71, logW);
+    T(73, function () { stoneW(); door2(); }); T(74, function () { adobeW(); door2(); }); T(75, function () { obsW(); door2(); }); T(76, function () { logW(); door2(); });
+    T(77, function () { stoneW(); win2(); }); T(78, function () { adobeW(); win2(); }); T(79, function () { obsW(); win2(); }); T(80, function () { logW(); win2(); });
+    [48, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 78, 79, 80].forEach(function (k) { SOLID[k] = 1; });
   })();
   function shade(hex, f) {
     var s = hex.charAt(0) === '#' ? hex.slice(1) : hex; if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
@@ -497,7 +648,7 @@
   var NA = [
     { id: 'pantano', n: 'Pântano Esquecido', fl: 34, ob: 35, pt: 12, mu: 'forest', bg: ['#13200f', '#2f4a2a', '#2a3a22'],
       e: [['sapo', 'Sapo venenoso', 'slime', { g: '#a8d84a', G: '#4a6a1a', w: '#fff', k: '#1a2a08' }, 0, 'poison'], ['paria', 'Pária do brejo', 'goblin', { g: '#7a9a6a', G: '#3a5a3a', y: '#ffb84d', k: '#111', w: '#fff', c: '#4a3a2a' }, 0, 'steal']],
-      b: ['hidra', 'Hidra do Pântano', 'lobo', { g: '#5fb86a', G: '#2a6a3a', w: '#fff', r: '#ffe04d', k: '#0a1a0a' }, 7, 'fogo', 'poison', 0, 'Cada cabeça cortada nasce em dobro. Ssss... você não é o primeiro.', 'A Hidra afunda na lama e deixa uma escama reluzente.', ['Escama da Hidra', '+7 Defesa, +4 PV/turno', '#5fb86a', { def: 7, regen: 4 }]] },
+      b: ['hidra', 'Hidra do Pântano', 'lobo', { g: '#5fb86a', G: '#2a6a3a', w: '#fff', r: '#ffe04d', k: '#0a1a0a' }, 7, 'fogo', 'poison', 0, 'Cada cabeça cortada nasce em dobro. Ssss... você não é o primeiro.', 'A Hidra afunda na lama e deixa uma escama reluzente.', ['Escama da Hidra', '+7 Defesa, +4 de vida/turno', '#5fb86a', { def: 7, regen: 4 }]] },
     { id: 'deserto', n: 'Areias Rubras', fl: 32, ob: 33, pt: 1, mu: 'world', bg: ['#e8a860', '#f4d08a', '#d8b878'],
       e: [['escorpiao', 'Escorpião gigante', 'aranha', { k: '#8a3a1a', p: '#d86a2a', r: '#ffe04d' }, 0, 'poison'], ['mumia', 'Múmia errante', 'esqueleto', { b: '#d8cfa8', k: '#2a2010', r: '#5cffb8' }, 0, 'drain']],
       b: ['colossoareia', 'Colosso de Areia', 'esqueleto', { b: '#d8b060', k: '#3a2a10', r: '#ff7a2a' }, 6, 'gelo', 'stun', 0, 'Sou a duna que engole reinos inteiros. Vire areia comigo!', 'O Colosso desmorona em uma tempestade de areia, deixando um olho dourado.', ['Olho do Colosso', '+12 Ataque', '#ffb84d', { atk: 12 }]] },
@@ -512,7 +663,7 @@
       b: ['rainha', 'Rainha das Fadas', 'morcego', { p: '#ff9aff', P: '#8a2ab8', r: '#fff', w: '#fff' }, 9, 'fogo', 'poison', 1, 'Meu bosque é lindo, não é? Fique para sempre... como enfeite.', 'A Rainha se estilhaça em mil cristais e sua coroa cai.', ['Coroa de Cristal', '+9 Defesa, +5% crítico', '#ff9aff', { def: 9, crit: 0.05 }]] },
     { id: 'ceus', n: 'Reino das Nuvens', fl: 42, ob: 43, pt: 26, mu: 'world', bg: ['#5ab8ff', '#bfe4ff', '#eaf2ff'],
       e: [['harpiaceu', 'Harpia tempestuosa', 'morcego', { p: '#ffe04d', P: '#b88a1a', r: '#ff4d4d', w: '#fff' }, 5, 'drain', 1], ['nuvem', 'Nuvem viva', 'slime', { g: '#dfe8ff', G: '#7a8ac8', w: '#fff', k: '#2a2a5a' }, 6, 'stun', 0, 'raio']],
-      b: ['grifo', 'Grifo Tempestuoso', 'lobo', { g: '#f4e08a', G: '#a8782a', w: '#fff', r: '#ff4d4d', k: '#111' }, 7, 'gelo', 'stun', 1, 'O céu é meu reino! Caia, verme sem asas!', 'O Grifo despenca entre as nuvens e solta uma pena radiante.', ['Pena do Grifo', '+10 Ataque, +4 PM/turno', '#f4e08a', { atk: 10, mpr: 4 }]] },
+      b: ['grifo', 'Grifo Tempestuoso', 'lobo', { g: '#f4e08a', G: '#a8782a', w: '#fff', r: '#ff4d4d', k: '#111' }, 7, 'gelo', 'stun', 1, 'O céu é meu reino! Caia, verme sem asas!', 'O Grifo despenca entre as nuvens e solta uma pena radiante.', ['Pena do Grifo', '+10 Ataque, +4 de mana/turno', '#f4e08a', { atk: 10, mpr: 4 }]] },
     { id: 'cripta', n: 'Cripta dos Reis', fl: 28, ob: 29, pt: 7, mu: 'tower', bg: ['#0a0a14', '#2a2a3a', '#1a1a26'],
       e: [['guardareal', 'Guarda real morto', 'esqueleto', { b: '#b8b0d8', k: '#0a0a14', r: '#ffd24d' }, 0, 'stun'], ['espectro', 'Espectro real', 'morcego', { p: '#8affd8', P: '#1a6a5a', r: '#fff', w: '#fff' }, 5, 'drain', 1, 'fogo']],
       b: ['lich', 'Rei Lich', 'esqueleto', { b: '#d8e8ff', k: '#08081a', r: '#5cffb8' }, 6, 'fogo', 'poison', 0, 'Reinei por mil anos e reinarei por mais mil. Ajoelhe-se!', 'O Rei Lich desmorona, e sua coroa gélida rola pelo chão.', ['Coroa do Lich', '+12 Magia, +5 Defesa', '#5cffb8', { mag: 12, def: 5 }]] },
@@ -526,7 +677,7 @@
       e: [['serafim', 'Serafim caído', 'morcego', { p: '#ffd8a8', P: '#a8501a', r: '#ff2d2d', w: '#fff' }, 5, 'drain', 1], ['carrasco', 'Carrasco do Vazio', 'goblin', { g: '#5a3a8a', G: '#2a1a4a', y: '#ff2d5a', k: '#05020a', w: '#fff', c: '#1a0a2a' }, 0, 'stun']],
       b: ['arauto', 'Arauto do Vazio', 'esqueleto', { b: '#ffe0a8', k: '#1a0a05', r: '#ff2d2d' }, 6, 'raio', 'stun', 0, 'Nihilus dorme além deste portal. Ninguém acorda o Soberano!', 'O Arauto se desfaz em poeira dourada. O portão do trono se abre.', ['Cetro do Arauto', '+14 Ataque', '#ffe0a8', { atk: 14 }]] }
   ];
-  var FIN = ['nihil', 'Nihilus, Soberano do Vazio', 'nihil', 0, 0, '', 'poison', 0, 'Malakar era só um servo. Eu sou o fim de todas as luzes, ' + 'pequeno herói.', '', ['Coroa do Vazio', '+12 ATQ/MAG, +8 DEF, +4 PM, +5 PV/turno', '#b84aff', { atk: 12, mag: 12, def: 8, mpr: 4, regen: 5 }]];
+  var FIN = ['nihil', 'Nihilus, Soberano do Vazio', 'nihil', 0, 0, '', 'poison', 0, 'Malakar era só um servo. Eu sou o fim de todas as luzes, ' + 'pequeno herói.', '', ['Coroa do Vazio', '+12 Ataque/Magia, +8 Defesa, +4 de mana, +5 de vida/turno', '#b84aff', { atk: 12, mag: 12, def: 8, mpr: 4, regen: 5 }]];
   ART.nihil = { sc: 5, pal: { k: '#14081f', r: '#ff2d2d', w: '#fff', p: '#8a3aff' }, rows: ['..k........k..', '..kk......kk..', '...kkkkkkkk...', '..kkkkkkkkkk..', '..kkrrkkrrkk..', '..kkrrkkrrkk..', '..kkkkkkkkkk..', '...kkwkkwkk...', '.kkkkkkkkkkkk.', 'kkpkkkppkkkpkk', 'kkpkkkppkkkpkk', 'kk.kkkkkkkk.kk', '...kkkkkkkk...', '..kkk....kkk..'] };
   NA.forEach(function (a) { a.e.forEach(function (q) { rcol(q[0], q[2], q[3], q[4] || undefined); }); rcol(a.b[0], a.b[2], a.b[3], a.b[4]); });
   /* ================= NOVOS INIMIGOS E VISUAIS DE CHEFES ================= */
@@ -546,6 +697,34 @@
   var BOSSK = ['ent', 'guard', 'dragao', 'malakar', 'nihil'].concat(NA.map(function (q) { return q.b[0]; }));
   Object.keys(ART).forEach(function (k) { var bs = BOSSK.indexOf(k) >= 0 && !ART[k].nh; SPR[k] = mkSprite(ART[k].rows, ART[k].pal, ART[k].sc, false, bs); SPRW[k] = mkSprite(ART[k].rows, ART[k].pal, ART[k].sc, true, bs); });
 
+  /* ================= DESENHOS NOVOS DOS INIMIGOS ================= */
+  var PIX = {
+    slime: {"sc":4,"pal":"a072513b62c670c0dcb59d58c367e00c850f247a34gc3ffdeh003b11i4cbf5cj00bc4bk003710l227230m389349n349942","rows":[".....aaaaaaaaaa.....","..aaabbbbbbbbbbaaa..",".aabbccccccccccbbaa.","aabccccccccccccccbaa","abccccccccccccccccba","adeeeeeeeeeeeeeeeefa","adeeegheeeeeegheeefa","adeeehheeeeeehheeefa","adeeeeeeeeeeeeeeeefa","adeeeeeeeeeeeeeeeefa","aijjjkkkkkkkkkkjjjla","amjjjjkkkkkkkkjjjjla","aamjjjjjjjjjjjjjjlaa",".aamllnnnnnnnnnllaa.","...aaaaaaaaaaaaaa..."],"glow":[],"aura":"#08c453"},
+    bslime: {"sc":4,"pal":"afcf8c6bfff680cfffaeadebd0b5ed7b899fede35dgdcb35ch231c2eia68bd9jbc94ffka083d7lb88effm6948acne5c8ffo220051p9a7bd4qad85f0r6243a0s20004ct815ec7u785dab","rows":[".........aa.........","......bc.de.cb......","......bfbggbff......",".....hhhhhhhhhh.....","..hhhiiiiiiiiiihhh..",".hhiijjjjjjjjjjiihh.","hhkllllllllllllllkhh","hkllllllllllllllllkh","hkllllllllllllllllmh","hklllnollllllnolllmh","hkllloolllllloolllmh","hkllllllllllllllllmh","hpqqqqqqqqqqqqqqqqrh","hpqqqssssssssssqqqrh","htqqqqssssssssqqqqrh","hhtqqqqqqqqqqqqqqrhh",".hhtrruuuuuuuuurrhh.","...hhhhhhhhhhhhhh..."],"glow":[],"aura":"#b288fa"},
+    lobo: {"sc":2,"pal":"a232323b8a8f92cc4c6c8d686f71eaaacaffbbbcbfgc0c2c5hb7b9bcia1a3a5j25375ek46577elafb1e2m4f6ebcn70777ao63696bpa59f9fq433f3frbcbec1sacaeb1t3f3b3bu96989av7a8183","rows":["....a..........a....","...aba........aca...","...acba......acda...","..ababca....aceaba..","..acaaccaaaaceaaba..","..acaacfccccfeaaca..","..abaacffffffeaaca..","..abacffffffffcaba..","...acffffffffffca...","..aghhhihhhhihhhga..",".aghhhjaghhiaklhhga.","..aghlmknnhnkmlhia..",".aghhhhhhhnhhhhhhga.","agihhhhhhhnhhhhhhiga",".aaghhhhhiohhhhhiaa.",".aghhhphiaaghphhhga.","..aghhqhiaaghqhhia..","..aghhhqhgghqhhhia..","...arssstsstsssua...","....arsssttsssua....","....arssssssssua....",".....arssssssua.....",".....arussssuua.....","......aarssuaa......","........arua........",".........aa.........",".........vv........."],"glow":[],"aura":"#b5b5b6"},
+    lobosom: {"sc":2,"pal":"a111010b767b79c625e5dd3c3736e4a4544f606664g6e7371h403b3ai383433j595454k585e5cl631e22m833f43n702227oad353fp4d4948q535856r3c3737s343030t484d4bu888181","rows":["....a..........a....","...aaa........aba...","...abaa......abaa...","..aaaaca....acdaaa..","..abaaccaaaacdaaaa..","..abaaceccccedaaba..","..aaaabeeeeeedaaba..","..aaabfffeeeeecaaa..","...abfeeffeeeeeca...","..aghhhihhhhihhhja..",".agkhhlajihiamhhhja.","..ajhnomiajhmonhia..",".ajhkkhhhjajhhkkhja.","ajihhkkhhiajhhhkhija",".aajhhkkhiajhhhkiaa.",".ajhhhikiaajhikkhja.","..ajhiajiaajiajkia..","..ajhkjajjjiajhhia..","...apqrpapsaprrsa...","....aprrpaaprrta....","....aprrrppqqqta....",".....aprqqqqqsa.....",".....apsrrrrssa.....","......aaprrsaa......","........apsa........",".........aa.........",".........uu........."],"glow":[[6,11],[13,11]],"aura":"#434141"},
+    lobogelo: {"sc":2,"pal":"a232a2dbb1d9ecceafbffd95c2d8ecaeffefb1dbecgc1ecfehe7faffie9fbffjbeebfekc6eefele6faffm209be1n005689o0e84b7pa0d1e8qa7cfe0r8db8ccsc3ecfetb3ddefu9cc1d0vbdcdd1wd8ebf0x37434cy212b34z8a8780A6a6761","rows":["....a..........a....","...aba........aca...","...acba......acda...","..ababea....aefaba..","..acaaeeaaaaefaaba..","..acaaegeeeegfaaca..","..abaacggggggfaaca..","..abachhhgggggeaba..","...achgghhgggggea...","..aijjjjjjjjjjjjka..",".ailjjmnjjjjnmjjjka.","..akjjmojpjjomjjqa..",".akjlljjjjpjjjlljka.","akqjjlljjjpjjjjljqka",".aakjjlljqrjjjjlqaa.",".akjjjqlqaakjqlljka.","..akjqakqaakqaklqa..","..akjjkakkkqakjjqa..","...asttsasuasttua...","....asttsaasttva....","....astttsswwwua....",".....astwwwwtua.....",".....asuttttuua.....","......aasttuaa......","........asua........",".........xy.........",".........zA........."],"glow":[[6,10],[13,10],[6,11],[7,11],[12,11],[13,11]],"aura":"#b7e4f7"},
+    esqueleto: {"sc":2,"pal":"a2c2b29bf4f2e6cf3f0e2de1ded0ebdb9a7fa88173g867f75h331b12iada897jc6c2b3k442e26laf8b7fmf4f1e4nd5c7c3o706459p280f05qa37a6cr230d04sf2efe0tbab5a2u80786evd5d2c5w504438x372016y260e05z210c04A997366Ba98376Ce3e1d3D898178Eafaa98F69625aG787167Hc6c4b8","rows":["..aaaaaaaaaaaa..",".aabbbbbbbbbbaa.","aabccccccccccbaa","abccccccccccccba","abccccccccccccda","abeffecccceffeda","abghhgccccghhgda","abeggeciiceggeda","aabccciaajcccdaa",".abcdcejjecdcda.",".abdabdaabdabda.","..aaaaaaaaaaaa..","....kklmmlka....",".nokpppqqppkkl..",".kpppppppppppr..",".kpppppppppppr..",".akrpppppppppra.",".amakppppstppra.","ama.akppqsspppma","ama.ampppuqpppva","ama..ampppppppva","ama...amrrppprva","ama...aaaakrwama",".a...akkkka...a.","....axyyyyxa....","...axyyzzyyxa...","...axAzaaxyza...","...aBCzaaxyza...","...aDEzDDzyza...","...axzaDFaxza...","...axzaDFaxza...","...aBzaDFaxza...","...acCDFFDFza...","..acCGF..Daxxa..",".acHGF....DGHca.","..aaD......Daa.."],"glow":[],"aura":"#ebe8d8"},
+    goblin: {"sc":2,"pal":"a1c2413ba0d365c91cc4cd81bb3eec69f7af53802bg9ad05bh8bc943i7ab13bj2f3983k101b71l99aa9fm598a2en0e1863od8dae3pffffffq2d40aar3c52e2s2339cdt93cd50u83bd3fv3d53b3wf0f0f0x384dd4y2a3ca0z72a537A240e04B804f24C5b3719D65923dE497126F906035G1f0c03H352016I98714cJbe9268K596a35L475924M3e4e1fN5e7440","rows":[".........aaaaaa.........",".......aabbbbbbaa.......","......abbccccccbba......",".....abccccccccccba.....","....abccccccccccccba....","...abccccccccccccccba...",".aaabccccccccccccccdaaa.","aebbcccdffccccffdcccbbea",".abcccdaaabccdaaabcccda.","..abccdaabccccbaabccda..","...abccbbccccccbbccda...","...aghhhhhhhhhhhhhhia...","...aghhhhhhhhhhhhhhia...","...aghhhhhhhhhhhhhhia...","....agihhhhhhhhhhiia....",".....aajklmmlkkknaa.....",".....ajkklllokkkkja.....","....ajkkkllopkkkkkja....","....ajkkkloppkkkkkna....","...appkkqopppqqkkkppa...","..aghhpqqoppprsqkphhga..",".aghhhhqrpppprrsqhhhhga.",".atuuuuvvwwwwvxvyuuuuza.","atuuuuuAAAAAAAAAAuuuuuta","atuuuuuBBBCCAAAAAuuuuuza","aDuuuuzBBCCAAAAAAzuuuuEa",".aDEEEaFCAAGGAAAGaDEEEa.","..aaaaaHABIaaJBAGaaaaa..","......aHAAGaaHAAGa......","......aKLLMaaKLLMa......","......aKLLMaaKLLMa......",".....aKNNNMaKNNNMa......"],"glow":[],"aura":"#89bb50"},
+    aranha: {"sc":4,"pal":"a101010b5e5b5ac454140d373332ec5677cfad566bg545150h343030i3b3736j494544","rows":["..........aaaaa...",".........abbbbba..","........abcccccba.","....aaaaabdcccccba","...aefgaaaaghiiiha","..agagaggaaaaghhaa",".agaagaaagaggaaaaa","aja.aja.ajaaajaaa.","aja.aja.aja.ajaa..",".a...a...a...aa..."],"glow":[[4,4],[5,4]],"aura":"#3e3d3d"},
+    abelha: {"sc":4,"pal":"a2c2715bf3fafacd0e7ecdf1f9f9edfe8e8f816961g9f6141hffda51i1f0f00jffdf68kd04c0dlffd41bm914925ne0c047o575141p995634q773c1erf0c719s1d0e00t190c00ud1b342vffdd5d","rows":["...aaa..aaa....","..aabbaabbaa...","..abccbbccba...",".aaabdccdeaaa..","aafghhihhijjaa.","afiklhillilljaa","afmkllillillnoa","aapqrrsrrtuuaaa",".aaavutuuaaaa..","...aaaaaaaa...."],"glow":[],"aura":"#efd05b"},
+    javali: {"sc":3,"pal":"a191410b947159c775b4bd845b3ee744c30fb83832gf1d3d5hc4908ei7d5234j6f5140kd63835l4e3020me3b0adnffffffodfa4a1pe0e0e0q6e482er8e684es865e42t764d31u67432bv422f25w311d14x2b1911y654533z8a867f","rows":[".....aaaaaaaaaaaa.......","...aaabbbbbbbbccaaaa....","..aabbddddddddddccbaa...",".aabdedddddddddddddcaa..","aabdeafdddddddddddddca..","aghiijkiiiiiiiiiiiiilaa.","agamniiiiiiiiiiiiiiiija.","aggoniiiiiiiiiiiiiiiila.","aajpqiiiiiiiiiiiiiiiiira",".aaaariiqiiiqiiiiiiiiqla","....astuastuavttwwttxaya","....astuastuavttwwttxaya","....asuuasuuavuuxxuuxza.","....avaaavaaaaaaaaaaaz.."],"glow":[[6,4],[6,5]],"aura":"#79563e"},
+    morcego: {"sc":3,"pal":"a1e1924ba68cd2c9070cad352e46e896bbaf5b31aagc59ef0hbc8feei987acbj704bb1ka185cfl7851bem5226a6n8a68c6oc198efpb889edq60255er8165b0sa279d1t6a47a7ufefbffv9373c8w08001ax9b7dccybd91eezefecf0A8a6cbcB62429cC1a122eD795ea4E9770c2","rows":["aaa.............aaa","abaa.aaa...aaa.aaba","acbaaabaaadacaaabea","abfbaabggghgiddbfja","aklmnopqqpqqpplmlra","aaklmsppppppppmlraa",".aaktakpuvuvtwlraa.","..aaxaayzAzBaaxaa..","...aa..CDEBa..aa...","........aaa........"],"glow":[],"aura":"#9379bd"}
+  };
+  function mkPix(a, white) {
+    var pal = {}, i, x, y, sc = a.sc, h = a.rows.length, w = a.rows[0].length;
+    for (i = 0; i < a.pal.length; i += 7) pal[a.pal[i]] = '#' + a.pal.substr(i + 1, 6);
+    var c = document.createElement('canvas'); c.width = (w + 2) * sc; c.height = (h + 2) * sc; c.pad = sc; var q = c.getContext('2d');
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { var ch = a.rows[y][x]; if (ch === '.') continue; q.fillStyle = white ? '#fff' : pal[ch]; q.fillRect((x + 1) * sc, (y + 1) * sc, sc, sc); }
+    if (!white) a.glow.forEach(function (gl) {
+      var gx = (gl[0] + 1.5) * sc, gy = (gl[1] + 1.5) * sc, gg = q.createRadialGradient(gx, gy, 0, gx, gy, sc * 2.4);
+      gg.addColorStop(0, 'rgba(255,255,255,.5)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      q.globalCompositeOperation = 'lighter'; q.fillStyle = gg; q.fillRect(gx - sc * 3, gy - sc * 3, sc * 6, sc * 6); q.globalCompositeOperation = 'source-over';
+    });
+    c.aura = a.aura; return c;
+  }
+  Object.keys(PIX).forEach(function (k) { SPR[k] = mkPix(PIX[k]); SPRW[k] = mkPix(PIX[k], true); });
+
   /* ================= DADOS ================= */
   var WEAP = [0, 3, 7, 12, 18], ARM = [0, 2, 5, 9, 14];
   var CLS = {
@@ -556,7 +735,7 @@
       skills: [{ n: 'Golpe Poderoso', lvl: 1, mp: 4, t: 'dmg', s: 'atk', p: 2.0 }, { n: 'Segundo Fôlego', lvl: 3, mp: 6, t: 'healpct', p: 0.4 }, { n: 'Fúria', lvl: 5, mp: 8, t: 'dmg', s: 'atk', p: 3.0 }, { n: 'Terremoto', lvl: 7, mp: 14, t: 'dmg', s: 'atk', p: 4.6 }, { n: 'Lâmina Celeste', lvl: 9, mp: 18, t: 'dmg', s: 'atk', p: 6.0 }, { n: 'Grito de Guerra', lvl: 11, mp: 10, t: 'buff' }, { n: 'Fim dos Tempos', lvl: 13, mp: 30, t: 'dmg', s: 'atk', p: 9.0 }]
     },
     mago: {
-      n: 'Mago', d: 'Frágil, mas com magias devastadoras e cura. Gasta muito PM.', base: { maxhp: 28, maxmp: 24, atk: 4, def: 3, mag: 10 },
+      n: 'Mago', d: 'Frágil, mas com magias devastadoras e cura. Gasta muita mana.', base: { maxhp: 28, maxmp: 24, atk: 4, def: 3, mag: 10 },
       grow: { maxhp: [4, 6], maxmp: [4, 6], atk: [0, 1], def: [0, 2], mag: [2, 3] }, crit: 0.06,
       pal: { body: '#5b4bd1', hair: '#e8e8f5', skin: '#f2c9a0', legs: '#2d2570' }, w: ['Cajado de galho', 'Cajado de carvalho', 'Cajado rúnico', 'Cajado lunar', 'Cajado da Aurora'],
       skills: [{ n: 'Bola de Fogo', lvl: 1, mp: 5, t: 'dmg', s: 'mag', p: 2.2, el: 'fogo' }, { n: 'Cura', lvl: 2, mp: 6, t: 'heal', p: 2.2 }, { n: 'Raio', lvl: 4, mp: 9, t: 'dmg', s: 'mag', p: 3.4, el: 'raio' }, { n: 'Nova Estelar', lvl: 7, mp: 16, t: 'dmg', s: 'mag', p: 5.2 }, { n: 'Meteoro', lvl: 9, mp: 22, t: 'dmg', s: 'mag', p: 7.0, el: 'fogo' }, { n: 'Cura Maior', lvl: 11, mp: 16, t: 'heal', p: 4.5 }, { n: 'Ruptura Arcana', lvl: 13, mp: 36, t: 'dmg', s: 'mag', p: 10 }]
@@ -590,17 +769,17 @@
     guard: { n: 'Guardião de Pedra', hp: 720, atk: 56, def: 20, xp: 600, gold: 450, spr: 'guard', boss: 1, weak: 'raio', sp2: 'stun', cm: 'Os olhos do Guardião brilham em azul...', hm: 'desfere um golpe de pedra!', sm: 'ruge e atordoa você!' },
     dragao: { n: 'Dragão de Gelo', hp: 980, atk: 70, def: 14, xp: 950, gold: 700, spr: 'dragao', boss: 1, fly: 1, weak: 'fogo', sp2: 'stun', cm: 'O Dragão inspira fundo... o ar congela!', hm: 'sopra uma tempestade de gelo!', sm: 'congela você com o hálito!' },
     malakar: { n: 'Malakar', hp: 1500, atk: 88, def: 22, xp: 0, gold: 1000, spr: 'malakar', boss: 1, sp2: 'poison', cm: 'Malakar canaliza a escuridão dos fragmentos!', hm: 'lança um raio sombrio!', sm: 'drena sua força vital!' },
-    boss: { crown: 1, n: 'Rei Gosma', hp: 240, atk: 27, def: 6, xp: 220, gold: 250, spr: 'bslime', boss: 1 }
+    boss: { crown: 0, n: 'Rei Gosma', hp: 240, atk: 27, def: 6, xp: 220, gold: 250, spr: 'bslime', boss: 1 }
   };
   var ITEMS = {
-    potion: { n: 'Poção', d: 'Recupera 40 PV', price: 15, hp: 40 },
-    super: { n: 'Super Poção', d: 'Recupera 120 PV', price: 50, hp: 120 },
-    ether2: { n: 'Éter Maior', d: 'Recupera 60 PM', price: 70, mp: 60 },
+    potion: { n: 'Poção', d: 'Recupera 40 de vida', price: 15, hp: 40 },
+    super: { n: 'Super Poção', d: 'Recupera 120 de vida', price: 50, hp: 120 },
+    ether2: { n: 'Éter Maior', d: 'Recupera 60 de mana', price: 70, mp: 60 },
     antidote: { n: 'Antídoto', d: 'Cura veneno', price: 12 },
     erva: { n: 'Erva Luminosa', d: 'Item de missão', price: 0 },
-    ether: { n: 'Éter', d: 'Recupera 20 PM', price: 25, mp: 20 },
+    ether: { n: 'Éter', d: 'Recupera 20 de mana', price: 25, mp: 20 },
     bomb: { n: 'Bomba', d: 'Causa dano forte ao inimigo', price: 30 },
-    elixir: { n: 'Elixir da Aurora', d: 'Recupera todo o PV', price: 0, hp: 9999 }
+    elixir: { n: 'Elixir da Aurora', d: 'Recupera toda a vida', price: 0, hp: 9999 }
   };
 
   /* ================= MAPAS ================= */
@@ -712,11 +891,11 @@
     { id: 'luz', n: 'Luz Sagrada', lvl: 1, mp: 18, t: 'heal', p: 5.5, price: 1400, tier: 4 }
   ];
   var SHN = [['Tobias', 'Loja do Tobias'], ['Hana', 'Mercado do Arvoredo'], ['Orik', 'Feira de Musgo'], ['Mira', 'Empório da Mira'], ['Dorn', 'Arsenal do Cume'], ['Selene', 'Bazar do Refúgio']];
-  var LOOK = { skin: ['#f9dcc0', '#f2c9a0', '#d9a273', '#b57a4d', '#8a5632', '#5e3a22'], hair: ['#2b2b2b', '#6b3a1d', '#c9a227', '#c0392b', '#e8e8f5', '#3a6ad0', '#7a3fd0'], body: ['#c0392b', '#5b4bd1', '#2f7d5b', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8'], legs: ['#4a2c1a', '#2d2570', '#1f3d33', '#3a3a48', '#6b2a4a', '#5a5a60'] };
+  var LOOK = { skin: ['#f9dcc0', '#f2c9a0', '#d9a273', '#b57a4d', '#8a5632', '#5e3a22'], hair: ['#2b2b2b', '#6b3a1d', '#c9a227', '#c0392b', '#e8e8f5', '#3a6ad0', '#7a3fd0'], body: ['#c0392b', '#5b4bd1', '#2f7d5b', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8'], legs: ['#c0392b', '#5b4bd1', '#2f7d5b', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8', '#4a2c1a', '#2d2570', '#1f3d33', '#6b2a4a', '#5a5a60'] };
   var STY = ['Curto', 'Longo', 'Espetado', 'Careca'], MT = 'main', MF = '';
-  function heroPal() { var p = CLS[H.cls].pal, c = H.cu || {}, o = (c.o && OUTI[c.o]) || null; return { body: o ? o.body : c.body || p.body, hair: c.hair || p.hair, skin: c.skin || p.skin, legs: o ? o.legs : c.legs || p.legs, hs: c.hs | 0, o: o }; }
+  function heroPal() { var p = CLS[H.cls].pal, c = H.cu || {}, o = cosOn('traje'); return { body: o ? o.body : c.body || p.body, hair: c.hair || p.hair, skin: c.skin || p.skin, legs: o ? o.legs : c.legs || p.legs, hs: c.hs | 0, o: o, cls: H.cls, mn: cosOn('mana'), hd: c.hd || '' }; }
   function hairX(r, p) { if (p.hs === 1) { r(p.hair, 2, 4, 2, 5); r(p.hair, 9, 4, 2, 5); } else if (p.hs === 2) { r(p.hair, 4, -1, 2, 1); r(p.hair, 7, -2, 2, 2); } else if (p.hs === 3) r(p.skin, 3, 0, 7, 5); }
-  function drawPv(c2) { var og = g; g = c2.getContext('2d'); g.clearRect(0, 0, 20, 24); drawChar(2, 7, 'down', heroPal(), 0, false, H.aLv); g = og; }
+  function drawPv(c2) { var og = g; g = c2.getContext('2d'); g.clearRect(0, 0, 20, 24); drawChar(2, 8, 'down', heroPal(), 0, false, H.aLv); g = og; }
   function town(id, name, fill, mus, rf, ic, w, e, seed) {
     var m = newMap(id, name, 20, 14, fill, mus); border(m, 2); R(m, 1, 7, 18, 1, 1); R(m, 5, 6, 1, 1, 1); R(m, 14, 6, 1, 1, 1); S(m, 0, 7, 1); S(m, 19, 7, 1);
     house(m, 3, 2, rf[0]); house(m, 12, 2, rf[1]); scatter(m, 2, 9, seed, fill);
@@ -751,7 +930,7 @@
     if (H.bLv < bc) { var bp = BOWPR[H.bLv]; row(BOWN[H.bLv + 1], 'arco, poder ' + BOWP[H.bLv + 1], bp + ' G', function () { buyX(bp, function () { H.bLv++; toast('Novo arco equipado!'); }, 'b'); }).dataset.k = 'b'; }
     else row(BOWN[H.bLv], 'arco equipado', '—', function () {}, true);
     if (H.bLv) ['arrow', 'farrow', 'rarrow'].forEach(function (k) { if (k === 'arrow' || t >= 1) row(ITEMS[k].n + ' (' + H.inv[k] + ')', ITEMS[k].d, ITEMS[k].price + ' G', function () { buyX(ITEMS[k].price, function () { H.inv[k] += 10; }, k); }).dataset.k = k; });
-    SPELLS.forEach(function (s) { if (!H.sp[s.id] && t >= s.tier) row('Tomo: ' + s.n, 'magia, ' + s.mp + ' PM', s.price + ' G', function () { buyX(s.price, function () { H.sp[s.id] = 1; toast('Magia aprendida: ' + s.n); }, 's' + s.id); }).dataset.k = 's' + s.id; });
+    SPELLS.forEach(function (s) { if (!H.sp[s.id] && t >= s.tier) row('Tomo: ' + s.n, 'magia, ' + s.mp + ' de mana', s.price + ' G', function () { buyX(s.price, function () { H.sp[s.id] = 1; toast('Magia aprendida: ' + s.n); }, 's' + s.id); }).dataset.k = 's' + s.id; });
   }
   function renderLook(box) {
     var h = document.createElement('h2'); h.id = 'menuH'; h.textContent = 'Aparência'; box.appendChild(h);
@@ -764,10 +943,16 @@
         b.addEventListener('click', function () { H.cu[c[1]] = col; SFX.ok(); MF = b.dataset.f; renderMenu(); }); w.appendChild(b);
       });
     });
+    var HDN = { mago: 'Cor do chapéu', guerreiro: 'Cor da faixa', ladino: 'Cor do capuz' }, HDC = ['#3a2a90', '#c0392b', '#2a4a34', '#2d2570', '#e0a030', '#d0558a', '#3a3a48', '#f4ecd2', '#2a8fa8', '#6b4423', '#5b4bd1', '#2f7d5b', '#14141c', '#ffffff'];
+    if (HDN[H.cls]) { var wh = sec(HDN[H.cls]), cur = heroPal().hd || (heroPal().o ? heroPal().o.gear : GEAR[H.cls].hd);
+      HDC.forEach(function (col, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = col; b.setAttribute('aria-label', HDN[H.cls] + ' ' + (i + 1)); b.setAttribute('aria-pressed', cur === col ? 'true' : 'false'); b.dataset.f = 'hd' + i; b.addEventListener('click', function () { H.cu.hd = col; SFX.ok(); MF = b.dataset.f; renderMenu(); }); wh.appendChild(b); }); }
     var w2 = sec('Estilo do cabelo');
     STY.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw t'; b.textContent = s; b.setAttribute('aria-pressed', heroPal().hs === i ? 'true' : 'false'); b.dataset.f = 'hs' + i; b.addEventListener('click', function () { H.cu.hs = i; SFX.ok(); MF = b.dataset.f; renderMenu(); }); w2.appendChild(b); });
-    var w3 = sec('Trajes (compre no Guarda-roupa das lojas; cobrem a armadura só no visual)'); H.ow = H.ow || {};
-    [{ id: '', n: 'Nenhum', r: 0 }].concat(OUTFITS.filter(function (o) { return H.ow[o.id]; })).forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw t rar' + o.r; b.textContent = o.n; b.setAttribute('aria-pressed', (H.cu.o || '') === o.id ? 'true' : 'false'); b.dataset.f = 'o' + o.id; b.addEventListener('click', function () { H.cu.o = o.id; SFX.equip(); MF = b.dataset.f; renderMenu(); }); w3.appendChild(b); });
+    H.ow = H.ow || {};
+    ['traje', 'mana', 'truque'].forEach(function (k) {
+      var K = COSK[k], w3 = sec({ traje: 'Trajes', mana: 'Mana', truque: 'Truques' }[k] + ' (compre nas lojas)');
+      [{ id: '', n: 'Nenhum', r: 0 }].concat(COS.filter(function (o) { return o.k === k && H.ow[o.id]; })).forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sw t rar' + o.r; b.textContent = o.n; b.setAttribute('aria-pressed', (H.cu[K[0]] || '') === o.id ? 'true' : 'false'); b.dataset.f = K[0] + (o.id || '-'); b.addEventListener('click', function () { H.cu[K[0]] = o.id; SFX.equip(); MF = b.dataset.f; renderMenu(); }); w3.appendChild(b); });
+    });
     var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'btn ghost'; bk.textContent = 'Voltar'; bk.addEventListener('click', function () { MT = 'main'; renderMenu(); }); box.appendChild(bk);
     (box.querySelector('[data-f="' + MF + '"]') || box.querySelector('.sw')).focus({ preventScroll: true });
   }
@@ -1086,11 +1271,11 @@
       { id: 'ruan', map: 'vila', name: 'Guarda Ruan', x: 18, y: 7, pal: { body: '#5a6a7a', hair: '#3a2a1a', skin: '#e8b88a', legs: '#2a3a4a' }, wander: 0, dir: 'left', talk: function () {
         if (H.lvl < 3) say([{ n: 'Ruan', t: 'Os campos a leste têm gosmas, lobos e morcegos. Treine até o nível 3 antes de pensar na caverna.' }]);
         else say([{ n: 'Ruan', t: 'Você parece forte, ' + H.name + '. A trilha segue para o norte, depois da ponte sobre o lago.' }]); } },
-      { id: 'teo', map: 'vila', name: 'Teo', x: 12, y: 12, pal: { body: '#e0a030', hair: '#2a1a0a', skin: '#f2c9a0', legs: '#5a3a1a' }, wander: 3, talk: function () { say([{ n: 'Teo', t: 'Quando eu crescer, vou ser um herói que nem você!' }, { n: 'Teo', t: 'Dica: mago sem PM é só um sujeito de camisola. Compre éter!' }]); } },
+      { id: 'teo', map: 'vila', name: 'Teo', x: 12, y: 12, pal: { body: '#e0a030', hair: '#2a1a0a', skin: '#f2c9a0', legs: '#5a3a1a' }, wander: 3, talk: function () { say([{ n: 'Teo', t: 'Quando eu crescer, vou ser um herói que nem você!' }, { n: 'Teo', t: 'Dica: mago sem mana é só um sujeito de camisola. Compre éter!' }]); } },
       { id: 'dara', map: 'campo', name: 'Caçadora Dara', x: 22, y: 12, pal: { body: '#3a7a4a', hair: '#8a3a1a', skin: '#e8b88a', legs: '#2a4a2a' }, wander: 0, dir: 'left', talk: function () {
         say([{ n: 'Dara', t: 'Já enfrentei o Rei Gosma de longe. Quando ele se enche de ar, vem um golpe terrível.' }, { n: 'Dara', t: 'Escolha Defender nessa hora e o dano cai pela metade.' }]); } }
     ];
-    NPCS = NPCS.concat(extraNpcs(), townNpcs()); NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; });
+    NPCS = NPCS.concat(extraNpcs(), townNpcs(), vilaNpcs()); NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; });
     NPCS = NPCS.concat(sqNpcs()); NPCS.forEach(function (n) { if (n.id === 'lia') n.talk = liaTalk; if (n.id === 'ruan') n.talk = ruanTalk; }); sqHook();
     NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; n.rx = n.x; n.ry = n.y; n.dir = n.dir || 'down'; n.t = rnd(0.5, 2.5); n.mv = false; n.wt = 0; });
     sqChests();
@@ -1181,19 +1366,19 @@
       SFX.ok();
       if (it.type === 'text') say([{ n: '', t: it.t }]);
       else if (it.type === 'inn') innTalk(it);
-      else if (it.type === 'shop') { var ti = it.tier || 0; say([{ n: SHN[ti][0], t: 'Bem-vindo à ' + SHN[ti][1] + '! Dê uma olhada à vontade.' }], function () { openShop(ti); }); }
+      else if (it.type === 'shop') { var ti = it.tier || 0, sn = it.sn === undefined ? ti : it.sn; say([{ n: SHN[sn][0], t: 'Bem-vindo à ' + SHN[sn][1] + '! Dê uma olhada à vontade.' }], function () { openShop(ti, sn); }); }
       return;
     }
     if (tile === 19) say([{ n: '', t: 'O poço está seco. Só há lama no fundo.' }]);
     else if (tile === 10) say([{ n: '', t: 'O baú está vazio.' }]);
   }
   function innTalk(it) { var c = it.cost, spot = it.sp || [U.x, U.y + 1];
-    var cost = c || 20;
-    say([{ n: 'Estalajadeira', t: 'Quer descansar? Uma noite custa ' + cost + ' de ouro e você acorda novinho em folha. Seu ouro: ' + H.gold + '.' }], null, [
+    var cost = c || 20, IK = it.nm || 'Estalajadeira';
+    say([{ n: IK, t: 'Quer descansar? Uma noite custa ' + cost + ' de ouro e você acorda novinho em folha. Seu ouro: ' + H.gold + '.' }], null, [
       { t: 'Descansar', fn: function () {
-        if (H.gold < cost) { SFX.no(); say([{ n: 'Estalajadeira', t: 'Ah, parece que faltou ouro. Volte quando tiver.' }]); return; }
-        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: 'Estalajadeira', t: 'Bom dia! PV e PM totalmente restaurados. Seu progresso foi salvo.' }]); });
-      } }, { t: 'Marcar retorno', fn: function () { F.sp = { map: U.map, x: spot[0], y: spot[1] }; SFX.heal(); saveGame(); say([{ n: 'Estalajadeira', t: 'Pronto! Se você cair em batalha, acordará aqui: ' + MAPS[U.map].name + '.' }]); } }, { t: 'Agora não' }]);
+        if (H.gold < cost) { SFX.no(); say([{ n: IK, t: 'Ah, parece que faltou ouro. Volte quando tiver.' }]); return; }
+        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: IK, t: 'Bom dia! Vida e mana totalmente restauradas. Seu progresso foi salvo.' }]); });
+      } }, { t: 'Marcar retorno', fn: function () { F.sp = { map: U.map, x: spot[0], y: spot[1] }; SFX.heal(); saveGame(); say([{ n: IK, t: 'Pronto! Se você cair em batalha, acordará aqui: ' + MAPS[U.map].name + '.' }]); } }, { t: 'Agora não' }]);
   }
   function openChest(m, x, y) {
     var c = null; m.chests.forEach(function (q) { if (q.x === x && q.y === y) c = q; });
@@ -1206,14 +1391,14 @@
   }
 
   /* ================= LOJA ================= */
-  var SHT = 0; function GL() { return [2, 3, 4, 5, 6, 6][SHT]; }
-  function openShop(t) {
-    SHT = t || 0; scene = 'shop'; $('shopP').hidden = false; renderShop(); syncUi();
+  var SHT = 0, SHS = 0; function GL() { return [2, 3, 4, 5, 6, 6][SHT]; }
+  function openShop(t, sn) {
+    SHT = t || 0; SHS = sn === undefined ? SHT : sn; scene = 'shop'; $('shopP').hidden = false; renderShop(); syncUi();
   }
-  function closeShop() { $('shopP').hidden = true; setWorld(); say([{ n: SHN[SHT][0], t: 'Volte sempre!' }]); }
+  function closeShop() { $('shopP').hidden = true; setWorld(); say([{ n: SHN[SHS][0], t: 'Volte sempre!' }]); }
   function renderShop() {
     var box = $('shopBox'); box.innerHTML = '';
-    var h = document.createElement('h2'); h.id = 'shopH'; h.textContent = SHN[SHT][1]; box.appendChild(h);
+    var h = document.createElement('h2'); h.id = 'shopH'; h.textContent = SHN[SHS][1]; box.appendChild(h);
     var gold = document.createElement('div'); gold.className = 'note'; gold.style.marginBottom = '.4em'; gold.textContent = 'Seu ouro: ' + H.gold + ' G'; box.appendChild(gold);
     function row(label, desc, price, fn, dis) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.disabled = !!dis;
@@ -1251,7 +1436,7 @@
     if (MT === 'look') return renderLook(box); if (MT === 'pts') return renderPts(box); if (MT === 'rel') return renderRel(box);
     var h = document.createElement('h2'); h.id = 'menuH'; h.textContent = H.name + ' · ' + CLS[H.cls].n + ' nv ' + H.lvl; box.appendChild(h);
     var st = document.createElement('div'); st.className = 'grid2';
-    [['PV', H.hp + ' / ' + H.maxhp], ['PM', H.mp + ' / ' + H.maxmp], ['Ataque', Math.floor(atkT())], ['Defesa', Math.floor(defT())], ['Magia', Math.floor(magT())], ['XP', H.xp + ' / ' + need(H.lvl)], ['Ouro', H.gold + ' G'], ['Vitórias', H.kills]].forEach(function (p) {
+    [['Vida', H.hp + ' / ' + H.maxhp], ['Mana', H.mp + ' / ' + H.maxmp], ['Ataque', Math.floor(atkT())], ['Defesa', Math.floor(defT())], ['Magia', Math.floor(magT())], ['XP', H.xp + ' / ' + need(H.lvl)], ['Ouro', H.gold + ' G'], ['Vitórias', H.kills]].forEach(function (p) {
       var a = document.createElement('span'); a.textContent = p[0]; var b = document.createElement('span'); b.textContent = p[1]; st.appendChild(a); st.appendChild(b);
     });
     box.appendChild(st);
@@ -1265,8 +1450,8 @@
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.disabled = H.inv[k] <= 0;
       var l = document.createElement('span'); l.textContent = ITEMS[k].n + ' ×' + H.inv[k]; var r = document.createElement('span'); r.className = 'r'; r.textContent = ITEMS[k].d; b.appendChild(l); b.appendChild(r);
       b.addEventListener('click', function () {
-        var I = ITEMS[k]; if (I.hp) { if (H.hp >= H.maxhp) { toast('PV já está cheio'); return; } H.inv[k]--; H.hp = Math.min(H.maxhp, H.hp + I.hp); SFX.heal(); }
-        else if (I.mp) { if (H.mp >= H.maxmp) { toast('PM já está cheio'); return; } H.inv[k]--; H.mp = Math.min(H.maxmp, H.mp + I.mp); SFX.heal(); }
+        var I = ITEMS[k]; if (I.hp) { if (H.hp >= H.maxhp) { toast('A vida já está cheia'); return; } H.inv[k]--; H.hp = Math.min(H.maxhp, H.hp + I.hp); SFX.heal(); }
+        else if (I.mp) { if (H.mp >= H.maxmp) { toast('A mana já está cheia'); return; } H.inv[k]--; H.mp = Math.min(H.maxmp, H.mp + I.mp); SFX.heal(); }
         renderMenu(); var f = $('menuBox').querySelector('.opt:not(:disabled)'); if (f) f.focus({ preventScroll: true });
       });
       box.appendChild(b);
@@ -1301,11 +1486,11 @@
 
   /* ================= RELÍQUIAS E DROPS DE CHEFES ================= */
   var RELICS = {
-    gosma: { n: 'Núcleo Gelatinoso', d: 'Recupera 4 PV por turno', c: '#a566f0', regen: 4 },
+    gosma: { n: 'Núcleo Gelatinoso', d: 'Recupera 4 de vida por turno', c: '#a566f0', regen: 4 },
     ent: { n: 'Semente do Ent', d: '+7 Defesa', c: '#7be08a', def: 7 },
     guard: { n: 'Coração de Pedra', d: '+9 Ataque', c: '#9ab0c8', atk: 9 },
     dragao: { n: 'Presa de Gelo', d: '+10 Magia, +6% crítico', c: '#7fd0ff', mag: 10, crit: 0.06 },
-    malakar: { n: 'Coroa de Malakar', d: '+8 ATQ/MAG, +5 DEF, +3 PM/turno', c: '#ff2d5a', atk: 8, mag: 8, def: 5, mpr: 3 }
+    malakar: { n: 'Coroa de Malakar', d: '+8 Ataque/Magia, +5 Defesa, +3 de mana/turno', c: '#ff2d5a', atk: 8, mag: 8, def: 5, mpr: 3 }
   };
   var DROPS = {
     boss: [['r', 'gosma'], ['i', 'super', 1, 0.8], ['i', 'bomb', 2, 0.6], ['i', 'elixir', 1, 0.15]],
@@ -1389,9 +1574,9 @@
       dr: [['i', 'potion', 3, 1], ['i', 'bomb', 2, 0.6], ['i', 'ether', 1, 0.5]] },
     { q: ['ogro', 'Ogro das Colinas', 0, 0, 0, 'raio', 'stun', 0, 'Ogro com fome! Você parece pequeno... e crocante!', 'O Ogro desaba como uma árvore cortada. A trilha para a Floresta Sombria, a leste, está aberta.', ['Clava do Ogro', '+6 Ataque, +2 Defesa', '#8aa05a', { atk: 6, def: 2 }]], st: [430, 36, 8, 340, 260], lv: 9, map: 'colinas', o: 'x2', at: 'b2',
       dr: [['i', 'super', 1, 1], ['i', 'ether', 2, 0.7], ['i', 'bomb', 3, 0.5]] },
-    { q: ['verme', 'Grande Verme', 0, 0, 0, 'gelo', 'poison', 0, 'GRRRHHH... O chão treme e uma bocarra cheia de dentes rasga a rocha!', 'O Grande Verme se enterra para sempre. O túnel para as Ruínas Esquecidas está livre.', ['Couro do Verme', '+8 Defesa, +3 PV/turno', '#c87a8a', { def: 8, regen: 3 }]], st: [650, 50, 16, 520, 380], lv: 14, map: 'minas', o: 'x3', at: 'b3',
+    { q: ['verme', 'Grande Verme', 0, 0, 0, 'gelo', 'poison', 0, 'GRRRHHH... O chão treme e uma bocarra cheia de dentes rasga a rocha!', 'O Grande Verme se enterra para sempre. O túnel para as Ruínas Esquecidas está livre.', ['Couro do Verme', '+8 Defesa, +3 de vida/turno', '#c87a8a', { def: 8, regen: 3 }]], st: [650, 50, 16, 520, 380], lv: 14, map: 'minas', o: 'x3', at: 'b3',
       dr: [['i', 'super', 2, 1], ['i', 'ether2', 1, 0.7], ['i', 'antidote', 3, 0.8]] },
-    { q: ['sentinela', 'Sentinela da Sombra', 0, 0, 0, 'raio', 'stun', 0, 'Sou a última muralha de Malakar. Os Portões da Sombra não se abrem para os vivos.', 'A armadura vazia da Sentinela desaba. Os portões rangem e se abrem: a Torre da Sombra espera.', ['Elmo Sombrio', '+6 DEF, +6 MAG, +3% crítico', '#ff3a5a', { def: 6, mag: 6, crit: 0.03 }]], st: [1250, 80, 20, 1100, 800], lv: 21, map: 'portoes', o: 'x4', at: 'b5',
+    { q: ['sentinela', 'Sentinela da Sombra', 0, 0, 0, 'raio', 'stun', 0, 'Sou a última muralha de Malakar. Os Portões da Sombra não se abrem para os vivos.', 'A armadura vazia da Sentinela desaba. Os portões rangem e se abrem: a Torre da Sombra espera.', ['Elmo Sombrio', '+6 Defesa, +6 Magia, +3% crítico', '#ff3a5a', { def: 6, mag: 6, crit: 0.03 }]], st: [1250, 80, 20, 1100, 800], lv: 21, map: 'portoes', o: 'x4', at: 'b5',
       dr: [['i', 'super', 3, 1], ['i', 'ether2', 2, 0.8], ['i', 'elixir', 1, 0.35]] }
   ];
   function bIdx(f) { for (var i = 0; i < BOSSES.length; i++) if (BOSSES[i].f === f) return i; return BOSSES.length; }
@@ -1425,6 +1610,147 @@
     m.chests = [[4, 3], [13, 16], [15, 12]].map(function (p, j) { S(m, p[0], p[1], 9); return { x: p[0], y: p[1], gold: a.ch[j][0], item: a.ch[j][1], n: a.ch[j][2] }; });
     m.enc = a.enc.slice();
   }
+  /* ================= VILAS ENTRE AS ÁREAS (cada uma com seu jeito) ================= */
+  var DECO = { 48: 1, 50: 1, 51: 1, 52: 1, 54: 1, 55: 1, 57: 1, 60: 1, 62: 1, 63: 1, 64: 1, 65: 1, 70: 1 };
+  var WS = { madeira: [4, 21, 6], pedra: [53, 77, 73], adobe: [56, 78, 74], obsid: [59, 79, 75], tora: [71, 80, 76] };
+  function casa(m, x, y, w, rf, ws) { var s = WS[ws || 'madeira'], d = x + (w >> 1); R(m, x, y, w, 2, rf); R(m, x, y + 2, w, 2, s[0]); S(m, x + 1, y + 2, s[1]); S(m, x + w - 2, y + 2, s[1]); S(m, d, y + 3, s[2]); }
+  function each(m, id, pts) { pts.forEach(function (p) { S(m, p[0], p[1], id); }); }
+  function NP(id, name, x, y, wander, pal, lines, dir) { return { id: id, name: name, x: x, y: y, wander: wander, dir: dir, pal: { body: pal[0], hair: pal[1], skin: pal[2] || '#f2c9a0', legs: pal[3] || '#3a3a4a' }, lines: lines }; }
+  var VILAS = [
+    { id: 'moinho', n: 'Vila do Moinho', a: 'colinas', b: 'floresta', w: 26, h: 16, fl: 0, ob: 2, pt: 1, mu: 'vila', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 24, 1, 1); R(m, 17, 2, 8, 4, 49); S(m, 19, 3, 48); S(m, 23, 4, 48); R(m, 2, 10, 5, 4, 49); R(m, 2, 9, 5, 1, 14);
+        casa(m, 3, 2, 5, 69); R(m, 5, 6, 1, 1, 1); casa(m, 10, 2, 5, 5); R(m, 12, 6, 1, 1, 1); casa(m, 18, 9, 5, 69);
+        R(m, 9, 9, 3, 3, 1); S(m, 10, 10, 70); S(m, 2, 6, 17); scatter(m, 11, 12, 71, 0);
+      },
+      inn: [5, 5, [5, 6]], ic: 35, inm: 'Dona Cida', shop: [12, 5], tier: 1, sh: ['Rosa', 'Celeiro da Rosa'],
+      tx: [[2, 6, 'Placa: "Vila do Moinho. Pão quente, farinha fresca e descanso para quem vai à Floresta Sombria."'], [20, 12, 'Um bilhete na porta: "Fui colher trigo. Volto no fim da tarde. — Seu Lauro"']],
+      np: [NP('bento', 'Moleiro Bento', 16, 8, 1, ['#d8c8a0', '#8a8a8a', '#e8b88a', '#6b4423'], ['Meus moinhos giram desde que eu era menino. Mas o vento anda frio, vindo da floresta.', 'Dizem que o Ent Ancião não aguenta fogo. Leve magias ou flechas de fogo!']),
+        NP('nina', 'Nina', 13, 10, 2, ['#e07ab0', '#c9a227'], ['Eu conto os moinhos todo dia: um, dois! Às vezes eu conto três, mas o terceiro é uma nuvem.'])] },
+    { id: 'ferrugem', n: 'Acampamento Ferrugem', a: 'minas', b: 'ruinas', w: 24, h: 15, fl: 28, ob: 8, pt: 51, mu: 'cave', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 22, 1, 51); R(m, 3, 3, 3, 2, 50); R(m, 9, 9, 3, 2, 50); R(m, 18, 10, 3, 2, 50); R(m, 17, 2, 2, 2, 50);
+        each(m, 52, [[7, 5], [15, 5], [7, 10], [16, 9]]); S(m, 13, 3, 64); each(m, 8, [[2, 12], [3, 12], [21, 3], [21, 4], [12, 12]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 55, inm: 'Mãe Tereza', shop: [10, 9], tier: 2, sh: ['Bruno', 'Carroça do Bruno'],
+      tx: [[19, 10, 'A tenda do capataz. Mapas das galerias cobrem o chão inteiro.'], [17, 3, 'Uma tenda cheia de picaretas quebradas e capacetes amassados.']],
+      np: [NP('hilda', 'Capataz Hilda', 12, 5, 0, ['#8a6a4a', '#c0392b', '#d9a273', '#3a3a4a'], ['Paramos de cavar quando as Ruínas acordaram. Fantasmas e sentinelas saíram da pedra.', 'Fantasmas e sentinelas fogem do fogo. E o Guardião de Pedra? Esse treme com raios.'], 'down'),
+        NP('ze', 'Mineiro Zé', 5, 9, 2, ['#5a5a6a', '#2a1a0a', '#b57a4d'], ['Achei uma pedra que brilha no escuro! Era um vagalume. Ainda assim, deu um susto.'])] },
+    { id: 'bastiao', n: 'Bastião da Última Luz', a: 'portoes', b: 'torre', w: 26, h: 18, fl: 28, ob: 53, pt: 32, mu: 'vila', ey: 8, ey2: 9,
+      make: function (m) {
+        R(m, 1, 8, 24, 2, 32); casa(m, 3, 2, 7, 68, 'pedra'); R(m, 6, 6, 1, 2, 32); casa(m, 16, 2, 5, 5, 'pedra'); R(m, 18, 6, 1, 2, 32); casa(m, 3, 11, 7, 68, 'pedra');
+        each(m, 54, [[1, 7], [1, 10], [24, 7], [24, 10]]); each(m, 55, [[11, 5], [14, 5], [11, 12], [14, 12]]); S(m, 19, 13, 70); R(m, 15, 14, 3, 1, 53);
+      },
+      inn: [6, 5, [6, 6]], ic: 90, inm: 'Intendente Bóris', shop: [18, 5], tier: 4, sh: ['Galo', 'Armaria do Bastião'],
+      tx: [[6, 14, 'O quartel. Lá dentro, soldados dormem com a armadura ainda vestida.']],
+      np: [NP('rhea', 'Capitã Rhea', 12, 9, 0, ['#c5cad8', '#2b2b2b', '#e8b88a', '#5a5a70'], ['Este bastião é a última luz antes da Torre da Sombra. Enquanto ele brilhar, ainda há esperança.', 'Malakar se esconde atrás das próprias sombras. Descanse, cure-se e só então suba a torre.'], 'down'),
+        NP('tim', 'Soldado Tim', 20, 12, 2, ['#8a9ab0', '#6b3a1d'], ['Eu monto guarda há três noites. Se eu dormir em pé, não conta pra capitã, tá?'])] },
+    { id: 'palafitas', n: 'Palafitas do Brejo', a: 'pantano', b: 'deserto', w: 26, h: 16, fl: 34, ob: 35, pt: 12, mu: 'forest', ey: 7, ey2: 7,
+      make: function (m) {
+        m.under = 12; R(m, 1, 1, 24, 14, 3); R(m, 1, 7, 24, 2, 12); R(m, 2, 1, 7, 6, 12); R(m, 17, 1, 7, 5, 12); R(m, 20, 6, 1, 1, 12); R(m, 10, 10, 8, 5, 12); R(m, 10, 9, 1, 1, 12);
+        casa(m, 3, 1, 5, 69, 'tora'); casa(m, 18, 1, 5, 23, 'tora'); casa(m, 11, 10, 5, 69, 'tora');
+        each(m, 58, [[11, 3], [3, 12], [22, 11]]); each(m, 52, [[1, 9], [9, 6], [16, 6], [24, 9]]);
+      },
+      inn: [5, 4, [5, 5]], ic: 110, inm: 'Seu Arlindo', shop: [20, 4], tier: 5, sh: ['Juta', 'Barraca da Juta'],
+      tx: [[13, 13, 'A casa do pescador. Cheira a peixe frito e a lama.']],
+      np: [NP('davi', 'Pescador Davi', 7, 5, 1, ['#3a7a8a', '#3a2a1a', '#b57a4d', '#2a3a4a'], ['Moramos em cima d\'água por causa da Hidra. Ela não sobe nas palafitas.', 'Mais adiante ficam as Areias Rubras. O Colosso de Areia vira pó com o frio: gelo nele!']),
+        NP('caco', 'Caco', 15, 8, 1, ['#e0a030', '#2b2b2b', '#8a5632'], ['Já pesquei uma bota, duas botas e um sapo que falava. Ele só dizia "croc".'])] },
+    { id: 'oasis', n: 'Oásis de Sahra', a: 'deserto', b: 'recife', w: 28, h: 16, fl: 32, ob: 33, pt: 1, mu: 'vila2', ey: 6, ey2: 10,
+      make: function (m) {
+        R(m, 11, 6, 6, 4, 3); each(m, 57, [[10, 5], [17, 5], [10, 10], [17, 10], [12, 4], [15, 4]]);
+        R(m, 1, 6, 8, 1, 1); R(m, 8, 6, 1, 6, 1); R(m, 8, 11, 12, 1, 1); R(m, 19, 10, 8, 2, 1);
+        casa(m, 2, 1, 5, 66, 'adobe'); R(m, 4, 5, 1, 1, 1); casa(m, 21, 2, 5, 66, 'adobe'); R(m, 23, 6, 1, 4, 1); casa(m, 2, 10, 5, 5, 'adobe');
+        each(m, 65, [[12, 13], [14, 13], [16, 13]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 120, inm: 'Anfitriã Leila', shop: [23, 5], tier: 5, sh: ['Farid', 'Tenda do Farid'],
+      tx: [[4, 13, 'A porta está fechada com uma corda. Lá dentro, alguém ronca.'], [14, 13, 'Barraca de frutas: tâmaras, figos e uma melancia enorme.']],
+      np: [NP('zaira', 'Mercadora Zaira', 13, 12, 1, ['#c84a8a', '#2b2b2b', '#b57a4d', '#5a2a4a'], ['Esta água é a única num mês de viagem. Por isso todo mundo para aqui.', 'Vai para o Recife Abissal? O Kraken odeia raios. Água e eletricidade não se dão bem!']),
+        NP('omar', 'Caravaneiro Omar', 24, 13, 2, ['#e8d8b0', '#6b3a1d', '#8a5632', '#8a6a3a'], ['Meu camelo fugiu de novo. Se vir um camelo de chapéu, ele é meu.'])] },
+    { id: 'coral', n: 'Porto Coral', a: 'recife', b: 'vulcao', w: 26, h: 16, fl: 32, ob: 57, pt: 1, mu: 'vila', ey: 9, ey2: 9,
+      make: function (m) {
+        R(m, 1, 1, 24, 4, 3); R(m, 5, 2, 2, 3, 12); R(m, 15, 1, 2, 4, 12); each(m, 58, [[4, 2], [7, 3], [17, 2], [11, 2], [21, 3]]);
+        R(m, 1, 9, 24, 1, 1); casa(m, 9, 5, 5, 22); casa(m, 19, 5, 5, 22); casa(m, 4, 10, 7, 66); each(m, 52, [[12, 10], [18, 10]]);
+      },
+      inn: [11, 8, [11, 9]], ic: 130, inm: 'Taberneira Marina', shop: [21, 8], tier: 5, sh: ['Coralina', 'Empório do Cais'],
+      tx: [[7, 13, 'A casa do capitão. Na janela, um mapa antigo marca uma cratera em brasa.']],
+      np: [NP('barto', 'Capitão Bartô', 16, 4, 0, ['#2a4a8a', '#e8e8f5', '#e8b88a', '#2a2a3a'], ['Do cais dá para ver a fumaça da Cratera de Brasa. Ali vive a Fênix Rubra.', 'A Fênix renasce do fogo, mas o gelo apaga a chama dela. Lembre disso!'], 'down'),
+        NP('lua', 'Marinheira Lua', 14, 11, 2, ['#4ac8b8', '#c0392b'], ['Uma vez peguei um peixe tão grande que ele me pescou de volta.'])] },
+    { id: 'cinzas', n: 'Forte das Cinzas', a: 'vulcao', b: 'cristal', w: 24, h: 16, fl: 38, ob: 39, pt: 28, mu: 'vila2', ey: 4, ey2: 11,
+      make: function (m) {
+        R(m, 1, 4, 12, 1, 28); R(m, 12, 4, 1, 8, 28); R(m, 12, 11, 11, 1, 28);
+        casa(m, 3, 6, 5, 5, 'obsid'); casa(m, 15, 3, 7, 68, 'obsid'); each(m, 63, [[16, 9], [17, 9]]); each(m, 55, [[14, 8], [20, 8], [2, 2], [10, 2]]); S(m, 6, 13, 64); each(m, 39, [[3, 12], [9, 13], [20, 14], [21, 14]]);
+      },
+      inn: [5, 9, [5, 10]], ic: 140, inm: 'Estalajadeiro Fumo', shop: [18, 6], tier: 5, sh: ['Brasa', 'Forja da Brasa'],
+      tx: [[16, 9, 'A grande forja ruge. As engrenagens giram sozinhas com o calor do vulcão.']],
+      np: [NP('kai', 'Sentinela Kai', 8, 12, 2, ['#5a2a2a', '#2b2b2b', '#8a5632', '#2a1a1a'], ['Nossas paredes são de obsidiana. Nada queima aqui dentro, nem o mingau.', 'O Bosque Cristalino é lindo e traiçoeiro. A Rainha das Fadas teme o fogo: leve chamas!']),
+        NP('pirro', 'Velho Pirro', 18, 12, 1, ['#8a7a6a', '#e8e8f5', '#d9a273'], ['Já forjei espadas para três reis. Hoje forjo panelas. Paga melhor.'])] },
+    { id: 'prisma', n: 'Vila Prisma', a: 'cristal', b: 'ceus', w: 24, h: 17, fl: 40, ob: 41, pt: 7, mu: 'snow', ey: 8, ey2: 8,
+      make: function (m) {
+        R(m, 1, 8, 22, 1, 7); R(m, 8, 5, 8, 7, 7); each(m, 60, [[8, 5], [15, 5], [8, 11], [15, 11], [1, 7], [22, 9]]); S(m, 11, 6, 70);
+        casa(m, 2, 1, 5, 67, 'pedra'); casa(m, 17, 1, 5, 67, 'pedra'); casa(m, 17, 11, 5, 61, 'pedra'); each(m, 41, [[3, 12], [5, 14], [11, 14]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 150, inm: 'Guardiã Opala', shop: [19, 4], tier: 5, sh: ['Quartzo', 'Lapidaria Quartzo'],
+      tx: [[19, 14, 'A casa reflete tanta luz que é difícil olhar para a porta.'], [11, 6, 'Um poço de água cristalina. No fundo, estrelas parecem nadar.']],
+      np: [NP('iris', 'Sábia Iris', 12, 9, 0, ['#e8b8ff', '#e8e8f5', '#f9dcc0', '#7a4ac8'], ['Cada cristal guarda uma lembrança da Aurora. Por isso brilham tanto.', 'Acima de nós fica o Reino das Nuvens. O Grifo Tempestuoso cai quando suas asas congelam: gelo nele!'], 'down'),
+        NP('lume', 'Aprendiz Lume', 5, 11, 2, ['#5ad8ff', '#3a6ad0'], ['Tentei fazer um cristal brilhar mais forte. Agora ele só toca música. Ninguém sabe desligar.'])] },
+    { id: 'ninho', n: 'Ninho das Nuvens', a: 'ceus', b: 'cripta', w: 26, h: 15, fl: 42, ob: 43, pt: 12, mu: 'vila', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 24, 1, 12); casa(m, 3, 2, 7, 61); R(m, 6, 6, 1, 1, 12); casa(m, 15, 2, 5, 61); R(m, 17, 6, 1, 1, 12); casa(m, 10, 9, 5, 22);
+        each(m, 52, [[2, 8], [9, 6], [14, 6], [23, 8]]); each(m, 54, [[20, 10], [22, 10]]); each(m, 43, [[3, 11], [4, 12], [18, 12], [23, 3]]);
+      },
+      inn: [6, 5, [6, 6]], ic: 160, inm: 'Hospedeira Alva', shop: [17, 5], tier: 5, sh: ['Zéfiro', 'Bazar do Zéfiro'],
+      tx: [[12, 12, 'O observatório. Um telescópio aponta para baixo, para a Cripta dos Reis.']],
+      np: [NP('pena', 'Mensageira Pena', 20, 8, 2, ['#f4e08a', '#c9a227', '#f9dcc0', '#a8782a'], ['Eu levo cartas entre as nuvens. A pior parte é quando a nuvem vai embora com a carta.']),
+        NP('vito', 'Astrônomo Vito', 8, 11, 0, ['#3a2a90', '#e8e8f5', '#e8b88a', '#2d2570'], ['Lá embaixo fica a Cripta dos Reis. O Rei Lich reina há mil anos no escuro.', 'Mortos-vivos não suportam fogo. Queime o Lich e os ossos dele viram cinza!'], 'right')] },
+    { id: 'sino', n: 'Vila do Sino Velho', a: 'cripta', b: 'forja', w: 26, h: 17, fl: 30, ob: 2, pt: 1, mu: 'forest', ey: 12, ey2: 5,
+      make: function (m) {
+        R(m, 1, 12, 8, 1, 1); R(m, 8, 5, 1, 8, 1); R(m, 8, 5, 17, 1, 1); casa(m, 12, 7, 7, 68, 'pedra'); R(m, 15, 11, 1, 1, 1);
+        each(m, 62, [[20, 8], [22, 8], [20, 10], [22, 10], [21, 12], [23, 12], [20, 14], [22, 14]]); casa(m, 2, 6, 5, 69, 'tora'); R(m, 4, 10, 1, 2, 1); casa(m, 11, 1, 5, 23, 'tora');
+        each(m, 52, [[9, 4], [16, 4], [10, 13]]);
+      },
+      inn: [4, 9, [4, 10]], ic: 170, inm: 'Viúva Gema', shop: [13, 4], tier: 5, sh: ['Ernesto', 'Velas do Ernesto'],
+      tx: [[15, 10, 'A capela do sino velho. O sino não toca desde que a Aurora se apagou.']],
+      np: [NP('osvaldo', 'Coveiro Osvaldo', 21, 11, 1, ['#4a4a58', '#8a8a8a', '#d9a273', '#2a2a3a'], ['Cuido destes túmulos há quarenta anos. Ninguém nunca reclamou.', 'Na Forja Mecânica, as máquinas enferrujam com raios. O Colosso de Ferro também!']),
+        NP('clara', 'Irmã Clara', 14, 13, 0, ['#e8e8f5', '#2b2b2b', '#f2c9a0', '#3a3a48'], ['Quando o sino voltar a tocar, a luz volta junto. É o que diz a velha canção.'], 'up')] },
+    { id: 'engrenagem', n: 'Vila das Engrenagens', a: 'forja', b: 'vazio', w: 26, h: 16, fl: 44, ob: 45, pt: 51, mu: 'vila2', ey: 8, ey2: 8,
+      make: function (m) {
+        R(m, 1, 8, 24, 1, 51); each(m, 63, [[3, 12], [5, 12], [20, 3], [22, 3], [23, 13]]); each(m, 52, [[9, 7], [15, 9], [2, 9]]);
+        casa(m, 3, 3, 5, 66, 'pedra'); casa(m, 11, 3, 7, 68, 'pedra'); casa(m, 16, 10, 7, 66, 'pedra');
+      },
+      inn: [5, 6, [5, 7]], ic: 180, inm: 'Engenheiro Rui', shop: [14, 6], tier: 5, sh: ['Lúcio', 'Oficina do Lúcio'],
+      tx: [[19, 13, 'O laboratório. Uma placa diz: "Não aperte o botão vermelho. Nem o azul."']],
+      np: [NP('faisca', 'Inventora Faísca', 9, 11, 1, ['#ff8a2a', '#c0392b', '#f9dcc0', '#4a4a55'], ['Construí uma máquina que faz café sozinha. Só que ela bebe o café também.', 'A Planície do Vazio fica logo ali. O Devorador de Estrelas não tem fraqueza: leve muitas poções!']),
+        NP('cobre', 'Autômato Cobre', 22, 6, 0, ['#c8963a', '#8a6a3a', '#d8b878', '#6a4a3a'], ['BIP. SAUDAÇÕES, VIAJANTE. NÍVEL DE PERIGO À FRENTE: MUITO ALTO. BIP.'], 'down')] },
+    { id: 'acampamento', n: 'Último Acampamento', a: 'vazio', b: 'trono', w: 24, h: 15, fl: 46, ob: 47, pt: 7, mu: 'snow', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 22, 1, 7); R(m, 3, 2, 3, 2, 50); R(m, 17, 2, 3, 2, 50); each(m, 50, [[8, 10], [15, 10], [8, 12], [15, 12]]); S(m, 11, 11, 64);
+        each(m, 60, [[2, 6], [2, 8], [21, 6], [21, 8], [11, 3], [12, 3]]);
+      },
+      inn: [4, 3, [4, 4]], ic: 200, inm: 'Guardiã Nívea', shop: [18, 3], tier: 5, sh: ['Tuck', 'Provisões do Tuck'],
+      tx: [[11, 3, 'Dois cristais da Aurora, ainda acesos. A luz deles aquece como uma fogueira.']],
+      np: [NP('kira', 'Veterana Kira', 10, 9, 0, ['#5a3a8a', '#e8e8f5', '#d9a273', '#2a1a4a'], ['Este é o último lugar seguro antes do Trono do Vazio. Daqui em diante, só coragem.', 'O Arauto do Vazio cai com raios. E depois dele... o próprio Nihilus. Prepare-se bem.'], 'right'),
+        NP('lino', 'Bardo Lino', 13, 12, 1, ['#2a8fa8', '#6b3a1d'], ['Estou compondo uma canção sobre você. Por enquanto ela só tem a parte em que você vence.'])] }
+  ];
+  function buildVilas() {
+    VILAS.forEach(function (o, i) {
+      var m = newMap(o.id, o.n, o.w, o.h, o.fl, o.mu); border(m, o.ob); o.make(m); S(m, 0, o.ey, o.pt); S(m, o.w - 1, o.ey2, o.pt);
+      var A = MAPS[o.a], B = MAPS[o.b], ax = A.exits.filter(function (e) { return e.to === o.b; }), bx = B.exits.filter(function (e) { return e.to === o.a; });
+      m.exits.push({ x: 0, y: o.ey, to: o.a, tx: bx[0].tx, ty: bx[0].ty }, { x: o.w - 1, y: o.ey2, to: o.b, tx: ax[0].tx, ty: ax[0].ty });
+      ax.forEach(function (e) { e.to = o.id; e.tx = 1; e.ty = o.ey; }); bx.forEach(function (e) { e.to = o.id; e.tx = o.w - 2; e.ty = o.ey2; });
+      SHN[6 + i] = o.sh;
+      m.inter[o.inn[0] + ',' + o.inn[1]] = { type: 'inn', cost: o.ic, sp: o.inn[2], nm: o.inm };
+      m.inter[o.shop[0] + ',' + o.shop[1]] = { type: 'shop', tier: o.tier, sn: 6 + i };
+      (o.tx || []).forEach(function (q) { m.inter[q[0] + ',' + q[1]] = { type: 'text', t: q[2] }; });
+    });
+  }
+  function vilaNpcs() {
+    var out = [];
+    VILAS.forEach(function (o) { o.np.forEach(function (q) {
+      var who = q.name.split(' ').pop();
+      out.push({ id: q.id, map: o.id, name: q.name, x: q.x, y: q.y, pal: q.pal, wander: q.wander, dir: q.dir, talk: function () { say(q.lines.map(function (t) { return { n: who, t: t }; })); } });
+    }); });
+    return out;
+  }
   function buildExtra() {
     XA.forEach(mkPhase);
     function rew(mid, to, nt) { MAPS[mid].exits.forEach(function (e) { if (e.to === to) { e.to = nt[0]; e.tx = nt[1]; e.ty = nt[2]; } }); }
@@ -1433,6 +1759,7 @@
     rew('cume', 'torre', ['portoes', 1, 5]); rew('torre', 'cume', ['portoes', 28, 8]);
     MAPS.campo.enc = ['slime', 'lobo', 'morcego', 'javali', 'abelha'];
     MAPS.floresta.enc = ['cogu', 'lobosom', 'aranha', 'cobra'];
+    buildVilas();
   }
   /* níveis mínimos mais altos: é preciso dominar cada região antes de seguir */
   var LVX = { caverna: 4, arvoredo: 6, colinas: 7, floresta: 9, musgo: 11, minas: 12, ruinas: 14, pedrafria: 16, montanha: 16, cume: 19, portoes: 19, torre: 21, refugio: 23 };
@@ -1449,7 +1776,8 @@
     if (e.boss) { e.hp = Math.round(e.hp * 1.3); e.atk = Math.round(e.atk * 1.12); e.def = Math.round(e.def * 1.1); }
     else { e.hp = Math.round(e.hp * 1.2); e.atk = Math.round(e.atk * 1.12); e.gold = Math.round(e.gold * 0.9); }
   });
-  var ORD = ['vila', 'campo', 'caverna', 'arvoredo', 'colinas', 'floresta', 'musgo', 'minas', 'ruinas', 'pedrafria', 'montanha', 'cume', 'portoes', 'torre', 'refugio'].concat(NA.map(function (a) { return a.id; }));
+  var ORD = ['vila', 'campo', 'caverna', 'arvoredo', 'colinas', 'moinho', 'floresta', 'musgo', 'minas', 'ferrugem', 'ruinas', 'pedrafria', 'montanha', 'cume', 'portoes', 'bastiao', 'torre', 'refugio'].concat(NA.map(function (a) { return a.id; }));
+  ['palafitas', 'oasis', 'coral', 'cinzas', 'prisma', 'ninho', 'sino', 'engrenagem', 'acampamento'].forEach(function (v, i) { ORD.splice(ORD.indexOf(NA[i + 1].id), 0, v); });
   function migrate(d) {
     if (F.v2) return; var i = ORD.indexOf(d.U.map);
     [['nx1', 'campo'], ['nx2', 'colinas'], ['nx3', 'minas'], ['nx4', 'portoes']].forEach(function (p) { if (i > ORD.indexOf(p[1])) F[p[0]] = true; });
@@ -1467,49 +1795,145 @@
      offer: ['Minha tropa caiu diante das gárgulas dos portões. Só eu restei.', 'Derrote 5 delas. A Sentinela da Sombra é feita de metal encantado: raios atravessam a armadura!'], wait: 'As gárgulas voam sobre os portões. Raios as derrubam.', ready: ['Minha tropa foi vingada. Aceite isto, campeão.'], done: 'Que a Aurora guie sua lâmina na Torre.', rw: { g: 600, i: { super: 3, elixir: 1 } } }
   ].forEach(function (q) { SQ.push(q); QD[q.k] = { n: q.qn, d: q.qd, o: q.o, w: q.w, max: sqMax(q), cur: function () { return sqCur(q); }, back: q.back || q.full }; });
 
-  /* ================= TRAJES (SKINS) COMPRADOS COM OURO ================= */
+  /* ================= VISUAL DAS CLASSES E COSMÉTICOS DA LOJA ================= */
   var RAR = ['Comum', 'Raro', 'Épico', 'Lendário'];
-  var OUTFITS = [
-    { id: 'andarilho', n: 'Andarilho', r: 0, p: 150, t: 0, body: '#8a6a3a', legs: '#4a3a2a', hat: 'bandana', hc: '#c0392b' },
-    { id: 'corsario', n: 'Corsário', r: 0, p: 220, t: 0, body: '#f4ecd2', legs: '#2a2a38', hat: 'tricorn', hc: '#22222e' },
-    { id: 'cavreal', n: 'Cavaleiro Real', r: 1, p: 500, t: 1, body: '#3a58b8', legs: '#c5cad8', hat: 'helm', hc: '#c5cad8', pl: '#c0392b', cape: '#c0392b' },
-    { id: 'mata', n: 'Guardião da Mata', r: 1, p: 650, t: 1, body: '#2f6a3a', legs: '#4a3a1a', hat: 'hood', hc: '#24502a', cape: '#24502a' },
-    { id: 'noturna', n: 'Lâmina Noturna', r: 1, p: 900, t: 2, body: '#22222e', legs: '#1a1a24', hat: 'hood', hc: '#14141c' },
-    { id: 'arquimago', n: 'Arquimago', r: 2, p: 1500, t: 2, body: '#4a2a8a', legs: '#2a1a5a', hat: 'wizard', hc: '#3a1f78', cape: '#2a1450' },
-    { id: 'glacial', n: 'Príncipe Glacial', r: 2, p: 2400, t: 3, body: '#bfe8ff', legs: '#5a8ab8', hat: 'crown', hc: '#7fd0ff', cape: '#7fd0ff', au: '#e0f6ff' },
-    { id: 'brasas', n: 'Lorde das Brasas', r: 2, p: 3200, t: 4, body: '#7a1a14', legs: '#2a0a08', hat: 'horns', hc: '#ffb347', cape: '#ff6a1a', au: '#ff8a3a' },
-    { id: 'aurora', n: 'Campeão da Aurora', r: 3, p: 6000, t: 4, body: '#fff8d0', legs: '#d6a92a', hat: 'halo', hc: '#fff3a0', cape: '#ffd36a', au: '#ffd36a', req: 'b5', rq: 'derrote Malakar' },
-    { id: 'vazio', n: 'Soberano do Vazio', r: 3, p: 9000, t: 5, body: '#14081f', legs: '#2a1040', hat: 'horns', hc: '#b84aff', cape: '#5a1a8a', au: '#b84aff', req: 'ended2', rq: 'sele o Vazio' }
+  var GEAR = { guerreiro: { hd: '#c0392b', wp: '#d8dce6', sh: '#8a2a2a', tr: '#ffd36a' }, mago: { hd: '#3a2a90', wp: '#7de3ff', tr: '#ffe066' }, ladino: { hd: '#2a4a34', wp: '#d8dce6', tr: '#8a5a2b' } };
+  var COS = [
+    /* trajes: trocam roupa e armadura; o herói mantém rosto, cabelo, chapéu/capuz e arma da classe */
+    { id: 'andarilho', k: 'traje', n: 'Couro de Andarilho', r: 0, p: 150, t: 0, body: '#8a6a3a', legs: '#4a3a2a', gear: '#6b4423', arm: 'couro', ac: '#5a3a1c', ah: '#c89a5a' },
+    { id: 'corsario', k: 'traje', n: 'Corsário', r: 0, p: 220, t: 0, body: '#f4ecd2', legs: '#2a2a38', gear: '#22222e', arm: 'faixa', ac: '#c0392b', ah: '#ffd36a' },
+    { id: 'cavreal', k: 'traje', n: 'Placas Reais', r: 1, p: 500, t: 1, body: '#3a58b8', legs: '#8a90a6', gear: '#3a58b8', arm: 'placas', ac: '#c5cad8', ah: '#f4f6fc' },
+    { id: 'mata', k: 'traje', n: 'Escamas da Mata', r: 1, p: 650, t: 1, body: '#2f6a3a', legs: '#4a3a1a', gear: '#24502a', arm: 'escamas', ac: '#4fb344', ah: '#8be070' },
+    { id: 'noturna', k: 'traje', n: 'Seda Noturna', r: 1, p: 900, t: 2, body: '#2a2a3a', legs: '#1a1a24', gear: '#18181f', arm: 'faixa', ac: '#7a3ab8', ah: '#c8a0ff' },
+    { id: 'arquimago', k: 'traje', n: 'Manto Rúnico', r: 2, p: 1500, t: 2, body: '#4a2a8a', legs: '#2a1a5a', gear: '#3a1f78', arm: 'runas', ac: '#7de3ff', ah: '#e0f6ff' },
+    { id: 'glacial', k: 'traje', n: 'Cristal Glacial', r: 2, p: 2400, t: 3, body: '#bfe8ff', legs: '#5a8ab8', gear: '#5aa8e0', arm: 'cristal', ac: '#7fd0ff', ah: '#ffffff' },
+    { id: 'brasas', k: 'traje', n: 'Couraça de Brasas', r: 2, p: 3200, t: 4, body: '#7a1a14', legs: '#2a0a08', gear: '#a42626', arm: 'brasas', ac: '#ff6a1a', ah: '#ffd36a' },
+    { id: 'aurora', k: 'traje', n: 'Armadura da Aurora', r: 3, p: 6000, t: 4, body: '#fff8d0', legs: '#d6a92a', gear: '#e0b030', arm: 'placas', ac: '#ffd36a', ah: '#fffbe8', req: 'b5', rq: 'derrote Malakar' },
+    { id: 'vazio', k: 'traje', n: 'Couraça do Vazio', r: 3, p: 9000, t: 5, body: '#1a0c28', legs: '#2a1040', gear: '#2a1040', arm: 'runas', ac: '#b84aff', ah: '#e8d8ff', req: 'ended2', rq: 'sele o Vazio' },
+    /* mana: aura que gira em volta do herói, no mapa e na batalha */
+    { id: 'm_faisca', k: 'mana', n: 'Faíscas Azuis', r: 0, p: 300, t: 0, fx: 'faisca', c: '#7de3ff' },
+    { id: 'm_folha', k: 'mana', n: 'Folhas ao Vento', r: 1, p: 700, t: 1, fx: 'folha', c: '#8be070' },
+    { id: 'm_neve', k: 'mana', n: 'Névoa de Gelo', r: 1, p: 1100, t: 2, fx: 'neve', c: '#e0f6ff' },
+    { id: 'm_chama', k: 'mana', n: 'Chama Viva', r: 2, p: 2000, t: 3, fx: 'chama', c: '#ff8a3a' },
+    { id: 'm_estrela', k: 'mana', n: 'Poeira Estelar', r: 2, p: 3000, t: 4, fx: 'estrela', c: '#ffe066' },
+    { id: 'm_sombra', k: 'mana', n: 'Sombra Arcana', r: 3, p: 5000, t: 5, fx: 'sombra', c: '#c07aff' },
+    /* truques: rastro ao andar e uma entrada especial no começo das batalhas */
+    { id: 't_poeira', k: 'truque', n: 'Rastro de Poeira', r: 0, p: 200, t: 0, fx: 'poeira', c: '#e0d2a8' },
+    { id: 't_flores', k: 'truque', n: 'Trilha de Flores', r: 1, p: 600, t: 1, fx: 'flores', c: '#ff7aa8' },
+    { id: 't_gelo', k: 'truque', n: 'Pegadas de Gelo', r: 1, p: 1000, t: 2, fx: 'gelo', c: '#9be3ff' },
+    { id: 't_raio', k: 'truque', n: 'Passos de Raio', r: 2, p: 1800, t: 3, fx: 'raio', c: '#ffe85c' },
+    { id: 't_fogo', k: 'truque', n: 'Pegadas de Fogo', r: 2, p: 2600, t: 4, fx: 'fogo', c: '#ff6a1a' },
+    { id: 't_cometa', k: 'truque', n: 'Cauda de Cometa', r: 3, p: 4500, t: 5, fx: 'cometa', c: '#fff3a0' }
   ];
-  var OUTI = {}; OUTFITS.forEach(function (o) { OUTI[o.id] = o; });
+  var COSI = {}; COS.forEach(function (o) { COSI[o.id] = o; });
+  var COSK = { traje: ['o', 'Traje', 'vestir'], mana: ['mn', 'Mana', 'usar'], truque: ['tr', 'Truque', 'usar'] };
+  var COSN = { traje: 'Guarda-roupa · trajes trocam roupa e armadura; o herói mantém rosto, cabelo, chapéu e arma da classe', mana: 'Mana · uma aura mágica gira em volta do herói', truque: 'Truques · um rastro ao andar e uma entrada especial nas batalhas' };
+  function cosOn(k) { var c = H && H.cu && H.cu[COSK[k][0]]; return (c && COSI[c] && COSI[c].k === k) ? COSI[c] : null; }
   function wardrobeShop(row, box) {
-    var list = OUTFITS.filter(function (o) { return o.t <= SHT; }); if (!list.length) return;
-    var h = document.createElement('div'); h.className = 'note'; h.style.margin = '.6em 0 .2em'; h.textContent = 'Guarda-roupa · trajes mudam só o visual (Menu > Aparência)'; box.appendChild(h);
     H.ow = H.ow || {};
-    list.forEach(function (o) {
-      var own = !!H.ow[o.id], on = H.cu.o === o.id, lock = !!(o.req && !F[o.req]);
-      var b = row((on ? '★ ' : '') + 'Traje: ' + o.n, RAR[o.r] + (own ? (on ? ' · vestido' : ' · seu') : lock ? ' · ' + o.rq : ''), own ? (on ? 'tirar' : 'vestir') : o.p + ' G', function () {
-        if (own) { H.cu.o = on ? '' : o.id; SFX.equip(); renderShop(); focusKey('o' + o.id); return; }
-        buyX(o.p, function () { H.ow[o.id] = 1; H.cu.o = o.id; SFX.equip(); toast('Traje comprado: ' + o.n); }, 'o' + o.id);
-      }, lock && !own);
-      b.dataset.k = 'o' + o.id; b.firstChild.classList.add('rar' + o.r);
+    ['traje', 'mana', 'truque'].forEach(function (k) {
+      var list = COS.filter(function (o) { return o.k === k && o.t <= SHT; }); if (!list.length) return;
+      var K = COSK[k], h = document.createElement('div'); h.className = 'note'; h.style.margin = '.6em 0 .2em'; h.textContent = COSN[k]; box.appendChild(h);
+      list.forEach(function (o) {
+        var own = !!H.ow[o.id], on = H.cu[K[0]] === o.id, lock = !!(o.req && !F[o.req]);
+        var b = row((on ? '★ ' : '') + K[1] + ': ' + o.n, RAR[o.r] + (own ? (on ? ' · em uso' : ' · seu') : lock ? ' · ' + o.rq : ''), own ? (on ? 'tirar' : K[2]) : o.p + ' G', function () {
+          if (own) { H.cu[K[0]] = on ? '' : o.id; SFX.equip(); renderShop(); focusKey('c' + o.id); return; }
+          buyX(o.p, function () { H.ow[o.id] = 1; H.cu[K[0]] = o.id; SFX.equip(); toast(K[1] + ' comprado: ' + o.n); }, 'c' + o.id);
+        }, lock && !own);
+        b.dataset.k = 'c' + o.id; b.firstChild.classList.add('rar' + o.r);
+      });
     });
   }
-  function drawHat(rc, o, hx, hy, hw, back) {
-    var c = o.hc, d = shade(c, -0.35), mx = hx + (hw >> 1), t = o.hat;
-    if (t === 'bandana') { rc(c, hx, hy + 1, hw, 2); rc(d, hx, hy + 2, hw, 1); rc(c, hx + hw, hy + 2, 2, 1); rc(c, hx + hw + 1, hy + 3, 1, 2); }
-    else if (t === 'tricorn') { rc(c, hx - 2, hy, hw + 4, 2); rc(c, hx + 1, hy - 2, hw - 2, 2); rc('#ffd36a', mx - 1, hy - 1, 2, 1); }
-    else if (t === 'helm') { rc(c, hx, hy - 1, hw, 3); rc(d, hx, hy + 2, hw, 1); rc(shade(c, 0.4), hx + 1, hy - 1, hw - 2, 1); if (o.pl) rc(o.pl, mx - 1, hy - 4, 2, 3); }
-    else if (t === 'hood') { rc(c, hx - 1, hy - 1, hw + 2, 4); rc(c, hx - 1, hy + 3, 2, 5); rc(c, hx + hw - 1, hy + 3, 2, 5); rc(d, hx, hy + 2, hw, 1); if (back) rc(c, hx, hy - 1, hw, 9); }
-    else if (t === 'wizard') { rc(c, hx - 2, hy + 1, hw + 4, 2); rc(c, hx + 1, hy - 2, hw - 2, 3); rc(c, hx + 2, hy - 4, hw - 4, 2); rc(c, mx - 1, hy - 6, 2, 2); rc(d, hx - 2, hy + 2, hw + 4, 1); rc('#ffe066', mx, hy - 2, 1, 1); }
-    else if (t === 'crown') { rc('#ffd36a', hx + 1, hy - 2, hw - 2, 2); rc('#ffd36a', hx + 1, hy - 4, 1, 2); rc('#ffd36a', mx - 1, hy - 5, 2, 3); rc('#ffd36a', hx + hw - 2, hy - 4, 1, 2); rc(c, mx - 1, hy - 2, 2, 1); }
-    else if (t === 'horns') { rc(c, hx - 1, hy - 2, 2, 3); rc(c, hx - 2, hy - 4, 1, 2); rc(c, hx + hw - 1, hy - 2, 2, 3); rc(c, hx + hw + 1, hy - 4, 1, 2); }
-    else if (t === 'halo') { var f = Math.round(Math.sin(time * 3)); rc(c, hx + 1, hy - 4 + f, hw - 2, 1); rc(c, hx, hy - 3 + f, 1, 1); rc(c, hx + hw - 1, hy - 3 + f, 1, 1); }
+  /* armaduras dos trajes (no lugar da armadura comprada, só no visual) */
+  function skinArmor(rc, o, bx, by, bw, bh) {
+    var a = o.ac, h = o.ah, d = shade(o.ac, -0.35), i, j, mx = bx + (bw >> 1), s = o.arm;
+    if (s === 'couro') { for (i = 0; i < bh - 1; i++) rc(a, bx + 1 + i, by + i, 1, 1); rc(d, bx, by + bh - 3, bw, 1); rc(h, mx, by + bh - 3, 1, 1); }
+    else if (s === 'faixa') { for (i = 0; i < bh - 1; i++) rc(a, bx + bw - 2 - i, by + i, 2, 1); rc(h, bx, by + bh - 3, bw, 1); }
+    else if (s === 'placas') { rc(a, bx + 2, by + 1, bw - 4, bh - 3); rc(h, bx + 3, by + 1, bw - 6, 1); rc(d, bx + 2, by + bh - 2, bw - 4, 1); rc(h, bx - 1, by, 3, 2); rc(h, bx + bw - 2, by, 3, 2); rc(d, bx - 1, by + 2, 3, 1); rc(d, bx + bw - 2, by + 2, 3, 1); }
+    else if (s === 'escamas') { for (j = 0; j < bh - 1; j++) for (i = (j & 1); i < bw; i += 2) rc(j % 2 ? a : h, bx + i, by + j, 1, 1); }
+    else if (s === 'runas') { rc(d, bx, by, bw, 1); rc(d, mx, by, 1, bh - 1); g.globalAlpha = 0.55 + 0.45 * Math.sin(time * 4); rc(a, bx + 2, by + 2, 1, 1); rc(a, bx + bw - 3, by + 3, 1, 1); rc(h, mx - 2, by + 4, 1, 1); rc(a, mx + 2, by + 1, 1, 1); g.globalAlpha = 1; }
+    else if (s === 'cristal') { rc(a, bx - 1, by, 2, 3); rc(a, bx + bw - 1, by, 2, 3); rc(h, bx - 1, by, 1, 1); rc(h, bx + bw, by, 1, 1); rc(a, mx - 1, by + 1, 2, 3); rc(h, mx - 1, by + 1, 1, 1); }
+    else if (s === 'brasas') { rc(d, bx, by, bw, bh - 1); rc(a, bx - 1, by, 2, 2); rc(a, bx + bw - 1, by, 2, 2); for (i = 0; i < 4; i++) { g.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(time * 3 + i * 1.7)); rc(i & 1 ? h : a, bx + 1 + i * 2 + (i & 1), by + 1 + (i * 2) % (bh - 2), 1, 1); } g.globalAlpha = 1; }
   }
-  function auraDots(cx, cy, rx, ry, col, n) {
-    g.fillStyle = col;
-    for (var i = 0; i < n; i++) { var a = time * 2 + i * (TAU / n); g.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(time * 4 + i)); g.fillRect(Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry - ((time * 7 + i * 5) % 9)), 1 + (n > 4 ? 1 : 0), 1 + (n > 4 ? 1 : 0)); }
+  /* equipamento de cada classe, no mapa: mago (chapéu, túnica, cajado), guerreiro (faixa, espada, escudo), ladino (capuz, máscara, adagas) */
+  function classGear(rc, p, dir, bob, al) {
+    var G = GEAR[p.cls]; if (!G) return;
+    var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3), up = dir === 'up', L = dir === 'left', Rt = dir === 'right', i;
+    if (p.cls === 'mago') {
+      rc(shade(p.body, -0.12), 3, 12 + bob, 10, 2); rc(G.tr, 3, 13 + bob, 10, 1);
+      var sx = L ? 1 : 14; rc('#6b4423', sx, 3 + bob, 1, 12);
+      rc(hd, 1, 1 + bob, 14, 2); rc(dk, 2, 2 + bob, 12, 1); rc(hd, 4, -2 + bob, 8, 3); rc(G.tr, 4, 0 + bob, 8, 1); rc(hd, 5, -4 + bob, 6, 2); rc(hd, 6, -6 + bob, 4, 2); rc(hd, 8, -7 + bob, 3, 1); rc(hd, 10, -8 + bob, 2, 1);
+      if (!up) rc(G.tr, 7, -3 + bob, 1, 1);
+      g.globalAlpha = 0.75 + 0.25 * Math.sin(time * 5); rc(G.wp, sx - 1, 1 + bob, 3, 3); g.globalAlpha = 1; rc('#ffffff', sx, 2 + bob, 1, 1);
+    } else if (p.cls === 'guerreiro') {
+      if (al < 2) { rc(hd, 3, 2 + bob, 10, 1); if (up) { rc(hd, 7, 3 + bob, 1, 3); rc(hd, 8, 3 + bob, 1, 2); } else if (L) rc(hd, 13, 2 + bob, 1, 3); else if (Rt) rc(hd, 2, 2 + bob, 1, 3); }
+      if (up) { for (i = 0; i < 9; i++) rc(G.wp, 3 + i, 13 + bob - i, 1, 1); rc('#6b4423', 12, 3 + bob, 2, 2); rc(G.sh, 5, 7 + bob, 6, 5); rc(G.tr, 5, 7 + bob, 6, 1); rc(G.tr, 7, 9 + bob, 2, 1); rc(shade(G.sh, -0.3), 5, 11 + bob, 6, 1); }
+      else if (L) { rc('#6b4423', 12, 4 + bob, 1, 3); rc(G.sh, 1, 8 + bob, 4, 5); rc(G.tr, 1, 8 + bob, 4, 1); rc(G.tr, 2, 10 + bob, 2, 1); }
+      else {
+        rc(G.wp, 14, 2 + bob, 1, 9); rc('#ffffff', 14, 2 + bob, 1, 1); rc('#8a8fa0', 13, 10 + bob, 3, 1); rc('#6b4423', 14, 11 + bob, 1, 2);
+        if (!Rt) { rc(G.sh, 0, 8 + bob, 4, 5); rc(G.tr, 0, 8 + bob, 4, 1); rc(G.tr, 1, 10 + bob, 2, 1); rc(shade(G.sh, -0.3), 0, 12 + bob, 4, 1); }
+      }
+    } else {
+      if (al < 2) {
+        rc(hd, 3, -1 + bob, 10, 3); rc(hd, 7, -2 + bob, 2, 1); rc(dk, 4, 1 + bob, 8, 1);
+        if (up) rc(hd, 3, 2 + bob, 10, 6);
+        else if (L) rc(hd, 9, 2 + bob, 4, 5); else if (Rt) rc(hd, 3, 2 + bob, 4, 5);
+        else { rc(hd, 3, 2 + bob, 1, 6); rc(hd, 12, 2 + bob, 1, 6); rc(shade(hd, 0.25), 4, 7 + bob, 8, 1); }
+      }
+      if (up) { rc(dk, 3, 7 + bob, 10, 5); rc(hd, 4, 7 + bob, 8, 1); }
+      rc('#5a3a1c', 3, 10 + bob, 10, 1);
+      if (!up) { var dx2 = L ? 3 : 12; rc('#6b4423', dx2, 9 + bob, 1, 1); rc(G.wp, dx2, 10 + bob, 1, 3); if (!L && !Rt) { rc('#6b4423', 3, 9 + bob, 1, 1); rc(G.wp, 3, 10 + bob, 1, 3); } }
+    }
+  }
+  /* equipamento da classe visto de costas, na batalha (grade de 13 de largura) */
+  function classGearBack(r, p, al) {
+    var G = GEAR[p.cls]; if (!G) return; var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3);
+    if (p.cls === 'mago') { r(shade(p.body, -0.12), 2, 12, 9, 3); r(G.tr, 2, 14, 9, 1); r(hd, 0, 0, 13, 2); r(dk, 1, 1, 11, 1); r(hd, 3, -2, 7, 2); r(G.tr, 3, -1, 7, 1); r(hd, 4, -4, 5, 2); r(hd, 5, -6, 3, 2); r(hd, 7, -7, 3, 1); r(hd, 9, -8, 2, 1); }
+    else if (p.cls === 'guerreiro') { if (al < 2) { r(hd, 3, 2, 7, 1); r(hd, 5, 3, 1, 3); r(hd, 7, 3, 1, 2); } r(G.sh, 3, 7, 7, 6); r(G.tr, 3, 7, 7, 1); r(shade(G.sh, -0.3), 3, 12, 7, 1); r(G.tr, 6, 9, 1, 2); r(G.tr, 5, 10, 3, 1); }
+    else { if (al < 2) { r(hd, 2, -1, 9, 8); r(dk, 6, 0, 1, 6); } r(dk, 2, 6, 9, 5); r(hd, 2, 6, 9, 1); r('#5a3a1c', 2, 10, 9, 1); }
+  }
+  /* mana: aura em volta do herói */
+  function manaFx(cx, cy, rx, ry, m, n, sz) {
+    var i, a, px, py, f = m.fx, u;
+    if (f === 'sombra' || f === 'chama') { g.globalAlpha = 0.14 + 0.06 * Math.sin(time * 3); g.fillStyle = m.c; g.beginPath(); g.ellipse(cx, cy + ry * 0.7, rx, ry * 0.45, 0, 0, TAU); g.fill(); }
+    for (i = 0; i < n; i++) {
+      a = time * (f === 'sombra' ? -1.6 : 2) + i * (TAU / n); px = cx + Math.cos(a) * rx; py = cy + Math.sin(a) * ry; u = (time * 8 + i * 5) % 10;
+      if (f === 'chama' || f === 'faisca' || f === 'estrela' || f === 'sombra') py -= u; else py += u * 0.6 - 3;
+      g.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(time * 4 + i));
+      g.fillStyle = (f === 'chama' && i % 2) ? '#ffd36a' : (f === 'folha' && i % 2) ? '#3f9a34' : m.c;
+      px = Math.round(px); py = Math.round(py);
+      if (f === 'estrela') { g.fillRect(px - sz, py, sz * 3, sz); g.fillRect(px, py - sz, sz, sz * 3); }
+      else if (f === 'folha') g.fillRect(px, py, sz * 2, sz);
+      else g.fillRect(px, py, sz, sz + (f === 'chama' ? sz : 0));
+    }
     g.globalAlpha = 1;
+  }
+  /* truques: rastro deixado ao andar pelo mapa */
+  var TRL = [], TRLt = 0;
+  function trailPush() {
+    var tq = cosOn('truque'); if (!tq || !U.moving || time - TRLt < 0.06) return; TRLt = time;
+    TRL.push({ m: U.map, x: U.rx * TS + 8 + rnd(-3, 3), y: U.ry * TS + 13 + rnd(-1, 1), t: time, f: tq.fx, c: tq.c, k: Math.random() });
+    if (TRL.length > 60) TRL.shift();
+  }
+  function trailFx(cx, cy) {
+    TRL = TRL.filter(function (p) { return time - p.t < 1.4 && p.m === U.map; });
+    TRL.forEach(function (p) {
+      var a = time - p.t, l = 1 - a / 1.4, x = Math.round(p.x - cx), y = Math.round(p.y - cy), f = p.f;
+      g.globalAlpha = clamp(l, 0, 1) * 0.9; g.fillStyle = p.c;
+      if (f === 'poeira') { var s = 1 + Math.floor(a * 3); g.globalAlpha *= 0.6; g.fillRect(x - s, y - Math.round(a * 4), s * 2, s); }
+      else if (f === 'flores') { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); g.fillStyle = p.k < 0.5 ? '#ffe066' : '#fff'; g.fillRect(x, y, 1, 1); }
+      else if (f === 'gelo') { g.fillRect(x - 1, y, 2, 1); g.fillStyle = '#fff'; g.fillRect(x - 1, y, 1, 1); }
+      else if (f === 'raio') { var ry = y - Math.round(a * 10); g.fillRect(x, ry, 1, 2); g.fillRect(x + 1, ry + 2, 1, 2); g.fillRect(x, ry + 4, 1, 1); }
+      else if (f === 'fogo') { var fy = y - Math.round(a * 8); g.fillRect(x, fy, 2, 2); g.fillStyle = '#ffd36a'; g.fillRect(x, fy, 1, 1); }
+      else { g.fillRect(x - 1, y - 6, 3, 1); g.fillRect(x, y - 7, 1, 3); g.fillStyle = '#fff'; g.fillRect(x, y - 6, 1, 1); }
+    });
+    g.globalAlpha = 1;
+  }
+  /* truques: entrada especial no começo da batalha */
+  function trickIntro(x, y, tq, t) {
+    if (t > 1.6) return; var n = 14, i, rr = 6 + t * 34, l = 1 - t / 1.6;
+    for (i = 0; i < n; i++) { var a = i * TAU / n + t * 2; g.globalAlpha = l; g.fillStyle = i % 2 ? '#fff' : tq.c; g.fillRect(Math.round(x + Math.cos(a) * rr), Math.round(y + Math.sin(a) * rr * 0.45), 2, 2); }
+    g.globalAlpha = l * 0.25; g.fillStyle = tq.c; g.beginPath(); g.ellipse(x, y, rr, rr * 0.4, 0, 0, TAU); g.fill(); g.globalAlpha = 1;
   }
   function buildNew() {
     town('refugio', 'Refúgio da Fenda', 30, 'world', [22, 5, 5], 100, ['torre', 10, 2], ['pantano', 1, 5], 44);
@@ -1675,7 +2099,7 @@
     H.poison = 0; H.stun = 0; SFX.enc(); MU.set(null);
     fadeTo(function () {
       scene = 'battle'; $('hud').hidden = true; $('battleUi').hidden = false; MU.set(boss ? 'boss' : 'battle');
-      blog(boss ? 'Você enfrenta ' + def.n + '!' : 'Um(a) ' + def.n + ' apareceu!'); if (!F.tipB) { F.tipB = 1; blog('Dica: Habilidades gastam PM. Defender reduz o dano à metade.'); } renderBattle();
+      blog(boss ? 'Você enfrenta ' + def.n + '!' : 'Um(a) ' + def.n + ' apareceu!'); if (!F.tipB) { F.tipB = 1; blog('Dica: Habilidades gastam mana. Defender reduz o dano à metade.'); } renderBattle();
       B.intro = { t: 0, d: boss ? 2.1 : 1.35 }; SFX.intro(); later(B.intro.d * 1000, function () { B.intro = null; B.busy = false; renderBattle(); });
     }, null, 'white');
   }
@@ -1684,7 +2108,7 @@
     var st = $('bstat'); st.innerHTML = '';
     function line(a, b) { var r = document.createElement('div'); r.className = 'row'; var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b; r.appendChild(x); r.appendChild(y); st.appendChild(r); }
     function bar(cls, f) { var d = document.createElement('div'); d.className = 'bar ' + cls; var i = document.createElement('i'); i.style.width = Math.round(clamp(f, 0, 1) * 100) + '%'; d.appendChild(i); st.appendChild(d); }
-    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nv ' + H.lvl); line('PV', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('PM', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
+    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nível ' + H.lvl); line('Vida', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('Mana', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
     line(B.name + (B.poison > 0 ? ' ☠' : ''), ''); bar('hp', B.hp / B.maxhp);
     var c = $('bcmd'); c.innerHTML = ''; c.className = 'win';
     function opt(label, right, fn, dis, wide) {
@@ -1698,7 +2122,7 @@
     }
     if (B.sub === 'skills') {
       c.className = 'win list';
-      mySkills().forEach(function (s) { opt(s.n, s.mp + ' PM', function () { useSkill(s); }, B.busy || H.mp < s.mp, true); });
+      mySkills().forEach(function (s) { opt(s.n, s.mp + ' de mana', function () { useSkill(s); }, B.busy || H.mp < s.mp, true); });
       opt('Voltar', '', function () { B.sub = null; renderBattle(); }, false, true);
     } else if (B.sub === 'bow') {
       c.className = 'win list';
@@ -1741,7 +2165,7 @@
     renderBattle();
   }
   function heroDefend() {
-    B.busy = true; B.defend = true; H.mp = Math.min(H.maxmp, H.mp + 2); SFX.guard(); addFx('ring', { x: 46, y: 80, r0: 6, r1: 24, c: '#7ec8ff', w: 3, d: 0.4 }); blog(H.name + ' se protege e respira fundo (+2 PM).'); afterAction();
+    B.busy = true; B.defend = true; H.mp = Math.min(H.maxmp, H.mp + 2); SFX.guard(); addFx('ring', { x: 46, y: 80, r0: 6, r1: 24, c: '#7ec8ff', w: 3, d: 0.4 }); blog(H.name + ' se protege e respira fundo (+2 de mana).'); afterAction();
   }
   function heroRun() {
     if (B.boss) { blog('Não dá para fugir do chefe!'); SFX.no(); return; }
@@ -1756,20 +2180,20 @@
       var r, n;
       if (s.t === 'dmg') { r = s.s === 'mag' ? magDmg(s.p, s.el) : physDmg(s.p, s.crit); hurtEnemy(r, s.s === 'mag' ? 'magic' : null); blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano' + (r.crit ? ' (crítico!)' : '') + (r.weak ? ' Fraqueza!' : '') + '.'); }
       else if (s.t === 'heal' || s.t === 'healpct') {
-        n = s.t === 'heal' ? Math.round(magT() * s.p + 10) : Math.round(H.maxhp * s.p); n = Math.min(n, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog(H.name + ' usa ' + s.n + ' e recupera ' + n + ' PV.');
+        n = s.t === 'heal' ? Math.round(magT() * s.p + 10) : Math.round(H.maxhp * s.p); n = Math.min(n, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog(H.name + ' usa ' + s.n + ' e recupera ' + n + ' de vida.');
       } else if (s.t === 'poison') { r = physDmg(s.p); hurtEnemy(r); B.poison = 3; B.pdmg = 4 + H.lvl; blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano e o inimigo foi envenenado.'); }
       else if (s.t === 'multi') {
         var tot = 0, i; for (i = 0; i < s.hits; i++) { r = physDmg(s.p); tot += r.d; (function (rr, k) { later(k * 140, function () { if (B.hp > 0) hurtEnemy(rr); }); })(r, i); }
         blog(H.name + ' usa ' + s.n + '! ' + s.hits + ' golpes, ' + tot + ' de dano no total.'); later(s.hits * 140 + 120, afterAction); return;
-      } else if (s.t === 'buff') { B.buff = 4; SFX.heal(); pop('ATQ+', 40, 78, '#ffd36a'); blog(H.name + ' ruge! Ataque aumentado por 4 turnos.');
+      } else if (s.t === 'buff') { B.buff = 4; SFX.heal(); pop('Ataque+', 40, 78, '#ffd36a'); blog(H.name + ' ruge! Ataque aumentado por 4 turnos.');
       } else if (s.t === 'exec') { r = physDmg(s.p); if (B.hp < B.maxhp * 0.4) { r.d = Math.round(r.d * 1.6); } hurtEnemy(r); blog(H.name + ' usa ' + s.n + '! ' + r.d + ' de dano.'); }
       afterAction();
     });
   }
   function useItem(k) {
     if (H.inv[k] <= 0) return; H.inv[k]--; B.sub = null; B.busy = true; renderBattle();
-    if (ITEMS[k].hp) { var n = Math.min(ITEMS[k].hp, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + n + ' PV.'); afterAction(); }
-    else if (ITEMS[k].mp) { var m = Math.min(ITEMS[k].mp, H.maxmp - H.mp); H.mp += m; SFX.heal(); pop('+' + m + ' PM', 40, 78, '#5cb8ff'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + m + ' PM.'); afterAction(); }
+    if (ITEMS[k].hp) { var n = Math.min(ITEMS[k].hp, H.maxhp - H.hp); H.hp += n; SFX.heal(); pop('+' + n, 40, 78, '#7be08a'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + n + ' de vida.'); afterAction(); }
+    else if (ITEMS[k].mp) { var m = Math.min(ITEMS[k].mp, H.maxmp - H.mp); H.mp += m; SFX.heal(); pop('+' + m + ' de mana', 40, 78, '#5cb8ff'); blog('Você usa ' + ITEMS[k].n + ' e recupera ' + m + ' de mana.'); afterAction(); }
     else if (k === 'antidote') { H.poison = 0; SFX.heal(); blog('Você usa um Antídoto e o veneno some.'); afterAction(); }
     else { heroAnim('cast', 0.6); var e2 = ePos(); proj(54, 66, e2.x - 10, e2.y, '#333', 4, 0.2, 0.3, function () { blast(e2, '#ff8a3a', 2); SFX.boom(); }); later(520, function () { var d = Math.round((22 + H.lvl * 4 + irnd(0, 6)) * (B.def.weak === 'fogo' ? 1.5 : 1)); hurtEnemy({ d: d, crit: false }, 'magic'); blog('A Bomba explode! ' + d + ' de dano.'); afterAction(); }); }
   }
@@ -1830,7 +2254,7 @@
       H.xp -= need(H.lvl); H.lvl++; var gr = CLS[H.cls].grow, up = {};
       ['maxhp', 'maxmp', 'atk', 'def', 'mag'].forEach(function (k) { up[k] = irnd(gr[k][0], gr[k][1]); H[k] += up[k]; });
       H.hp = Math.min(H.maxhp, H.hp + up.maxhp); H.mp = Math.min(H.maxmp, H.mp + up.maxmp);
-      msg.push('Nível ' + H.lvl + '! PV+' + up.maxhp + ' PM+' + up.maxmp + ' ATQ+' + up.atk + ' DEF+' + up.def + ' MAG+' + up.mag);
+      msg.push('Nível ' + H.lvl + '! Vida +' + up.maxhp + ' · Mana +' + up.maxmp + ' · Ataque +' + up.atk + ' · Defesa +' + up.def + ' · Magia +' + up.mag);
       H.pts = (H.pts || 0) + 3; msg.push('+3 pontos de atributo!');
       CLS[H.cls].skills.forEach(function (s) { if (s.lvl === H.lvl) msg.push('Nova habilidade: ' + s.n + '!'); });
       later(300, SFX.lvl);
@@ -2013,13 +2437,11 @@
     var bob = moving && Math.floor(step) % 2 ? -1 : 0, lf = moving ? (Math.floor(step) % 2 ? 1 : -1) : 0, o = pal.o;
     if (o) al = 0;
     g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 3, y + 13, 10, 3);
-    if (o && o.cape && dir !== 'up') { g.fillStyle = shade(o.cape, -0.25); g.fillRect(x + 2, y + 7 + bob, 12, 7); }
     g.fillStyle = legc(al, pal.legs); g.fillRect(x + 4, y + 12 + (lf > 0 ? -1 : 0), 3, 3); g.fillRect(x + 9, y + 12 + (lf < 0 ? -1 : 0), 3, 3);
     g.fillStyle = pal.body; g.fillRect(x + 3, y + 7 + bob, 10, 6);
     g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x + 3, y + 12 + bob, 10, 1);
     var arc = function (c, a, b, w, h) { g.fillStyle = c; g.fillRect(x + a, y + b, w, h); };
-    if (o) { if (o.cape && dir === 'up') { arc(o.cape, 3, 7 + bob, 10, 7); arc(shade(o.cape, -0.3), 7, 8 + bob, 2, 6); } else arc(o.hc, 3, 11 + bob, 10, 1); }
-    armorTorso(arc, al, 3, 7 + bob, 10, 6, dir === 'up');
+    if (o) skinArmor(arc, o, 3, 7 + bob, 10, 6); else armorTorso(arc, al, 3, 7 + bob, 10, 6, dir === 'up');
     g.fillStyle = pal.skin; g.fillRect(x + 4, y + 1 + bob, 8, 7);
     g.fillStyle = pal.hair; g.fillRect(x + 3, y + bob, 10, 3);
     if (dir === 'up') g.fillRect(x + 3, y + bob, 10, 7);
@@ -2030,17 +2452,17 @@
     if (hs === 1) { if (dir !== 'right') g.fillRect(x + 2, y + 3 + bob, 2, 6); if (dir !== 'left') g.fillRect(x + 12, y + 3 + bob, 2, 6); }
     else if (hs === 2) { g.fillRect(x + 4, y - 2 + bob, 2, 2); g.fillRect(x + 7, y - 3 + bob, 2, 3); g.fillRect(x + 10, y - 2 + bob, 2, 2); }
     else if (hs === 3 && dir !== 'up') { g.fillStyle = pal.skin; g.fillRect(x + 3, y + 1 + bob, 10, 3); }
-    armorHead(arc, al, 3, 1 + bob, 10, dir === 'up');
-    if (o) drawHat(arc, o, 3, 1 + bob, 10, dir === 'up');
+    if (pal.cls !== 'mago') armorHead(arc, al, 3, 1 + bob, 10, dir === 'up');
     g.fillStyle = '#111';
     if (dir === 'down') { g.fillRect(x + 5, y + 5 + bob, 2, 2); g.fillRect(x + 9, y + 5 + bob, 2, 2); }
     else if (dir === 'left') g.fillRect(x + 5, y + 5 + bob, 2, 2);
     else if (dir === 'right') g.fillRect(x + 9, y + 5 + bob, 2, 2);
-    if (o && o.au) auraDots(x + 8, y + 9, 8, 4, o.au, 3);
+    if (pal.cls) classGear(arc, pal, dir, bob, al | 0);
+    if (pal.mn) manaFx(x + 8, y + 9, 8, 4, pal.mn, 4, 1);
   }
   function drawTile(m, id, px, py) {
     if (id === 3) id = Math.floor(time * 2) % 2 ? 24 : 3;
-    if (id === 9 || id === 10) { g.drawImage(AT, m.under * 16, 0, 16, 16, px, py, 16, 16); }
+    if (id === 9 || id === 10 || DECO[id]) { g.drawImage(AT, m.under * 16, 0, 16, 16, px, py, 16, 16); }
     g.drawImage(AT, id * 16, 0, 16, 16, px, py, 16, 16);
   }
   function drawWorld() {
@@ -2050,6 +2472,7 @@
     g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH);
     var x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS), x, y;
     for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue; drawTile(m, m.t[y][x], x * TS - cx, y * TS - cy); }
+    trailPush(); trailFx(cx, cy);
     var ents = [{ y: U.ry, p: true }];
     NPCS.forEach(function (n) { if (n.map === U.map) ents.push({ y: n.ry, n: n }); }); ROAM.forEach(function (r) { if (r.map === U.map) ents.push({ y: r.ry, r: r }); });
     ents.sort(function (a, b) { return a.y - b.y; });
@@ -2065,8 +2488,7 @@
     if (U.map === 'caverna' && !F.boss) {
       var bx = 10 * TS - cx - 2, by = 2 * TS - cy - 4, bob = Math.sin(time * 3) * 1.2;
       g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + 2, by + 33, 30, 4);
-      g.drawImage(SPR.bslime, 0, 0, SPR.bslime.width, SPR.bslime.height, bx, by + 4 + bob, 36, 26);
-      g.fillStyle = '#ffd36a'; g.fillRect(bx + 8, by + 1 + bob, 20, 4); g.fillRect(bx + 8, by - 3 + bob, 3, 4); g.fillRect(bx + 16, by - 4 + bob, 3, 5); g.fillRect(bx + 25, by - 3 + bob, 3, 4);
+      var bsh = Math.round(36 * SPR.bslime.height / SPR.bslime.width); g.drawImage(SPR.bslime, 0, 0, SPR.bslime.width, SPR.bslime.height, bx, by + 35 - bsh + bob, 36, bsh);
     }
     BOSSES.forEach(function (b) { if (b.map === U.map && !F[b.f]) { var sp = SPR[b.spr], bx = b.x * TS - cx - 2, by = b.y * TS - cy - 6 + Math.sin(time * 3) * 1.2; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + 2, by + 33, 30, 4); var bh2 = Math.min(40, Math.round(36 * sp.height / sp.width)); auraFx(bx + 18, by + 32 - bh2 / 2, 24, 20, sp.aura); g.drawImage(sp, 0, 0, sp.width, sp.height, bx, by + 32 - bh2, 36, bh2); } });
     fx(); ambientFx();
@@ -2082,11 +2504,9 @@
     function r(c, a, b, w, h) { g.fillStyle = c; g.fillRect(ox + a * sc, y + b * sc, w * sc, h * sc); }
     r('rgba(0,0,0,.3)', 1, 15, 11, 2);
     var lc = legc(al, p.legs); r(lc, 3, 12, 3, 4); r(lc, 7, 12, 3, 4);
-    r(p.body, 2, 6, 9, 7); r('rgba(0,0,0,.2)', 2, 12, 9, 1); armorTorso(r, al, 2, 6, 9, 7, true);
-    if (o && o.cape) { r(o.cape, 1, 6, 11, 9); r(shade(o.cape, -0.3), 6, 7, 1, 8); r(shade(o.cape, 0.25), 1, 6, 11, 1); }
-    r(p.skin, 3, 0, 7, 7); r(p.hair, 3, 0, 7, 5); hairX(r, p); r(p.hair, 2, 1, 1, 3); r(p.hair, 10, 1, 1, 3); armorHead(r, al, 2, 0, 9, true);
-    if (o) drawHat(r, o, 2, 0, 9, true);
-    if (!o && H.aLv < 2) { if (cl === 'guerreiro') r('#8a2a2a', 0, 7, 2, 6); else if (cl === 'mago') r('#3a2a90', 1, 5, 11, 2); else r('#1a3a2a', 2, 0, 9, 2); }
+    r(p.body, 2, 6, 9, 7); r('rgba(0,0,0,.2)', 2, 12, 9, 1); if (o) skinArmor(r, o, 2, 6, 9, 7); else armorTorso(r, al, 2, 6, 9, 7, true);
+    r(p.skin, 3, 0, 7, 7); r(p.hair, 3, 0, 7, 5); hairX(r, p); r(p.hair, 2, 1, 1, 3); r(p.hair, 10, 1, 1, 3); if (cl !== 'mago') armorHead(r, al, 2, 0, 9, true);
+    classGearBack(r, p, al);
     if (bow) {
       var bx = ox + 13 * sc, by = y + 8 * sc; g.strokeStyle = '#8a5a2b'; g.lineWidth = 2; g.beginPath(); g.arc(bx, by, 9, -1.3, 1.3); g.stroke();
       g.strokeStyle = '#e8e8e8'; g.lineWidth = 1; g.beginPath(); g.moveTo(bx + 9 * Math.cos(-1.3), by + 9 * Math.sin(-1.3)); g.lineTo(bx + 9 * Math.cos(1.3), by + 9 * Math.sin(1.3)); g.stroke(); return;
@@ -2112,13 +2532,13 @@
     if (dk) { for (k = 0; k < 22; k++) { g.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.35 * Math.sin(B.t * 2.5 + k * 1.7)) + ')'; g.fillRect((k * 53 + 11) % CW, (k * 29 + 5) % 44, k % 4 ? 1 : 2, k % 4 ? 1 : 2); } }
     else { g.fillStyle = 'rgba(255,240,170,.9)'; g.fillRect(196 + BOX, 12, 14, 14); g.fillStyle = 'rgba(255,255,255,.7)'; for (k = 0; k < 3; k++) { var cxx = ((B.t * 4 + k * 90) % 300) - 30; g.fillRect(cxx, 20 + k * 14, 26, 5); g.fillRect(cxx + 5, 16 + k * 14, 16, 4); } }
     g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.moveTo(0, 76); for (k = 0; k <= CW; k += 6) g.lineTo(k, 58 + Math.sin(k * 0.045) * 7 + Math.sin(k * 0.12) * 3); g.lineTo(CW, 76); g.fill();
-    g.fillStyle = c2; g.fillRect(0, 76, CW, 100); g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 76, CW, 3);
+    g.fillStyle = c2; g.fillRect(0, 76, CW, CH - 76); g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 76, CW, 3);
     g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, 79, CW, 1); for (k = 0; k < 5; k++) { g.fillStyle = 'rgba(0,0,0,.07)'; g.fillRect(0, 82 + k * k * 2, CW, 1 + (k >> 1)); }
     for (k = 0; k < 18; k++) { g.fillStyle = k % 2 ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.14)'; g.fillRect((k * 37 + 9) % CW, 82 + (k * 11) % 90, 3, 1); }
     if (!dk) { for (k = 0; k < 3; k++) { g.fillStyle = 'rgba(255,245,200,' + (0.05 + 0.025 * Math.sin(B.t + k)) + ')'; g.beginPath(); g.moveTo(40 + k * 70, 0); g.lineTo(70 + k * 70, 0); g.lineTo(30 + k * 70, 100); g.lineTo(-20 + k * 70, 100); g.fill(); } }
     else { for (k = 0; k < 3; k++) { var fg = g.createLinearGradient(0, 70 + k * 6, 0, 110 + k * 8); fg.addColorStop(0, 'rgba(200,210,255,0)'); fg.addColorStop(0.5, 'rgba(200,210,255,.09)'); fg.addColorStop(1, 'rgba(200,210,255,0)'); g.fillStyle = fg; g.fillRect(((B.t * (6 + k * 3) + k * 80) % (CW + 120)) - 120, 70 + k * 6, 160, 40 + k * 8); } }
-    var rf = g.createLinearGradient(0, 76, 0, 176); rf.addColorStop(0, 'rgba(255,255,255,.1)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = rf; g.fillRect(0, 76, CW, 100);
-    var bv = g.createRadialGradient(CW / 2, 50, 60, CW / 2, 50, 160); bv.addColorStop(0, 'rgba(0,0,0,0)'); bv.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = bv; g.fillRect(0, 0, CW, 176);
+    var rf = g.createLinearGradient(0, 76, 0, 176); rf.addColorStop(0, 'rgba(255,255,255,.1)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = rf; g.fillRect(0, 76, CW, CH - 76);
+    var bv = g.createRadialGradient(CW / 2, 50, 60, CW / 2, 50, 160); bv.addColorStop(0, 'rgba(0,0,0,0)'); bv.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = bv; g.fillRect(0, 0, CW, CH);
   }
   function drawBattle() {
     battleBg(); g.save(); g.translate(BOX, 0); drawBattle2(); g.restore();
@@ -2137,7 +2557,7 @@
     if (B.charge && B.over === false) { g.fillStyle = 'rgba(255,80,120,' + (0.12 + 0.1 * Math.sin(B.t * 14)) + ')'; g.fillRect(-BOX, 0, CW, 100); }
     if (B.buff > 0) { g.globalAlpha = 0.22 + 0.1 * Math.sin(B.t * 8); g.fillStyle = '#ff5a3a'; g.beginPath(); g.ellipse(40 + hp.dx, 82 + hp.dy, 19, 25, 0, 0, TAU); g.fill(); g.globalAlpha = 1; }
     if (!(B.hflash > 0 && Math.floor(B.t * 30) % 2)) drawHeroBack(26 + hp.dx, 66 + hp.dy, 2, 0, hp.ang, hp.bow);
-    var ho = heroPal().o; if (ho && ho.au) auraDots(39 + hp.dx, 84 + hp.dy, 16, 10, ho.au, 6);
+    var hm = cosOn('mana'), htq = cosOn('truque'); if (hm) manaFx(39 + hp.dx, 82 + hp.dy, 18, 11, hm, 8, 2); if (htq) trickIntro(39, 98, htq, B.t);
     if (H.stun > 0) { g.fillStyle = '#ffe85c'; for (i = 0; i < 3; i++) g.fillRect(Math.round(40 + Math.cos(B.t * 5 + i * 2.1) * 13), Math.round(60 + Math.sin(B.t * 5 + i * 2.1) * 3), 3, 3); }
     drawFx(); drawParts(); B.loot.forEach(drawLoot);
     B.pops.forEach(function (p) { g.globalAlpha = clamp(p.l * 1.6, 0, 1); g.font = '700 14px ' + FONT; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(p.s, p.x + 1, p.y + 1); g.fillStyle = p.c; g.fillText(p.s, p.x, p.y); }); g.globalAlpha = 1;
@@ -2200,9 +2620,10 @@
   }
   function updateHud() {
     if (!H || $('hud').hidden) return;
-    var s = H.name + ' · Nv ' + H.lvl + '|' + H.hp + '|' + H.maxhp + '|' + H.mp + '|' + H.maxmp + '|' + H.xp + '|' + H.gold;
+    var s = H.name + ' · Nível ' + H.lvl + '|' + H.hp + '|' + H.maxhp + '|' + H.mp + '|' + H.maxmp + '|' + H.xp + '|' + H.gold;
     if (s === hudCache) return; hudCache = s;
-    $('hudName').textContent = H.name + ' · Nv ' + H.lvl;
+    $('hudName').textContent = H.name + ' · Nível ' + H.lvl;
+    $('hudHpT').innerHTML = '<span>Vida</span><span>' + H.hp + ' / ' + H.maxhp + '</span>'; $('hudMpT').innerHTML = '<span>Mana</span><span>' + H.mp + ' / ' + H.maxmp + '</span>'; $('hudXpT').innerHTML = '<span>Experiência</span><span>' + H.xp + ' / ' + need(H.lvl) + '</span>';
     $('hudHp').style.width = Math.round(H.hp / H.maxhp * 100) + '%'; $('hudMp').style.width = Math.round(H.mp / H.maxmp * 100) + '%'; $('hudXp').style.width = Math.round(H.xp / need(H.lvl) * 100) + '%';
     $('hudGold').textContent = H.gold;
   }
@@ -2211,7 +2632,7 @@
     var box = $('classes'); box.innerHTML = '';
     ['guerreiro', 'mago', 'ladino'].forEach(function (k) {
       var c = CLS[k], b = document.createElement('button'); b.type = 'button'; b.className = 'cls'; b.setAttribute('aria-pressed', k === selected ? 'true' : 'false'); b.dataset.k = k;
-      b.innerHTML = '<b>' + c.n + '</b><small>' + c.d + ' PV ' + c.base.maxhp + ' · PM ' + c.base.maxmp + ' · ATQ ' + c.base.atk + ' · MAG ' + c.base.mag + '</small>';
+      b.innerHTML = '<b>' + c.n + '</b><small>' + c.d + ' Vida ' + c.base.maxhp + ' · Mana ' + c.base.maxmp + ' · Ataque ' + c.base.atk + ' · Magia ' + c.base.mag + '</small>';
       b.addEventListener('click', function () { selected = k; SFX.ok(); buildTitle(); var nb = $('classes').querySelector('[data-k="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); });
       box.appendChild(b);
     });
@@ -2238,55 +2659,33 @@
   /* ================= TUTORIAL ================= */
   var TP = { page: 0, from: 'title', after: null };
   function tutPages() {
-    var areas = Object.keys(LVREQ).map(function (k) { return [MAPS[k].name, 'nível ' + LVREQ[k]]; });
-    var bosses = [['Rei Gosma', 'nível ' + GOSMA_LV]].concat(BOSSES.map(function (b) { return [ENEMIES[b.key].n, 'nível ' + b.lv]; }));
-    var weak = [['Rei Gosma', 'sem fraqueza']].concat(BOSSES.map(function (b) { return [ENEMIES[b.key].n, ENEMIES[b.key].weak || 'sem fraqueza']; }));
-    var ctl = [['Andar', 'Setas ou WASD'], ['Confirmar / falar', 'Enter, Espaço, Z ou E'], ['Menu / voltar', 'Esc, X ou M'], ['Painel de missões', 'Q ou clique nele'], ['Batalha: comandos', 'Setas + Enter, ou 1 a 5'], ['Celular', 'direcional + A / B']];
     return [
-      { t: 'Seu objetivo', l: ['A vila de Alvorada está sem água e a luz da Aurora se apagou. Derrote os chefes corrompidos, reúna os 4 fragmentos do Cristal da Aurora e enfrente Malakar na Torre da Sombra.', 'Comece falando com o Ancião Bram, perto da trilha principal da vila. O objetivo atual sempre aparece no painel de missões, no canto da tela.'] },
-      { t: 'Controles', l: ['Tudo pode ser feito pelo teclado, pelo mouse ou pelo toque.'], g: ctl },
-      { t: 'Painel de missões', l: ['• No canto superior direito aparece o Objetivo principal e cada missão aceita, com o que fazer, o progresso (ex.: 2/3) e onde ir.', '• Quando uma missão fica pronta, ela ganha um ✔ e o painel diz com quem falar para receber a recompensa.', '• Clique no painel ou aperte Q para recolher e abrir. O jogo lembra sua escolha.', '• Missões vêm de moradores como Lia e o Guarda Ruan e de muitos NPCs espalhados pelo mundo. Procure o ! dourado sobre a cabeça deles; o ? azul significa que há uma entrega ou recompensa à espera. Converse com todo mundo!'] },
-      { t: 'Explorando', l: ['• Baús marrons guardam ouro e itens. Placas e inscrições dão dicas.', '• Nas pousadas você recupera PV e PM e salva. "Marcar retorno" define onde você acorda se for derrotado (e você perde metade do ouro).', '• As lojas vendem poções, armas, armaduras, arcos e magias. Cidades mais distantes têm itens melhores.', '• O jogo salva em pontos importantes e em Menu > Salvar jogo.'] },
-      { t: 'Batalha', l: ['• Inimigos andam pelo mapa. Um "!" sobre um deles quer dizer que ele viu você e vai perseguir.', '• Cada turno: Atacar, Habilidade (gasta PM), Item, Defender, Arco (se tiver) ou Fugir.', '• Defender reduz o dano pela metade e recupera 2 PM.', '• Chefes não deixam você fugir. Quando um chefe se enche de ar ou carrega energia, o próximo golpe é devastador: Defenda!'] },
-      { t: 'Fraquezas e status', l: ['• Alguns inimigos têm fraqueza a fogo, raio ou gelo: magias, flechas e bombas do elemento certo causam 50% a mais de dano. Aparece "Fraqueza!" no registro da batalha.', '• Veneno (☠) tira PV a cada turno: use Antídoto ou descanse numa pousada.', '• Atordoado = você perde um turno.', '• Golpes críticos causam dano extra; o Ladino acerta mais deles.'] },
-      { t: 'Evolução', l: ['• Vencer dá XP e ouro. Ao subir de nível você ganha atributos, 3 pontos para distribuir (Menu > Atributos) e novas habilidades.', '• Guerreiro é resistente, Mago usa magias e cura (gasta muito PM) e Ladino tem críticos, veneno e vários golpes.', '• Chefes soltam Relíquias com bônus; equipe uma por vez em Menu > Relíquias.'] },
-      { t: 'Equipamento', l: ['• Armas aumentam ATQ e MAG; armaduras aumentam a DEFESA e aparecem no seu herói.', '• Com armadura equipada, a cor de roupa da Aparência fica coberta por ela.', '• Arcos e flechas (comuns, de fogo e elétricas) também são vendidos nas lojas, e tomos ensinam magias novas.'] },
-      { t: 'Nível mínimo: áreas', l: ['Cada região exige um nível mínimo. Se você tentar entrar antes da hora, será empurrado de volta.'], g: areas },
-      { t: 'Nível mínimo: chefes', l: ['Você também precisa de um nível mínimo para enfrentar cada chefe. Treine, compre equipamento e volte!'], g: bosses },
-      { t: 'Fraquezas dos chefes', l: ['Os moradores dão pistas, mas aqui vai um resumo do elemento que mais machuca cada chefe:'], g: weak },
-      { t: 'Dicas rápidas', l: ['• Leve sempre poções e antídotos antes de chefes.', '• Magos: compre éter. Sem PM, o mago perde a força.', '• Se o painel de missões mostrar ✔, volte ao NPC para receber a recompensa.', '• Gaste seus pontos de atributo assim que subir de nível.', '• Descanse na pousada antes de cada chefe e marque o retorno.'] }
+      { ic: '🎯', t: 'Seu objetivo', l: ['Salve a vila de Alvorada: derrote os chefes e reúna os 4 fragmentos da Aurora.', 'Não sabe para onde ir? Olhe o painel de missões, no canto da tela.'] },
+      { ic: '🎮', t: 'Controles', g: [['Andar', 'Setas ou WASD'], ['Falar e confirmar', 'Enter ou Espaço'], ['Menu', 'Esc'], ['No celular', 'botões na tela']] },
+      { ic: '⚔️', t: 'Batalha', l: ['Ataque, use habilidades ou itens.', 'Quando um chefe carregar um golpe forte, use Defender.', 'Fogo, raio e gelo machucam mais quem é fraco a eles.'] },
+      { ic: '💡', t: 'Dicas', l: ['Quem tem ! na cabeça tem uma missão para você.', 'Nas pousadas você recupera vida e mana e salva o jogo.', 'Cada região pede um nível mínimo: treine antes de seguir.'] }
     ];
   }
-  function tutLabel() { return TP.from === 'menu' ? 'Voltar ao menu' : TP.from === 'game' ? 'Pular tutorial' : 'Voltar ao título'; }
+  function tutLabel() { return TP.from === 'menu' ? 'Voltar ao menu' : TP.from === 'game' ? 'Pular' : 'Voltar ao título'; }
   function renderTut() {
-    var box = $('tutBox'); box.innerHTML = ''; var P = tutPages(), n = P.length;
+    var box = $('tutBox'); box.innerHTML = ''; var P = tutPages(), n = P.length; if (TP.page < 0) TP.page = 0;
     function btn(par, txt, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.addEventListener('click', function () { SFX.ok(); fn(); }); par.appendChild(b); return b; }
-    if (TP.page < 0) {
-      var h0 = document.createElement('h2'); h0.id = 'tutH'; h0.textContent = 'Como jogar'; box.appendChild(h0);
-      var d0 = document.createElement('div'); d0.className = 'note'; d0.style.marginBottom = '.4em'; d0.textContent = 'Escolha um tópico:'; box.appendChild(d0);
-      P.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.dataset.i = i; var l = document.createElement('span'); l.textContent = p.t; var r = document.createElement('span'); r.className = 'r'; r.textContent = (i + 1) + '/' + n; b.appendChild(l); b.appendChild(r); b.addEventListener('click', function () { SFX.ok(); TP.page = i; renderTut(); }); box.appendChild(b); });
-      var sp = document.createElement('div'); sp.className = 'sep'; box.appendChild(sp);
-      var go = btn(box, tutLabel(), 'btn', closeTut);
-      var tg = box.querySelector('[data-i="' + (TP.last || 0) + '"]') || go; tg.focus({ preventScroll: true });
-      return;
-    }
     var p = P[TP.page], last = TP.page === n - 1;
-    var h = document.createElement('h2'); h.id = 'tutH'; h.textContent = p.t; box.appendChild(h);
-    var pb = document.createElement('div'); pb.className = 'bar xp wide tpbar'; var pi = document.createElement('i'); pi.style.width = Math.round((TP.page + 1) / n * 100) + '%'; pb.appendChild(pi); box.appendChild(pb);
-    p.l.forEach(function (s) { var d = document.createElement('div'); d.className = 'tp'; d.textContent = s; box.appendChild(d); });
-    if (p.g) { var gr = document.createElement('div'); gr.className = 'grid2'; gr.style.marginTop = '.5em'; p.g.forEach(function (q) { var a = document.createElement('span'); a.textContent = q[0]; var b = document.createElement('span'); b.textContent = q[1]; gr.appendChild(a); gr.appendChild(b); }); box.appendChild(gr); }
-    var nt = document.createElement('div'); nt.className = 'note'; nt.style.marginTop = '.4em'; nt.textContent = 'Página ' + (TP.page + 1) + ' de ' + n + ' · use ◀ ▶ para trocar de página'; box.appendChild(nt);
+    var ic = document.createElement('div'); ic.className = 'tpic'; ic.textContent = p.ic; box.appendChild(ic);
+    var h = document.createElement('h2'); h.id = 'tutH'; h.textContent = p.t; h.style.textAlign = 'center'; box.appendChild(h);
+    (p.l || []).forEach(function (s) { var d = document.createElement('div'); d.className = 'tp'; d.textContent = s; box.appendChild(d); });
+    if (p.g) { var gr = document.createElement('div'); gr.className = 'grid2'; gr.style.marginTop = '.3em'; p.g.forEach(function (q) { var a = document.createElement('span'); a.textContent = q[0]; var b = document.createElement('span'); b.textContent = q[1]; gr.appendChild(a); gr.appendChild(b); }); box.appendChild(gr); }
+    var dots = document.createElement('div'); dots.className = 'tpdots'; P.forEach(function (q, i) { var d = document.createElement('i'); if (i === TP.page) d.className = 'on'; dots.appendChild(d); }); box.appendChild(dots);
     var row = document.createElement('div'); row.className = 'navrow'; box.appendChild(row);
     if (TP.page > 0) btn(row, 'Anterior', 'btn ghost', function () { tutGo(-1); });
-    btn(row, 'Índice', 'btn ghost', function () { TP.last = TP.page; TP.page = -1; renderTut(); });
-    var nx = btn(row, last ? 'Concluir' : 'Próxima', 'btn', function () { if (last) closeTut(); else tutGo(1); });
-    var bk = btn(box, tutLabel(), 'btn ghost', closeTut);
+    var nx = btn(row, last ? 'Começar' : 'Próxima', 'btn', function () { if (last) closeTut(); else tutGo(1); });
+    if (!last) btn(box, tutLabel(), 'btn ghost', closeTut);
     nx.focus({ preventScroll: true });
   }
   function tutGo(dl) { var n = tutPages().length, p = TP.page + dl; if (p < 0 || p >= n) return; TP.page = p; SFX.cur(); renderTut(); }
-  function tutBack() { if (TP.page >= 0) { TP.last = TP.page; TP.page = -1; SFX.close(); renderTut(); } else closeTut(); }
+  function tutBack() { SFX.close(); closeTut(); }
   function openTut(from, after) {
-    TP = { page: from === 'game' ? 0 : -1, from: from, after: after || null, last: 0 };
+    TP = { page: 0, from: from, after: after || null, last: 0 };
     if (from === 'menu') $('menuP').hidden = true;
     scene = 'tut'; $('tutP').hidden = false; renderTut(); syncUi(); SFX.ok();
   }
@@ -2368,12 +2767,12 @@
     var aw = stage.clientWidth, ah = (stage.clientHeight || window.innerHeight) - (padOn ? ph : 0);
     if (!aw || ah <= 0) return;
     /* tela cheia: a altura lógica fica em 11 tiles e a largura cresce com a janela (até 20 tiles) */
-    var nw = clamp(Math.round(176 * aw / ah), 240, 320), w, h;
-    if (aw / ah < 240 / 176) { w = aw; h = Math.floor(aw * 176 / 240); } else { h = ah; w = Math.min(aw, Math.floor(ah * nw / 176)); }
-    if (nw !== CW) { CW = nw; VW = CW / TS; cv.width = CW; cv.height = CH; g.imageSmoothingEnabled = false; }
+    var nw = 240, nh = 176, w = aw, h = ah;
+    if (aw / ah < 240 / 176) nh = clamp(Math.round(240 * ah / aw), 176, 480); else nw = clamp(Math.round(176 * aw / ah), 240, 640);
+    if (nw !== CW || nh !== CH) { CW = nw; CH = nh; VW = CW / TS; VH = CH / TS; cv.width = CW; cv.height = CH; g.imageSmoothingEnabled = false; }
     BOX = Math.round((CW - 240) / 2);
     frame.style.width = w + 'px'; frame.style.height = h + 'px';
-    frame.style.fontSize = clamp(h / 22, 11, 24) + 'px'; pad.style.maxWidth = Math.max(w, 360) + 'px';
+    frame.style.fontSize = clamp(Math.min(h, w * 176 / 240) / 22, 11, 24) + 'px'; pad.style.maxWidth = Math.max(w, 360) + 'px';
   }
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
@@ -2406,7 +2805,7 @@
 
   buildMaps(); initNpcs();
   fit(); buildTitle(); syncUi(); MU.set('title');
-  if (document.fonts && document.fonts.load) document.fonts.load('700 14px "Pixelify Sans"');
+  if (document.fonts && document.fonts.load) document.fonts.load('700 14px "Tektur"');
   requestAnimationFrame(loop);
 })();
 </script>

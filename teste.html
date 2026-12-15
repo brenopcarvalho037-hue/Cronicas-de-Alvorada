@@ -334,6 +334,8 @@
   var MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], har: [0, 2, 3, 5, 7, 8, 11], dor: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11] };
   var SONGS = {
     title: { md: 'maj', root: 261.63, bpm: 78, prog: [[0, 5, 3, 4], [3, 4, 0, 0], [5, 3, 4, 4], [0, 2, 3, 4]], ld: 'tri', l2: 'bell', dens: 0.4, dr: 0, v: 0.03, gap: [4, 8] },
+    vila: { md: 'maj', root: 293.66, bpm: 86, prog: [[0, 3, 4, 0], [5, 3, 1, 4], [0, 5, 3, 4], [3, 4, 0, 0]], ld: 'bell', l2: 'tri', dens: 0.36, dr: 0, v: 0.026, gap: [14, 28] },
+    vila2: { md: 'dor', root: 220, bpm: 92, prog: [[0, 6, 3, 0], [0, 3, 6, 4], [5, 6, 0, 0], [3, 0, 6, 4]], ld: 'tri', l2: 'bell', dens: 0.4, dr: 0, v: 0.026, gap: [14, 28] },
     world: { md: 'maj', root: 261.63, bpm: 96, prog: [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5], [5, 3, 4, 4], [0, 3, 1, 4]], ld: 'tri', l2: 'pulse', dens: 0.5, dr: 0, v: 0.028, gap: [16, 32] },
     forest: { md: 'dor', root: 196, bpm: 84, prog: [[0, 3, 0, 6], [0, 6, 3, 4], [5, 3, 0, 0], [0, 1, 3, 0]], ld: 'tri', l2: 'bell', dens: 0.42, dr: 0, v: 0.028, gap: [18, 34] },
     cave: { md: 'min', root: 146.83, bpm: 70, prog: [[0, 5, 0, 4], [0, 3, 5, 4], [5, 5, 3, 4], [0, 6, 5, 4]], ld: 'bell', l2: 'tri', dens: 0.3, dr: 0, v: 0.03, gap: [20, 40] },
@@ -454,7 +456,7 @@
 
   /* ================= TILES ================= */
   var SOLID = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 8: 1, 9: 1, 10: 1, 14: 1, 17: 1, 18: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 27: 1, 29: 1 };
-  var AT = document.createElement('canvas'); AT.width = 16 * 48; AT.height = 16;
+  var AT = document.createElement('canvas'); AT.width = 16 * 84; AT.height = 16;
   (function buildAtlas() {
     var a = AT.getContext('2d'), r = rng(11);
     function T(id, fn) { a.save(); a.translate(id * 16, 0); a.beginPath(); a.rect(0, 0, 16, 16); a.clip(); fn(); a.restore(); }
@@ -528,6 +530,46 @@
     T(44, met); T(45, function () { met(); rc('#6a6a78', 3, 3, 10, 10); rc('#8a8a98', 5, 5, 6, 6); rc('#2a2a33', 7, 7, 2, 2); rc('#ff8a2a', 1, 7, 2, 2); });
     T(46, vd); T(47, function () { vd(); rc('#3a1a6a', 5, 4, 6, 10); rc('#6a2aff', 7, 2, 2, 12); rc('#b88aff', 7, 2, 1, 6); rc('#0f0818', 4, 13, 8, 2); });
     [33, 35, 37, 39, 41, 43, 45, 47].forEach(function (k) { SOLID[k] = 1; });
+    /* peças novas das vilas */
+    function door2() { rc('#000', 3, 3, 10, 13); rc('#6b3f1d', 4, 4, 8, 12); rc('#8a5528', 4, 4, 8, 2); rc('#4e2c12', 7, 4, 1, 12); rc('#ffd36a', 10, 10, 1, 2); }
+    function win2() { rc('#000', 3, 3, 10, 9); rc('#6bb4ff', 4, 4, 8, 7); rc('#b9e0ff', 4, 4, 3, 3); rc('#000', 7, 4, 1, 7); rc('#000', 4, 7, 8, 1); }
+    function stoneW() { fill('#8a8a9a'); for (var y = 0; y < 16; y += 4) { rc('#5a5a6a', 0, y + 3, 16, 1); for (var x = (y / 4 % 2) * 4; x < 16; x += 8) rc('#5a5a6a', x, y, 1, 3); } rc('#a8a8b8', 1, 0, 6, 1); rc('#a8a8b8', 9, 4, 5, 1); }
+    function adobeW() { fill('#d89a5a'); dots('#c0844a', 14); dots('#e8b478', 10); rc('#b8783e', 0, 15, 16, 1); rc('#e8b478', 0, 0, 16, 1); }
+    function obsW() { fill('#2a2030'); dots('#3a2c44', 12); rc('#ff6a1a', 3, 5, 1, 3); rc('#ff6a1a', 4, 8, 2, 1); rc('#ff9a3a', 11, 10, 1, 3); rc('#1a1220', 0, 15, 16, 1); }
+    function logW() { fill('#8a5a30'); for (var y = 0; y < 16; y += 4) { rc('#5a3a1c', 0, y + 3, 16, 1); rc('#a8743a', 0, y, 16, 1); } rc('#6b4423', 4, 1, 1, 1); rc('#6b4423', 11, 9, 1, 1); }
+    T(48, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#d9c8a0', 5, 6, 6, 9); rc('#b9a77c', 9, 6, 2, 9); rc('#000', 4, 15, 8, 1); rc('#6b3f1d', 7, 11, 2, 4); rc('#8e342b', 4, 4, 8, 2); rc('#b8473a', 5, 3, 6, 1);
+      for (var i = 0; i < 6; i++) { rc('#f4ecd2', 7 - i, 4 - i, 1, 1); rc('#f4ecd2', 8 + i, 4 - i, 1, 1); rc('#f4ecd2', 7 - i, 5 + i, 1, 1); rc('#f4ecd2', 8 + i, 5 + i, 1, 1); }
+      rc('#6b4423', 7, 4, 2, 2); });
+    T(49, function () { fill('#b8902e'); dots('#9a7420', 12); for (var i = 0; i < 8; i++) { var x = (i * 2 + (i % 3)) % 15, y = 3 + (i * 5) % 9; rc('#e8c860', x, y, 1, 4); rc('#fff0a0', x, y, 1, 1); rc('#8a6a18', x + 1, y + 3, 1, 2); } });
+    T(50, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); for (var y = 2; y < 15; y++) { var w = Math.round((y - 1) * 0.55); rc('#000', 7 - w, y, w * 2 + 2, 1); rc('#d8c8a0', 8 - w, y, w * 2, 1); rc('#b8a47a', 8, y, w, 1); }
+      for (y = 9; y < 15; y++) { var w2 = Math.round((y - 8) * 0.5); rc('#3a2a1a', 8 - w2, y, w2 * 2, 1); } rc('#6b4423', 7, 0, 2, 3); rc('#c0392b', 9, 0, 3, 2); });
+    T(51, function () { rc('#5a4a3a', 1, 3, 2, 10); rc('#5a4a3a', 7, 3, 2, 10); rc('#5a4a3a', 13, 3, 2, 10); rc('#9aa0b0', 0, 5, 16, 1); rc('#9aa0b0', 0, 10, 16, 1); rc('#5a6070', 0, 6, 16, 1); rc('#5a6070', 0, 11, 16, 1); });
+    T(52, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#2a2a33', 7, 6, 2, 9); rc('#2a2a33', 5, 14, 6, 1); rc('#000', 5, 1, 6, 6); rc('#ffd36a', 6, 2, 4, 4); rc('#fff4c0', 7, 3, 2, 2); rc('#2a2a33', 5, 0, 6, 1); });
+    T(53, stoneW);
+    T(54, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#6b4423', 4, 1, 2, 14); rc('#ffd36a', 3, 0, 4, 1); rc('#000', 6, 2, 8, 10); rc('#a82a2a', 6, 2, 7, 9); rc('#c0392b', 6, 2, 7, 3); rc('#ffd36a', 8, 5, 3, 3); rc('#a82a2a', 6, 11, 2, 1); rc('#a82a2a', 11, 11, 2, 1); });
+    T(55, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#3a3a44', 7, 9, 2, 6); rc('#000', 3, 6, 10, 4); rc('#5a5a68', 4, 6, 8, 3); rc('#ff6a1a', 4, 3, 8, 3); rc('#ffb84d', 5, 1, 6, 4); rc('#fff0a0', 7, 2, 2, 3); });
+    T(56, adobeW);
+    T(57, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#000', 7, 5, 3, 11); rc('#8a6a3a', 8, 5, 1, 10); rc('#6b4a22', 8, 7, 1, 1); rc('#6b4a22', 8, 10, 1, 1); rc('#6b4a22', 8, 13, 1, 1);
+      rc('#1f6a28', 2, 3, 13, 2); rc('#2f8a3a', 3, 2, 11, 2); rc('#2f8a3a', 1, 4, 3, 3); rc('#2f8a3a', 13, 4, 3, 3); rc('#5ac850', 5, 1, 7, 1); rc('#1f6a28', 6, 0, 5, 1); rc('#c8782a', 7, 4, 2, 2); });
+    T(58, function () { fill('#2a64c8'); rc('#3677dc', 0, 0, 16, 4); rc('#8fc0ff', 1, 14, 4, 1); rc('#000', 1, 9, 14, 5); rc('#8a5a2b', 2, 9, 12, 4); rc('#a8743a', 2, 9, 12, 1); rc('#5a3a1c', 3, 12, 10, 1); rc('#4e2c12', 7, 1, 1, 8); rc('#f4ecd2', 8, 2, 5, 6); rc('#d8c8a0', 8, 6, 5, 1); });
+    T(59, obsW);
+    T(60, function () { rc('rgba(0,0,0,.25)', 4, 14, 8, 2); rc('#000', 5, 1, 6, 14); rc('#5ad8ff', 6, 2, 4, 12); rc('#bff4ff', 7, 2, 2, 8); rc('#2a8ac8', 9, 6, 1, 8); rc('#3a3a78', 4, 13, 8, 2); });
+    T(61, function () { roof('#d8a830', '#a87a18', '#f4d060'); });
+    T(62, function () { rc('rgba(0,0,0,.25)', 3, 14, 10, 2); rc('#000', 6, 1, 4, 14); rc('#000', 3, 4, 10, 4); rc('#9a9aa8', 7, 2, 2, 12); rc('#9a9aa8', 4, 5, 8, 2); rc('#c8c8d4', 7, 2, 1, 5); rc('#5a5a68', 5, 13, 6, 2); });
+    T(63, function () { rc('rgba(0,0,0,.25)', 2, 14, 12, 2); rc('#000', 2, 2, 12, 12); rc('#8a6a3a', 3, 3, 10, 10); rc('#c8963a', 4, 4, 8, 8); rc('#000', 6, 6, 4, 4); rc('#3a2a1a', 7, 7, 2, 2);
+      rc('#c8963a', 7, 0, 2, 3); rc('#c8963a', 7, 13, 2, 3); rc('#c8963a', 0, 7, 3, 2); rc('#c8963a', 13, 7, 3, 2); rc('#f4d070', 5, 4, 3, 1); });
+    T(64, function () { rc('rgba(0,0,0,.3)', 2, 13, 12, 3); rc('#5a3a1c', 2, 12, 12, 2); rc('#7a5230', 3, 11, 10, 1); rc('#8a8a9a', 1, 13, 2, 2); rc('#8a8a9a', 13, 13, 2, 2); rc('#ff4a1a', 4, 6, 8, 6); rc('#ff9a2a', 5, 4, 6, 7); rc('#ffe066', 6, 7, 4, 4); rc('#fff8c0', 7, 9, 2, 2); rc('#ff9a2a', 7, 2, 2, 2); });
+    T(65, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); rc('#6b4423', 1, 4, 2, 11); rc('#6b4423', 13, 4, 2, 11); rc('#000', 0, 0, 16, 5); for (var x = 0; x < 16; x += 4) { rc('#e04a3a', x, 1, 2, 3); rc('#f4ecd2', x + 2, 1, 2, 3); }
+      rc('#000', 1, 9, 14, 5); rc('#a8743a', 2, 9, 12, 4); rc('#ff7a3a', 3, 8, 2, 2); rc('#ffe066', 6, 8, 2, 2); rc('#7be08a', 9, 8, 2, 2); rc('#c84a8a', 11, 8, 2, 2); });
+    T(66, function () { roof('#2a9a8a', '#1f6a60', '#4ac8b8'); });
+    T(67, function () { roof('#7a3ab8', '#5a2a8a', '#a86ae8'); });
+    T(68, function () { roof('#5a6070', '#3a404e', '#7a8090'); });
+    T(69, function () { roof('#c8a050', '#9a7830', '#e0c070'); });
+    T(70, function () { rc('rgba(0,0,0,.25)', 1, 14, 14, 2); rc('#6b4423', 2, 1, 2, 9); rc('#6b4423', 12, 1, 2, 9); rc('#8e342b', 1, 0, 14, 2); rc('#000', 1, 8, 14, 7); rc('#8a8a9a', 2, 8, 12, 6); rc('#5a5a6a', 2, 11, 12, 1); rc('#2a64c8', 4, 9, 8, 2); rc('#8fc0ff', 5, 9, 3, 1); rc('#3a2a1a', 7, 2, 2, 1); rc('#9a6128', 8, 3, 1, 5); });
+    T(71, logW);
+    T(73, function () { stoneW(); door2(); }); T(74, function () { adobeW(); door2(); }); T(75, function () { obsW(); door2(); }); T(76, function () { logW(); door2(); });
+    T(77, function () { stoneW(); win2(); }); T(78, function () { adobeW(); win2(); }); T(79, function () { obsW(); win2(); }); T(80, function () { logW(); win2(); });
+    [48, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 78, 79, 80].forEach(function (k) { SOLID[k] = 1; });
   })();
   function shade(hex, f) {
     var s = hex.charAt(0) === '#' ? hex.slice(1) : hex; if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
@@ -656,6 +698,34 @@
   var BOSSK = ['ent', 'guard', 'dragao', 'malakar', 'nihil'].concat(NA.map(function (q) { return q.b[0]; }));
   Object.keys(ART).forEach(function (k) { var bs = BOSSK.indexOf(k) >= 0 && !ART[k].nh; SPR[k] = mkSprite(ART[k].rows, ART[k].pal, ART[k].sc, false, bs); SPRW[k] = mkSprite(ART[k].rows, ART[k].pal, ART[k].sc, true, bs); });
 
+  /* ================= DESENHOS NOVOS DOS INIMIGOS ================= */
+  var PIX = {
+    slime: {"sc":4,"pal":"a072513b62c670c0dcb59d58c367e00c850f247a34gc3ffdeh003b11i4cbf5cj00bc4bk003710l227230m389349n349942","rows":[".....aaaaaaaaaa.....","..aaabbbbbbbbbbaaa..",".aabbccccccccccbbaa.","aabccccccccccccccbaa","abccccccccccccccccba","adeeeeeeeeeeeeeeeefa","adeeegheeeeeegheeefa","adeeehheeeeeehheeefa","adeeeeeeeeeeeeeeeefa","adeeeeeeeeeeeeeeeefa","aijjjkkkkkkkkkkjjjla","amjjjjkkkkkkkkjjjjla","aamjjjjjjjjjjjjjjlaa",".aamllnnnnnnnnnllaa.","...aaaaaaaaaaaaaa..."],"glow":[],"aura":"#08c453"},
+    bslime: {"sc":4,"pal":"afcf8c6bfff680cfffaeadebd0b5ed7b899fede35dgdcb35ch231c2eia68bd9jbc94ffka083d7lb88effm6948acne5c8ffo220051p9a7bd4qad85f0r6243a0s20004ct815ec7u785dab","rows":[".........aa.........","......bc.de.cb......","......bfbggbff......",".....hhhhhhhhhh.....","..hhhiiiiiiiiiihhh..",".hhiijjjjjjjjjjiihh.","hhkllllllllllllllkhh","hkllllllllllllllllkh","hkllllllllllllllllmh","hklllnollllllnolllmh","hkllloolllllloolllmh","hkllllllllllllllllmh","hpqqqqqqqqqqqqqqqqrh","hpqqqssssssssssqqqrh","htqqqqssssssssqqqqrh","hhtqqqqqqqqqqqqqqrhh",".hhtrruuuuuuuuurrhh.","...hhhhhhhhhhhhhh..."],"glow":[],"aura":"#b288fa"},
+    lobo: {"sc":2,"pal":"a232323b8a8f92cc4c6c8d686f71eaaacaffbbbcbfgc0c2c5hb7b9bcia1a3a5j25375ek46577elafb1e2m4f6ebcn70777ao63696bpa59f9fq433f3frbcbec1sacaeb1t3f3b3bu96989av7a8183","rows":["....a..........a....","...aba........aca...","...acba......acda...","..ababca....aceaba..","..acaaccaaaaceaaba..","..acaacfccccfeaaca..","..abaacffffffeaaca..","..abacffffffffcaba..","...acffffffffffca...","..aghhhihhhhihhhga..",".aghhhjaghhiaklhhga.","..aghlmknnhnkmlhia..",".aghhhhhhhnhhhhhhga.","agihhhhhhhnhhhhhhiga",".aaghhhhhiohhhhhiaa.",".aghhhphiaaghphhhga.","..aghhqhiaaghqhhia..","..aghhhqhgghqhhhia..","...arssstsstsssua...","....arsssttsssua....","....arssssssssua....",".....arssssssua.....",".....arussssuua.....","......aarssuaa......","........arua........",".........aa.........",".........vv........."],"glow":[],"aura":"#b5b5b6"},
+    lobosom: {"sc":2,"pal":"a111010b767b79c625e5dd3c3736e4a4544f606664g6e7371h403b3ai383433j595454k585e5cl631e22m833f43n702227oad353fp4d4948q535856r3c3737s343030t484d4bu888181","rows":["....a..........a....","...aaa........aba...","...abaa......abaa...","..aaaaca....acdaaa..","..abaaccaaaacdaaaa..","..abaaceccccedaaba..","..aaaabeeeeeedaaba..","..aaabfffeeeeecaaa..","...abfeeffeeeeeca...","..aghhhihhhhihhhja..",".agkhhlajihiamhhhja.","..ajhnomiajhmonhia..",".ajhkkhhhjajhhkkhja.","ajihhkkhhiajhhhkhija",".aajhhkkhiajhhhkiaa.",".ajhhhikiaajhikkhja.","..ajhiajiaajiajkia..","..ajhkjajjjiajhhia..","...apqrpapsaprrsa...","....aprrpaaprrta....","....aprrrppqqqta....",".....aprqqqqqsa.....",".....apsrrrrssa.....","......aaprrsaa......","........apsa........",".........aa.........",".........uu........."],"glow":[[6,11],[13,11]],"aura":"#434141"},
+    lobogelo: {"sc":2,"pal":"a232a2dbb1d9ecceafbffd95c2d8ecaeffefb1dbecgc1ecfehe7faffie9fbffjbeebfekc6eefele6faffm209be1n005689o0e84b7pa0d1e8qa7cfe0r8db8ccsc3ecfetb3ddefu9cc1d0vbdcdd1wd8ebf0x37434cy212b34z8a8780A6a6761","rows":["....a..........a....","...aba........aca...","...acba......acda...","..ababea....aefaba..","..acaaeeaaaaefaaba..","..acaaegeeeegfaaca..","..abaacggggggfaaca..","..abachhhgggggeaba..","...achgghhgggggea...","..aijjjjjjjjjjjjka..",".ailjjmnjjjjnmjjjka.","..akjjmojpjjomjjqa..",".akjlljjjjpjjjlljka.","akqjjlljjjpjjjjljqka",".aakjjlljqrjjjjlqaa.",".akjjjqlqaakjqlljka.","..akjqakqaakqaklqa..","..akjjkakkkqakjjqa..","...asttsasuasttua...","....asttsaasttva....","....astttsswwwua....",".....astwwwwtua.....",".....asuttttuua.....","......aasttuaa......","........asua........",".........xy.........",".........zA........."],"glow":[[6,10],[13,10],[6,11],[7,11],[12,11],[13,11]],"aura":"#b7e4f7"},
+    esqueleto: {"sc":2,"pal":"a2c2b29bf4f2e6cf3f0e2de1ded0ebdb9a7fa88173g867f75h331b12iada897jc6c2b3k442e26laf8b7fmf4f1e4nd5c7c3o706459p280f05qa37a6cr230d04sf2efe0tbab5a2u80786evd5d2c5w504438x372016y260e05z210c04A997366Ba98376Ce3e1d3D898178Eafaa98F69625aG787167Hc6c4b8","rows":["..aaaaaaaaaaaa..",".aabbbbbbbbbbaa.","aabccccccccccbaa","abccccccccccccba","abccccccccccccda","abeffecccceffeda","abghhgccccghhgda","abeggeciiceggeda","aabccciaajcccdaa",".abcdcejjecdcda.",".abdabdaabdabda.","..aaaaaaaaaaaa..","....kklmmlka....",".nokpppqqppkkl..",".kpppppppppppr..",".kpppppppppppr..",".akrpppppppppra.",".amakppppstppra.","ama.akppqsspppma","ama.ampppuqpppva","ama..ampppppppva","ama...amrrppprva","ama...aaaakrwama",".a...akkkka...a.","....axyyyyxa....","...axyyzzyyxa...","...axAzaaxyza...","...aBCzaaxyza...","...aDEzDDzyza...","...axzaDFaxza...","...axzaDFaxza...","...aBzaDFaxza...","...acCDFFDFza...","..acCGF..Daxxa..",".acHGF....DGHca.","..aaD......Daa.."],"glow":[],"aura":"#ebe8d8"},
+    goblin: {"sc":2,"pal":"a1c2413ba0d365c91cc4cd81bb3eec69f7af53802bg9ad05bh8bc943i7ab13bj2f3983k101b71l99aa9fm598a2en0e1863od8dae3pffffffq2d40aar3c52e2s2339cdt93cd50u83bd3fv3d53b3wf0f0f0x384dd4y2a3ca0z72a537A240e04B804f24C5b3719D65923dE497126F906035G1f0c03H352016I98714cJbe9268K596a35L475924M3e4e1fN5e7440","rows":[".........aaaaaa.........",".......aabbbbbbaa.......","......abbccccccbba......",".....abccccccccccba.....","....abccccccccccccba....","...abccccccccccccccba...",".aaabccccccccccccccdaaa.","aebbcccdffccccffdcccbbea",".abcccdaaabccdaaabcccda.","..abccdaabccccbaabccda..","...abccbbccccccbbccda...","...aghhhhhhhhhhhhhhia...","...aghhhhhhhhhhhhhhia...","...aghhhhhhhhhhhhhhia...","....agihhhhhhhhhhiia....",".....aajklmmlkkknaa.....",".....ajkklllokkkkja.....","....ajkkkllopkkkkkja....","....ajkkkloppkkkkkna....","...appkkqopppqqkkkppa...","..aghhpqqoppprsqkphhga..",".aghhhhqrpppprrsqhhhhga.",".atuuuuvvwwwwvxvyuuuuza.","atuuuuuAAAAAAAAAAuuuuuta","atuuuuuBBBCCAAAAAuuuuuza","aDuuuuzBBCCAAAAAAzuuuuEa",".aDEEEaFCAAGGAAAGaDEEEa.","..aaaaaHABIaaJBAGaaaaa..","......aHAAGaaHAAGa......","......aKLLMaaKLLMa......","......aKLLMaaKLLMa......",".....aKNNNMaKNNNMa......"],"glow":[],"aura":"#89bb50"},
+    aranha: {"sc":4,"pal":"a101010b5e5b5ac454140d373332ec5677cfad566bg545150h343030i3b3736j494544","rows":["..........aaaaa...",".........abbbbba..","........abcccccba.","....aaaaabdcccccba","...aefgaaaaghiiiha","..agagaggaaaaghhaa",".agaagaaagaggaaaaa","aja.aja.ajaaajaaa.","aja.aja.aja.ajaa..",".a...a...a...aa..."],"glow":[[4,4],[5,4]],"aura":"#3e3d3d"},
+    abelha: {"sc":4,"pal":"a2c2715bf3fafacd0e7ecdf1f9f9edfe8e8f816961g9f6141hffda51i1f0f00jffdf68kd04c0dlffd41bm914925ne0c047o575141p995634q773c1erf0c719s1d0e00t190c00ud1b342vffdd5d","rows":["...aaa..aaa....","..aabbaabbaa...","..abccbbccba...",".aaabdccdeaaa..","aafghhihhijjaa.","afiklhillilljaa","afmkllillillnoa","aapqrrsrrtuuaaa",".aaavutuuaaaa..","...aaaaaaaa...."],"glow":[],"aura":"#efd05b"},
+    javali: {"sc":3,"pal":"a191410b947159c775b4bd845b3ee744c30fb83832gf1d3d5hc4908ei7d5234j6f5140kd63835l4e3020me3b0adnffffffodfa4a1pe0e0e0q6e482er8e684es865e42t764d31u67432bv422f25w311d14x2b1911y654533z8a867f","rows":[".....aaaaaaaaaaaa.......","...aaabbbbbbbbccaaaa....","..aabbddddddddddccbaa...",".aabdedddddddddddddcaa..","aabdeafdddddddddddddca..","aghiijkiiiiiiiiiiiiilaa.","agamniiiiiiiiiiiiiiiija.","aggoniiiiiiiiiiiiiiiila.","aajpqiiiiiiiiiiiiiiiiira",".aaaariiqiiiqiiiiiiiiqla","....astuastuavttwwttxaya","....astuastuavttwwttxaya","....asuuasuuavuuxxuuxza.","....avaaavaaaaaaaaaaaz.."],"glow":[[6,4],[6,5]],"aura":"#79563e"},
+    morcego: {"sc":3,"pal":"a1e1924ba68cd2c9070cad352e46e896bbaf5b31aagc59ef0hbc8feei987acbj704bb1ka185cfl7851bem5226a6n8a68c6oc198efpb889edq60255er8165b0sa279d1t6a47a7ufefbffv9373c8w08001ax9b7dccybd91eezefecf0A8a6cbcB62429cC1a122eD795ea4E9770c2","rows":["aaa.............aaa","abaa.aaa...aaa.aaba","acbaaabaaadacaaabea","abfbaabggghgiddbfja","aklmnopqqpqqpplmlra","aaklmsppppppppmlraa",".aaktakpuvuvtwlraa.","..aaxaayzAzBaaxaa..","...aa..CDEBa..aa...","........aaa........"],"glow":[],"aura":"#9379bd"}
+  };
+  function mkPix(a, white) {
+    var pal = {}, i, x, y, sc = a.sc, h = a.rows.length, w = a.rows[0].length;
+    for (i = 0; i < a.pal.length; i += 7) pal[a.pal[i]] = '#' + a.pal.substr(i + 1, 6);
+    var c = document.createElement('canvas'); c.width = (w + 2) * sc; c.height = (h + 2) * sc; c.pad = sc; var q = c.getContext('2d');
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { var ch = a.rows[y][x]; if (ch === '.') continue; q.fillStyle = white ? '#fff' : pal[ch]; q.fillRect((x + 1) * sc, (y + 1) * sc, sc, sc); }
+    if (!white) a.glow.forEach(function (gl) {
+      var gx = (gl[0] + 1.5) * sc, gy = (gl[1] + 1.5) * sc, gg = q.createRadialGradient(gx, gy, 0, gx, gy, sc * 2.4);
+      gg.addColorStop(0, 'rgba(255,255,255,.5)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      q.globalCompositeOperation = 'lighter'; q.fillStyle = gg; q.fillRect(gx - sc * 3, gy - sc * 3, sc * 6, sc * 6); q.globalCompositeOperation = 'source-over';
+    });
+    c.aura = a.aura; return c;
+  }
+  Object.keys(PIX).forEach(function (k) { SPR[k] = mkPix(PIX[k]); SPRW[k] = mkPix(PIX[k], true); });
+
   /* ================= DADOS ================= */
   var WEAP = [0, 3, 7, 12, 18], ARM = [0, 2, 5, 9, 14];
   var CLS = {
@@ -700,7 +770,7 @@
     guard: { n: 'Guardião de Pedra', hp: 720, atk: 56, def: 20, xp: 600, gold: 450, spr: 'guard', boss: 1, weak: 'raio', sp2: 'stun', cm: 'Os olhos do Guardião brilham em azul...', hm: 'desfere um golpe de pedra!', sm: 'ruge e atordoa você!' },
     dragao: { n: 'Dragão de Gelo', hp: 980, atk: 70, def: 14, xp: 950, gold: 700, spr: 'dragao', boss: 1, fly: 1, weak: 'fogo', sp2: 'stun', cm: 'O Dragão inspira fundo... o ar congela!', hm: 'sopra uma tempestade de gelo!', sm: 'congela você com o hálito!' },
     malakar: { n: 'Malakar', hp: 1500, atk: 88, def: 22, xp: 0, gold: 1000, spr: 'malakar', boss: 1, sp2: 'poison', cm: 'Malakar canaliza a escuridão dos fragmentos!', hm: 'lança um raio sombrio!', sm: 'drena sua força vital!' },
-    boss: { crown: 1, n: 'Rei Gosma', hp: 240, atk: 27, def: 6, xp: 220, gold: 250, spr: 'bslime', boss: 1 }
+    boss: { crown: 0, n: 'Rei Gosma', hp: 240, atk: 27, def: 6, xp: 220, gold: 250, spr: 'bslime', boss: 1 }
   };
   var ITEMS = {
     potion: { n: 'Poção', d: 'Recupera 40 de vida', price: 15, hp: 40 },
@@ -1206,7 +1276,7 @@
       { id: 'dara', map: 'campo', name: 'Caçadora Dara', x: 22, y: 12, pal: { body: '#3a7a4a', hair: '#8a3a1a', skin: '#e8b88a', legs: '#2a4a2a' }, wander: 0, dir: 'left', talk: function () {
         say([{ n: 'Dara', t: 'Já enfrentei o Rei Gosma de longe. Quando ele se enche de ar, vem um golpe terrível.' }, { n: 'Dara', t: 'Escolha Defender nessa hora e o dano cai pela metade.' }]); } }
     ];
-    NPCS = NPCS.concat(extraNpcs(), townNpcs()); NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; });
+    NPCS = NPCS.concat(extraNpcs(), townNpcs(), vilaNpcs()); NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; });
     NPCS = NPCS.concat(sqNpcs()); NPCS.forEach(function (n) { if (n.id === 'lia') n.talk = liaTalk; if (n.id === 'ruan') n.talk = ruanTalk; }); sqHook();
     NPCS.forEach(function (n) { n.hx = n.x; n.hy = n.y; n.rx = n.x; n.ry = n.y; n.dir = n.dir || 'down'; n.t = rnd(0.5, 2.5); n.mv = false; n.wt = 0; });
     sqChests();
@@ -1297,19 +1367,19 @@
       SFX.ok();
       if (it.type === 'text') say([{ n: '', t: it.t }]);
       else if (it.type === 'inn') innTalk(it);
-      else if (it.type === 'shop') { var ti = it.tier || 0; say([{ n: SHN[ti][0], t: 'Bem-vindo à ' + SHN[ti][1] + '! Dê uma olhada à vontade.' }], function () { openShop(ti); }); }
+      else if (it.type === 'shop') { var ti = it.tier || 0, sn = it.sn === undefined ? ti : it.sn; say([{ n: SHN[sn][0], t: 'Bem-vindo à ' + SHN[sn][1] + '! Dê uma olhada à vontade.' }], function () { openShop(ti, sn); }); }
       return;
     }
     if (tile === 19) say([{ n: '', t: 'O poço está seco. Só há lama no fundo.' }]);
     else if (tile === 10) say([{ n: '', t: 'O baú está vazio.' }]);
   }
   function innTalk(it) { var c = it.cost, spot = it.sp || [U.x, U.y + 1];
-    var cost = c || 20;
-    say([{ n: 'Estalajadeira', t: 'Quer descansar? Uma noite custa ' + cost + ' de ouro e você acorda novinho em folha. Seu ouro: ' + H.gold + '.' }], null, [
+    var cost = c || 20, IK = it.nm || 'Estalajadeira';
+    say([{ n: IK, t: 'Quer descansar? Uma noite custa ' + cost + ' de ouro e você acorda novinho em folha. Seu ouro: ' + H.gold + '.' }], null, [
       { t: 'Descansar', fn: function () {
-        if (H.gold < cost) { SFX.no(); say([{ n: 'Estalajadeira', t: 'Ah, parece que faltou ouro. Volte quando tiver.' }]); return; }
-        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: 'Estalajadeira', t: 'Bom dia! Vida e mana totalmente restauradas. Seu progresso foi salvo.' }]); });
-      } }, { t: 'Marcar retorno', fn: function () { F.sp = { map: U.map, x: spot[0], y: spot[1] }; SFX.heal(); saveGame(); say([{ n: 'Estalajadeira', t: 'Pronto! Se você cair em batalha, acordará aqui: ' + MAPS[U.map].name + '.' }]); } }, { t: 'Agora não' }]);
+        if (H.gold < cost) { SFX.no(); say([{ n: IK, t: 'Ah, parece que faltou ouro. Volte quando tiver.' }]); return; }
+        H.gold -= cost; fadeTo(function () { H.hp = H.maxhp; H.mp = H.maxmp; H.poison = 0; saveGame(); SFX.heal(); }, function () { say([{ n: IK, t: 'Bom dia! Vida e mana totalmente restauradas. Seu progresso foi salvo.' }]); });
+      } }, { t: 'Marcar retorno', fn: function () { F.sp = { map: U.map, x: spot[0], y: spot[1] }; SFX.heal(); saveGame(); say([{ n: IK, t: 'Pronto! Se você cair em batalha, acordará aqui: ' + MAPS[U.map].name + '.' }]); } }, { t: 'Agora não' }]);
   }
   function openChest(m, x, y) {
     var c = null; m.chests.forEach(function (q) { if (q.x === x && q.y === y) c = q; });
@@ -1322,14 +1392,14 @@
   }
 
   /* ================= LOJA ================= */
-  var SHT = 0; function GL() { return [2, 3, 4, 5, 6, 6][SHT]; }
-  function openShop(t) {
-    SHT = t || 0; scene = 'shop'; $('shopP').hidden = false; renderShop(); syncUi();
+  var SHT = 0, SHS = 0; function GL() { return [2, 3, 4, 5, 6, 6][SHT]; }
+  function openShop(t, sn) {
+    SHT = t || 0; SHS = sn === undefined ? SHT : sn; scene = 'shop'; $('shopP').hidden = false; renderShop(); syncUi();
   }
-  function closeShop() { $('shopP').hidden = true; setWorld(); say([{ n: SHN[SHT][0], t: 'Volte sempre!' }]); }
+  function closeShop() { $('shopP').hidden = true; setWorld(); say([{ n: SHN[SHS][0], t: 'Volte sempre!' }]); }
   function renderShop() {
     var box = $('shopBox'); box.innerHTML = '';
-    var h = document.createElement('h2'); h.id = 'shopH'; h.textContent = SHN[SHT][1]; box.appendChild(h);
+    var h = document.createElement('h2'); h.id = 'shopH'; h.textContent = SHN[SHS][1]; box.appendChild(h);
     var gold = document.createElement('div'); gold.className = 'note'; gold.style.marginBottom = '.4em'; gold.textContent = 'Seu ouro: ' + H.gold + ' G'; box.appendChild(gold);
     function row(label, desc, price, fn, dis) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.disabled = !!dis;
@@ -1541,6 +1611,147 @@
     m.chests = [[4, 3], [13, 16], [15, 12]].map(function (p, j) { S(m, p[0], p[1], 9); return { x: p[0], y: p[1], gold: a.ch[j][0], item: a.ch[j][1], n: a.ch[j][2] }; });
     m.enc = a.enc.slice();
   }
+  /* ================= VILAS ENTRE AS ÁREAS (cada uma com seu jeito) ================= */
+  var DECO = { 48: 1, 50: 1, 51: 1, 52: 1, 54: 1, 55: 1, 57: 1, 60: 1, 62: 1, 63: 1, 64: 1, 65: 1, 70: 1 };
+  var WS = { madeira: [4, 21, 6], pedra: [53, 77, 73], adobe: [56, 78, 74], obsid: [59, 79, 75], tora: [71, 80, 76] };
+  function casa(m, x, y, w, rf, ws) { var s = WS[ws || 'madeira'], d = x + (w >> 1); R(m, x, y, w, 2, rf); R(m, x, y + 2, w, 2, s[0]); S(m, x + 1, y + 2, s[1]); S(m, x + w - 2, y + 2, s[1]); S(m, d, y + 3, s[2]); }
+  function each(m, id, pts) { pts.forEach(function (p) { S(m, p[0], p[1], id); }); }
+  function NP(id, name, x, y, wander, pal, lines, dir) { return { id: id, name: name, x: x, y: y, wander: wander, dir: dir, pal: { body: pal[0], hair: pal[1], skin: pal[2] || '#f2c9a0', legs: pal[3] || '#3a3a4a' }, lines: lines }; }
+  var VILAS = [
+    { id: 'moinho', n: 'Vila do Moinho', a: 'colinas', b: 'floresta', w: 26, h: 16, fl: 0, ob: 2, pt: 1, mu: 'vila', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 24, 1, 1); R(m, 17, 2, 8, 4, 49); S(m, 19, 3, 48); S(m, 23, 4, 48); R(m, 2, 10, 5, 4, 49); R(m, 2, 9, 5, 1, 14);
+        casa(m, 3, 2, 5, 69); R(m, 5, 6, 1, 1, 1); casa(m, 10, 2, 5, 5); R(m, 12, 6, 1, 1, 1); casa(m, 18, 9, 5, 69);
+        R(m, 9, 9, 3, 3, 1); S(m, 10, 10, 70); S(m, 2, 6, 17); scatter(m, 11, 12, 71, 0);
+      },
+      inn: [5, 5, [5, 6]], ic: 35, inm: 'Dona Cida', shop: [12, 5], tier: 1, sh: ['Rosa', 'Celeiro da Rosa'],
+      tx: [[2, 6, 'Placa: "Vila do Moinho. Pão quente, farinha fresca e descanso para quem vai à Floresta Sombria."'], [20, 12, 'Um bilhete na porta: "Fui colher trigo. Volto no fim da tarde. — Seu Lauro"']],
+      np: [NP('bento', 'Moleiro Bento', 16, 8, 1, ['#d8c8a0', '#8a8a8a', '#e8b88a', '#6b4423'], ['Meus moinhos giram desde que eu era menino. Mas o vento anda frio, vindo da floresta.', 'Dizem que o Ent Ancião não aguenta fogo. Leve magias ou flechas de fogo!']),
+        NP('nina', 'Nina', 13, 10, 2, ['#e07ab0', '#c9a227'], ['Eu conto os moinhos todo dia: um, dois! Às vezes eu conto três, mas o terceiro é uma nuvem.'])] },
+    { id: 'ferrugem', n: 'Acampamento Ferrugem', a: 'minas', b: 'ruinas', w: 24, h: 15, fl: 28, ob: 8, pt: 51, mu: 'cave', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 22, 1, 51); R(m, 3, 3, 3, 2, 50); R(m, 9, 9, 3, 2, 50); R(m, 18, 10, 3, 2, 50); R(m, 17, 2, 2, 2, 50);
+        each(m, 52, [[7, 5], [15, 5], [7, 10], [16, 9]]); S(m, 13, 3, 64); each(m, 8, [[2, 12], [3, 12], [21, 3], [21, 4], [12, 12]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 55, inm: 'Mãe Tereza', shop: [10, 9], tier: 2, sh: ['Bruno', 'Carroça do Bruno'],
+      tx: [[19, 10, 'A tenda do capataz. Mapas das galerias cobrem o chão inteiro.'], [17, 3, 'Uma tenda cheia de picaretas quebradas e capacetes amassados.']],
+      np: [NP('hilda', 'Capataz Hilda', 12, 5, 0, ['#8a6a4a', '#c0392b', '#d9a273', '#3a3a4a'], ['Paramos de cavar quando as Ruínas acordaram. Fantasmas e sentinelas saíram da pedra.', 'Fantasmas e sentinelas fogem do fogo. E o Guardião de Pedra? Esse treme com raios.'], 'down'),
+        NP('ze', 'Mineiro Zé', 5, 9, 2, ['#5a5a6a', '#2a1a0a', '#b57a4d'], ['Achei uma pedra que brilha no escuro! Era um vagalume. Ainda assim, deu um susto.'])] },
+    { id: 'bastiao', n: 'Bastião da Última Luz', a: 'portoes', b: 'torre', w: 26, h: 18, fl: 28, ob: 53, pt: 32, mu: 'vila', ey: 8, ey2: 9,
+      make: function (m) {
+        R(m, 1, 8, 24, 2, 32); casa(m, 3, 2, 7, 68, 'pedra'); R(m, 6, 6, 1, 2, 32); casa(m, 16, 2, 5, 5, 'pedra'); R(m, 18, 6, 1, 2, 32); casa(m, 3, 11, 7, 68, 'pedra');
+        each(m, 54, [[1, 7], [1, 10], [24, 7], [24, 10]]); each(m, 55, [[11, 5], [14, 5], [11, 12], [14, 12]]); S(m, 19, 13, 70); R(m, 15, 14, 3, 1, 53);
+      },
+      inn: [6, 5, [6, 6]], ic: 90, inm: 'Intendente Bóris', shop: [18, 5], tier: 4, sh: ['Galo', 'Armaria do Bastião'],
+      tx: [[6, 14, 'O quartel. Lá dentro, soldados dormem com a armadura ainda vestida.']],
+      np: [NP('rhea', 'Capitã Rhea', 12, 9, 0, ['#c5cad8', '#2b2b2b', '#e8b88a', '#5a5a70'], ['Este bastião é a última luz antes da Torre da Sombra. Enquanto ele brilhar, ainda há esperança.', 'Malakar se esconde atrás das próprias sombras. Descanse, cure-se e só então suba a torre.'], 'down'),
+        NP('tim', 'Soldado Tim', 20, 12, 2, ['#8a9ab0', '#6b3a1d'], ['Eu monto guarda há três noites. Se eu dormir em pé, não conta pra capitã, tá?'])] },
+    { id: 'palafitas', n: 'Palafitas do Brejo', a: 'pantano', b: 'deserto', w: 26, h: 16, fl: 34, ob: 35, pt: 12, mu: 'forest', ey: 7, ey2: 7,
+      make: function (m) {
+        m.under = 12; R(m, 1, 1, 24, 14, 3); R(m, 1, 7, 24, 2, 12); R(m, 2, 1, 7, 6, 12); R(m, 17, 1, 7, 5, 12); R(m, 20, 6, 1, 1, 12); R(m, 10, 10, 8, 5, 12); R(m, 10, 9, 1, 1, 12);
+        casa(m, 3, 1, 5, 69, 'tora'); casa(m, 18, 1, 5, 23, 'tora'); casa(m, 11, 10, 5, 69, 'tora');
+        each(m, 58, [[11, 3], [3, 12], [22, 11]]); each(m, 52, [[1, 9], [9, 6], [16, 6], [24, 9]]);
+      },
+      inn: [5, 4, [5, 5]], ic: 110, inm: 'Seu Arlindo', shop: [20, 4], tier: 5, sh: ['Juta', 'Barraca da Juta'],
+      tx: [[13, 13, 'A casa do pescador. Cheira a peixe frito e a lama.']],
+      np: [NP('davi', 'Pescador Davi', 7, 5, 1, ['#3a7a8a', '#3a2a1a', '#b57a4d', '#2a3a4a'], ['Moramos em cima d\'água por causa da Hidra. Ela não sobe nas palafitas.', 'Mais adiante ficam as Areias Rubras. O Colosso de Areia vira pó com o frio: gelo nele!']),
+        NP('caco', 'Caco', 15, 8, 1, ['#e0a030', '#2b2b2b', '#8a5632'], ['Já pesquei uma bota, duas botas e um sapo que falava. Ele só dizia "croc".'])] },
+    { id: 'oasis', n: 'Oásis de Sahra', a: 'deserto', b: 'recife', w: 28, h: 16, fl: 32, ob: 33, pt: 1, mu: 'vila2', ey: 6, ey2: 10,
+      make: function (m) {
+        R(m, 11, 6, 6, 4, 3); each(m, 57, [[10, 5], [17, 5], [10, 10], [17, 10], [12, 4], [15, 4]]);
+        R(m, 1, 6, 8, 1, 1); R(m, 8, 6, 1, 6, 1); R(m, 8, 11, 12, 1, 1); R(m, 19, 10, 8, 2, 1);
+        casa(m, 2, 1, 5, 66, 'adobe'); R(m, 4, 5, 1, 1, 1); casa(m, 21, 2, 5, 66, 'adobe'); R(m, 23, 6, 1, 4, 1); casa(m, 2, 10, 5, 5, 'adobe');
+        each(m, 65, [[12, 13], [14, 13], [16, 13]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 120, inm: 'Anfitriã Leila', shop: [23, 5], tier: 5, sh: ['Farid', 'Tenda do Farid'],
+      tx: [[4, 13, 'A porta está fechada com uma corda. Lá dentro, alguém ronca.'], [14, 13, 'Barraca de frutas: tâmaras, figos e uma melancia enorme.']],
+      np: [NP('zaira', 'Mercadora Zaira', 13, 12, 1, ['#c84a8a', '#2b2b2b', '#b57a4d', '#5a2a4a'], ['Esta água é a única num mês de viagem. Por isso todo mundo para aqui.', 'Vai para o Recife Abissal? O Kraken odeia raios. Água e eletricidade não se dão bem!']),
+        NP('omar', 'Caravaneiro Omar', 24, 13, 2, ['#e8d8b0', '#6b3a1d', '#8a5632', '#8a6a3a'], ['Meu camelo fugiu de novo. Se vir um camelo de chapéu, ele é meu.'])] },
+    { id: 'coral', n: 'Porto Coral', a: 'recife', b: 'vulcao', w: 26, h: 16, fl: 32, ob: 57, pt: 1, mu: 'vila', ey: 9, ey2: 9,
+      make: function (m) {
+        R(m, 1, 1, 24, 4, 3); R(m, 5, 2, 2, 3, 12); R(m, 15, 1, 2, 4, 12); each(m, 58, [[4, 2], [7, 3], [17, 2], [11, 2], [21, 3]]);
+        R(m, 1, 9, 24, 1, 1); casa(m, 9, 5, 5, 22); casa(m, 19, 5, 5, 22); casa(m, 4, 10, 7, 66); each(m, 52, [[12, 10], [18, 10]]);
+      },
+      inn: [11, 8, [11, 9]], ic: 130, inm: 'Taberneira Marina', shop: [21, 8], tier: 5, sh: ['Coralina', 'Empório do Cais'],
+      tx: [[7, 13, 'A casa do capitão. Na janela, um mapa antigo marca uma cratera em brasa.']],
+      np: [NP('barto', 'Capitão Bartô', 16, 4, 0, ['#2a4a8a', '#e8e8f5', '#e8b88a', '#2a2a3a'], ['Do cais dá para ver a fumaça da Cratera de Brasa. Ali vive a Fênix Rubra.', 'A Fênix renasce do fogo, mas o gelo apaga a chama dela. Lembre disso!'], 'down'),
+        NP('lua', 'Marinheira Lua', 14, 11, 2, ['#4ac8b8', '#c0392b'], ['Uma vez peguei um peixe tão grande que ele me pescou de volta.'])] },
+    { id: 'cinzas', n: 'Forte das Cinzas', a: 'vulcao', b: 'cristal', w: 24, h: 16, fl: 38, ob: 39, pt: 28, mu: 'vila2', ey: 4, ey2: 11,
+      make: function (m) {
+        R(m, 1, 4, 12, 1, 28); R(m, 12, 4, 1, 8, 28); R(m, 12, 11, 11, 1, 28);
+        casa(m, 3, 6, 5, 5, 'obsid'); casa(m, 15, 3, 7, 68, 'obsid'); each(m, 63, [[16, 9], [17, 9]]); each(m, 55, [[14, 8], [20, 8], [2, 2], [10, 2]]); S(m, 6, 13, 64); each(m, 39, [[3, 12], [9, 13], [20, 14], [21, 14]]);
+      },
+      inn: [5, 9, [5, 10]], ic: 140, inm: 'Estalajadeiro Fumo', shop: [18, 6], tier: 5, sh: ['Brasa', 'Forja da Brasa'],
+      tx: [[16, 9, 'A grande forja ruge. As engrenagens giram sozinhas com o calor do vulcão.']],
+      np: [NP('kai', 'Sentinela Kai', 8, 12, 2, ['#5a2a2a', '#2b2b2b', '#8a5632', '#2a1a1a'], ['Nossas paredes são de obsidiana. Nada queima aqui dentro, nem o mingau.', 'O Bosque Cristalino é lindo e traiçoeiro. A Rainha das Fadas teme o fogo: leve chamas!']),
+        NP('pirro', 'Velho Pirro', 18, 12, 1, ['#8a7a6a', '#e8e8f5', '#d9a273'], ['Já forjei espadas para três reis. Hoje forjo panelas. Paga melhor.'])] },
+    { id: 'prisma', n: 'Vila Prisma', a: 'cristal', b: 'ceus', w: 24, h: 17, fl: 40, ob: 41, pt: 7, mu: 'snow', ey: 8, ey2: 8,
+      make: function (m) {
+        R(m, 1, 8, 22, 1, 7); R(m, 8, 5, 8, 7, 7); each(m, 60, [[8, 5], [15, 5], [8, 11], [15, 11], [1, 7], [22, 9]]); S(m, 11, 6, 70);
+        casa(m, 2, 1, 5, 67, 'pedra'); casa(m, 17, 1, 5, 67, 'pedra'); casa(m, 17, 11, 5, 61, 'pedra'); each(m, 41, [[3, 12], [5, 14], [11, 14]]);
+      },
+      inn: [4, 4, [4, 5]], ic: 150, inm: 'Guardiã Opala', shop: [19, 4], tier: 5, sh: ['Quartzo', 'Lapidaria Quartzo'],
+      tx: [[19, 14, 'A casa reflete tanta luz que é difícil olhar para a porta.'], [11, 6, 'Um poço de água cristalina. No fundo, estrelas parecem nadar.']],
+      np: [NP('iris', 'Sábia Iris', 12, 9, 0, ['#e8b8ff', '#e8e8f5', '#f9dcc0', '#7a4ac8'], ['Cada cristal guarda uma lembrança da Aurora. Por isso brilham tanto.', 'Acima de nós fica o Reino das Nuvens. O Grifo Tempestuoso cai quando suas asas congelam: gelo nele!'], 'down'),
+        NP('lume', 'Aprendiz Lume', 5, 11, 2, ['#5ad8ff', '#3a6ad0'], ['Tentei fazer um cristal brilhar mais forte. Agora ele só toca música. Ninguém sabe desligar.'])] },
+    { id: 'ninho', n: 'Ninho das Nuvens', a: 'ceus', b: 'cripta', w: 26, h: 15, fl: 42, ob: 43, pt: 12, mu: 'vila', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 24, 1, 12); casa(m, 3, 2, 7, 61); R(m, 6, 6, 1, 1, 12); casa(m, 15, 2, 5, 61); R(m, 17, 6, 1, 1, 12); casa(m, 10, 9, 5, 22);
+        each(m, 52, [[2, 8], [9, 6], [14, 6], [23, 8]]); each(m, 54, [[20, 10], [22, 10]]); each(m, 43, [[3, 11], [4, 12], [18, 12], [23, 3]]);
+      },
+      inn: [6, 5, [6, 6]], ic: 160, inm: 'Hospedeira Alva', shop: [17, 5], tier: 5, sh: ['Zéfiro', 'Bazar do Zéfiro'],
+      tx: [[12, 12, 'O observatório. Um telescópio aponta para baixo, para a Cripta dos Reis.']],
+      np: [NP('pena', 'Mensageira Pena', 20, 8, 2, ['#f4e08a', '#c9a227', '#f9dcc0', '#a8782a'], ['Eu levo cartas entre as nuvens. A pior parte é quando a nuvem vai embora com a carta.']),
+        NP('vito', 'Astrônomo Vito', 8, 11, 0, ['#3a2a90', '#e8e8f5', '#e8b88a', '#2d2570'], ['Lá embaixo fica a Cripta dos Reis. O Rei Lich reina há mil anos no escuro.', 'Mortos-vivos não suportam fogo. Queime o Lich e os ossos dele viram cinza!'], 'right')] },
+    { id: 'sino', n: 'Vila do Sino Velho', a: 'cripta', b: 'forja', w: 26, h: 17, fl: 30, ob: 2, pt: 1, mu: 'forest', ey: 12, ey2: 5,
+      make: function (m) {
+        R(m, 1, 12, 8, 1, 1); R(m, 8, 5, 1, 8, 1); R(m, 8, 5, 17, 1, 1); casa(m, 12, 7, 7, 68, 'pedra'); R(m, 15, 11, 1, 1, 1);
+        each(m, 62, [[20, 8], [22, 8], [20, 10], [22, 10], [21, 12], [23, 12], [20, 14], [22, 14]]); casa(m, 2, 6, 5, 69, 'tora'); R(m, 4, 10, 1, 2, 1); casa(m, 11, 1, 5, 23, 'tora');
+        each(m, 52, [[9, 4], [16, 4], [10, 13]]);
+      },
+      inn: [4, 9, [4, 10]], ic: 170, inm: 'Viúva Gema', shop: [13, 4], tier: 5, sh: ['Ernesto', 'Velas do Ernesto'],
+      tx: [[15, 10, 'A capela do sino velho. O sino não toca desde que a Aurora se apagou.']],
+      np: [NP('osvaldo', 'Coveiro Osvaldo', 21, 11, 1, ['#4a4a58', '#8a8a8a', '#d9a273', '#2a2a3a'], ['Cuido destes túmulos há quarenta anos. Ninguém nunca reclamou.', 'Na Forja Mecânica, as máquinas enferrujam com raios. O Colosso de Ferro também!']),
+        NP('clara', 'Irmã Clara', 14, 13, 0, ['#e8e8f5', '#2b2b2b', '#f2c9a0', '#3a3a48'], ['Quando o sino voltar a tocar, a luz volta junto. É o que diz a velha canção.'], 'up')] },
+    { id: 'engrenagem', n: 'Vila das Engrenagens', a: 'forja', b: 'vazio', w: 26, h: 16, fl: 44, ob: 45, pt: 51, mu: 'vila2', ey: 8, ey2: 8,
+      make: function (m) {
+        R(m, 1, 8, 24, 1, 51); each(m, 63, [[3, 12], [5, 12], [20, 3], [22, 3], [23, 13]]); each(m, 52, [[9, 7], [15, 9], [2, 9]]);
+        casa(m, 3, 3, 5, 66, 'pedra'); casa(m, 11, 3, 7, 68, 'pedra'); casa(m, 16, 10, 7, 66, 'pedra');
+      },
+      inn: [5, 6, [5, 7]], ic: 180, inm: 'Engenheiro Rui', shop: [14, 6], tier: 5, sh: ['Lúcio', 'Oficina do Lúcio'],
+      tx: [[19, 13, 'O laboratório. Uma placa diz: "Não aperte o botão vermelho. Nem o azul."']],
+      np: [NP('faisca', 'Inventora Faísca', 9, 11, 1, ['#ff8a2a', '#c0392b', '#f9dcc0', '#4a4a55'], ['Construí uma máquina que faz café sozinha. Só que ela bebe o café também.', 'A Planície do Vazio fica logo ali. O Devorador de Estrelas não tem fraqueza: leve muitas poções!']),
+        NP('cobre', 'Autômato Cobre', 22, 6, 0, ['#c8963a', '#8a6a3a', '#d8b878', '#6a4a3a'], ['BIP. SAUDAÇÕES, VIAJANTE. NÍVEL DE PERIGO À FRENTE: MUITO ALTO. BIP.'], 'down')] },
+    { id: 'acampamento', n: 'Último Acampamento', a: 'vazio', b: 'trono', w: 24, h: 15, fl: 46, ob: 47, pt: 7, mu: 'snow', ey: 7, ey2: 7,
+      make: function (m) {
+        R(m, 1, 7, 22, 1, 7); R(m, 3, 2, 3, 2, 50); R(m, 17, 2, 3, 2, 50); each(m, 50, [[8, 10], [15, 10], [8, 12], [15, 12]]); S(m, 11, 11, 64);
+        each(m, 60, [[2, 6], [2, 8], [21, 6], [21, 8], [11, 3], [12, 3]]);
+      },
+      inn: [4, 3, [4, 4]], ic: 200, inm: 'Guardiã Nívea', shop: [18, 3], tier: 5, sh: ['Tuck', 'Provisões do Tuck'],
+      tx: [[11, 3, 'Dois cristais da Aurora, ainda acesos. A luz deles aquece como uma fogueira.']],
+      np: [NP('kira', 'Veterana Kira', 10, 9, 0, ['#5a3a8a', '#e8e8f5', '#d9a273', '#2a1a4a'], ['Este é o último lugar seguro antes do Trono do Vazio. Daqui em diante, só coragem.', 'O Arauto do Vazio cai com raios. E depois dele... o próprio Nihilus. Prepare-se bem.'], 'right'),
+        NP('lino', 'Bardo Lino', 13, 12, 1, ['#2a8fa8', '#6b3a1d'], ['Estou compondo uma canção sobre você. Por enquanto ela só tem a parte em que você vence.'])] }
+  ];
+  function buildVilas() {
+    VILAS.forEach(function (o, i) {
+      var m = newMap(o.id, o.n, o.w, o.h, o.fl, o.mu); border(m, o.ob); o.make(m); S(m, 0, o.ey, o.pt); S(m, o.w - 1, o.ey2, o.pt);
+      var A = MAPS[o.a], B = MAPS[o.b], ax = A.exits.filter(function (e) { return e.to === o.b; }), bx = B.exits.filter(function (e) { return e.to === o.a; });
+      m.exits.push({ x: 0, y: o.ey, to: o.a, tx: bx[0].tx, ty: bx[0].ty }, { x: o.w - 1, y: o.ey2, to: o.b, tx: ax[0].tx, ty: ax[0].ty });
+      ax.forEach(function (e) { e.to = o.id; e.tx = 1; e.ty = o.ey; }); bx.forEach(function (e) { e.to = o.id; e.tx = o.w - 2; e.ty = o.ey2; });
+      SHN[6 + i] = o.sh;
+      m.inter[o.inn[0] + ',' + o.inn[1]] = { type: 'inn', cost: o.ic, sp: o.inn[2], nm: o.inm };
+      m.inter[o.shop[0] + ',' + o.shop[1]] = { type: 'shop', tier: o.tier, sn: 6 + i };
+      (o.tx || []).forEach(function (q) { m.inter[q[0] + ',' + q[1]] = { type: 'text', t: q[2] }; });
+    });
+  }
+  function vilaNpcs() {
+    var out = [];
+    VILAS.forEach(function (o) { o.np.forEach(function (q) {
+      var who = q.name.split(' ').pop();
+      out.push({ id: q.id, map: o.id, name: q.name, x: q.x, y: q.y, pal: q.pal, wander: q.wander, dir: q.dir, talk: function () { say(q.lines.map(function (t) { return { n: who, t: t }; })); } });
+    }); });
+    return out;
+  }
   function buildExtra() {
     XA.forEach(mkPhase);
     function rew(mid, to, nt) { MAPS[mid].exits.forEach(function (e) { if (e.to === to) { e.to = nt[0]; e.tx = nt[1]; e.ty = nt[2]; } }); }
@@ -1549,6 +1760,7 @@
     rew('cume', 'torre', ['portoes', 1, 5]); rew('torre', 'cume', ['portoes', 28, 8]);
     MAPS.campo.enc = ['slime', 'lobo', 'morcego', 'javali', 'abelha'];
     MAPS.floresta.enc = ['cogu', 'lobosom', 'aranha', 'cobra'];
+    buildVilas();
   }
   /* níveis mínimos mais altos: é preciso dominar cada região antes de seguir */
   var LVX = { caverna: 4, arvoredo: 6, colinas: 7, floresta: 9, musgo: 11, minas: 12, ruinas: 14, pedrafria: 16, montanha: 16, cume: 19, portoes: 19, torre: 21, refugio: 23 };
@@ -1565,7 +1777,8 @@
     if (e.boss) { e.hp = Math.round(e.hp * 1.3); e.atk = Math.round(e.atk * 1.12); e.def = Math.round(e.def * 1.1); }
     else { e.hp = Math.round(e.hp * 1.2); e.atk = Math.round(e.atk * 1.12); e.gold = Math.round(e.gold * 0.9); }
   });
-  var ORD = ['vila', 'campo', 'caverna', 'arvoredo', 'colinas', 'floresta', 'musgo', 'minas', 'ruinas', 'pedrafria', 'montanha', 'cume', 'portoes', 'torre', 'refugio'].concat(NA.map(function (a) { return a.id; }));
+  var ORD = ['vila', 'campo', 'caverna', 'arvoredo', 'colinas', 'moinho', 'floresta', 'musgo', 'minas', 'ferrugem', 'ruinas', 'pedrafria', 'montanha', 'cume', 'portoes', 'bastiao', 'torre', 'refugio'].concat(NA.map(function (a) { return a.id; }));
+  ['palafitas', 'oasis', 'coral', 'cinzas', 'prisma', 'ninho', 'sino', 'engrenagem', 'acampamento'].forEach(function (v, i) { ORD.splice(ORD.indexOf(NA[i + 1].id), 0, v); });
   function migrate(d) {
     if (F.v2) return; var i = ORD.indexOf(d.U.map);
     [['nx1', 'campo'], ['nx2', 'colinas'], ['nx3', 'minas'], ['nx4', 'portoes']].forEach(function (p) { if (i > ORD.indexOf(p[1])) F[p[0]] = true; });
@@ -2250,7 +2463,7 @@
   }
   function drawTile(m, id, px, py) {
     if (id === 3) id = Math.floor(time * 2) % 2 ? 24 : 3;
-    if (id === 9 || id === 10) { g.drawImage(AT, m.under * 16, 0, 16, 16, px, py, 16, 16); }
+    if (id === 9 || id === 10 || DECO[id]) { g.drawImage(AT, m.under * 16, 0, 16, 16, px, py, 16, 16); }
     g.drawImage(AT, id * 16, 0, 16, 16, px, py, 16, 16);
   }
   function drawWorld() {
@@ -2276,8 +2489,7 @@
     if (U.map === 'caverna' && !F.boss) {
       var bx = 10 * TS - cx - 2, by = 2 * TS - cy - 4, bob = Math.sin(time * 3) * 1.2;
       g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + 2, by + 33, 30, 4);
-      g.drawImage(SPR.bslime, 0, 0, SPR.bslime.width, SPR.bslime.height, bx, by + 4 + bob, 36, 26);
-      g.fillStyle = '#ffd36a'; g.fillRect(bx + 8, by + 1 + bob, 20, 4); g.fillRect(bx + 8, by - 3 + bob, 3, 4); g.fillRect(bx + 16, by - 4 + bob, 3, 5); g.fillRect(bx + 25, by - 3 + bob, 3, 4);
+      var bsh = Math.round(36 * SPR.bslime.height / SPR.bslime.width); g.drawImage(SPR.bslime, 0, 0, SPR.bslime.width, SPR.bslime.height, bx, by + 35 - bsh + bob, 36, bsh);
     }
     BOSSES.forEach(function (b) { if (b.map === U.map && !F[b.f]) { var sp = SPR[b.spr], bx = b.x * TS - cx - 2, by = b.y * TS - cy - 6 + Math.sin(time * 3) * 1.2; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + 2, by + 33, 30, 4); var bh2 = Math.min(40, Math.round(36 * sp.height / sp.width)); auraFx(bx + 18, by + 32 - bh2 / 2, 24, 20, sp.aura); g.drawImage(sp, 0, 0, sp.width, sp.height, bx, by + 32 - bh2, 36, bh2); } });
     fx(); ambientFx();
