@@ -1,0 +1,17 @@
+{
+  "name": "Crônicas de Alvorada (teste)",
+  "short_name": "Alvorada teste",
+  "description": "RPG de aventura em pixels. Feito por Breno Carvalho e André Miranda.",
+  "id": "./teste",
+  "start_url": "./teste?jogar",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0a0f26",
+  "theme_color": "#1a2c7a",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
