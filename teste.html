@@ -209,7 +209,7 @@
         <button class="btn" id="newBtn" type="button">Começar aventura</button>
         <button class="btn ghost" id="contBtn" type="button" hidden>Continuar</button>
         <button class="btn ghost" id="tutBtn" type="button">Como jogar</button>
-        <p class="note" style="margin:.8em 0 0;text-align:center;letter-spacing:.04em">Feito por <b style="color:var(--gold)">Breno Carvalho</b></p>
+        <p class="note" style="margin:.8em 0 0;text-align:center;letter-spacing:.04em">Feito por <b style="color:var(--gold)">Breno Carvalho</b> e <b style="color:var(--gold)">André Miranda</b></p>
       </div>
     </section>
 
@@ -725,6 +725,8 @@
     c.aura = a.aura; return c;
   }
   Object.keys(PIX).forEach(function (k) { SPR[k] = mkPix(PIX[k]); SPRW[k] = mkPix(PIX[k], true); });
+  var PIXM = {"lobo":{"sc":1,"pal":"b0c0c0cab6b6b5d5a5a5af4a72d8p1c2c78c2a2a2a","rows":[".b..........b.","bdb........bdb","bddb......bddb","baabbbbbbbbaab","baaaaaaaaaaaab","baaaaaaaaaaaab","bafpaaaaaapfab","baaaaaaaaaaaab",".baaaaaaaaaab.",".baaaaccaaaab.","..baacaacaab..","...baaaaaab...","....baaaab....",".....bbbb....."],"glow":[]},"lobosom":{"sc":1,"pal":"b000000a4a4a4cd222222fe83a44p7a1018c141414","rows":[".b..........b.","bdb........bdb","bddb......bddb","baabbbbbbbbaab","baaaaaaaaaaaab","baaaaaaaaaaaab","bafpaaaaaapfab","baaaaaaaaaaaab",".baaaaaaaaaab.",".baaaaccaaaab.","..baacaacaab..","...baaaaaab...","....baaaab....",".....bbbb....."],"glow":[]},"lobogelo":{"sc":1,"pal":"b00101cabfe6f8d6aa8c8f2a90d8p0a4a7cc2a5a78","rows":[".b..........b.","bdb........bdb","bddb......bddb","baabbbbbbbbaab","baaaaaaaaaaaab","baaaaaaaaaaaab","bafpaaaaaapfab","baaaaaaaaaaaab",".baaaaaaaaaab.",".baaaaccaaaab.","..baacaacaab..","...baaaaaab...","....baaaab....",".....bbbb....."],"glow":[]},"javali":{"sc":1,"pal":"b080100a7a5639e9a7454he02a2acd8a8a8wfff8f1g3a1c0a","rows":["....bbbbbbbbb...","..bbaaaaeaaaabb.",".baaaaaaaaaeaaab","bbahaaaaaaaaaaab","bccaaaaaaaaaaaab","bcwaaeaaaaaeaaab",".bbaaaaaaaaaaaab","..baabaabaabaab.","..bggbggbggbggb.","..bbbbbbbbbbbbb."],"glow":[]}};
+  var SPRM = {}; Object.keys(PIXM).forEach(function (k) { SPRM[k] = mkPix(PIXM[k]); });
 
   /* ================= DADOS ================= */
   var WEAP = [0, 3, 7, 12, 18], ARM = [0, 2, 5, 9, 14];
@@ -2379,7 +2381,7 @@
     });
   }
   function drawRoam(r, cx, cy) {
-    var d = ENEMIES[r.key], sp = SPR[d.spr], s = Math.min(16 / sp.width, 16 / sp.height), w = Math.max(8, Math.round(sp.width * s)), h = Math.max(6, Math.round(sp.height * s));
+    var d = ENEMIES[r.key], sp = SPRM[d.spr] || SPR[d.spr], s = SPRM[d.spr] ? 1 : Math.min(16 / sp.width, 16 / sp.height), w = Math.max(8, Math.round(sp.width * s)), h = Math.max(6, Math.round(sp.height * s));
     var x = Math.round(r.rx * TS - cx) + Math.round((16 - w) / 2), y = Math.round(r.ry * TS - cy), fl = d.fly ? 4 : 0, bob = Math.sin(time * 7 + r.x * 3) * (d.fly ? 1.5 : r.mv ? 1 : 0.5);
     g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 2, y + 13, w - 4, 2);
     g.drawImage(sp, 0, 0, sp.width, sp.height, x, Math.round(y + 14 - h - fl + bob), w, h);
