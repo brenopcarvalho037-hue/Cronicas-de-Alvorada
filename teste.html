@@ -333,6 +333,20 @@
   .mbtns .btn:first-child { grid-column: auto; }
   .cls { gap: .3em; }
   #menuBox.mwide > h2 { margin-bottom: .3em; }
+  /* v4: placas das casas */
+  #hlab { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .hl { position: absolute; left: 0; top: 0; margin-top: -.35em; display: flex; flex-direction: column; align-items: center; white-space: nowrap; font-family: var(--font); transition: opacity .2s; }
+  .hl1 { display: flex; align-items: center; gap: .35em; padding: .28em .7em .28em .5em; border-radius: .45em; font-size: .9em; color: #fffaf0; background: linear-gradient(#6a4416, #3a220a); border: .14em solid #ffd36a; box-shadow: 0 .15em .4em rgba(0,0,0,.6); text-shadow: 0 .08em 0 #000; }
+  .hl.inn .hl1 { background: linear-gradient(#34449a, #18205a); border-color: #a8b8ff; }
+  .hl1 i { font-style: normal; font-size: 1.05em; line-height: 1; }
+  .hl1 b { line-height: 1.1; text-box: trim-both cap alphabetic; }
+  .hl2 { display: none; margin-top: .2em; padding: .2em .6em; border-radius: .4em; font-size: .8em; font-weight: 700; color: #2a1a00; background: #ffd36a; box-shadow: 0 .12em .3em rgba(0,0,0,.5); }
+  .hl.inn .hl2 { background: #c8d4ff; color: #141c4a; }
+  .hl.near .hl1 { font-size: 1.02em; animation: hlb 1.2s ease-in-out infinite; }
+  .hl.near .hl2 { display: block; }
+  .hl.near::after { content: ""; width: 0; height: 0; margin-top: .15em; border: .4em solid transparent; border-top-color: #ffd36a; border-bottom: 0; }
+  .hl.inn.near::after { border-top-color: #a8b8ff; }
+  @keyframes hlb { 50% { transform: translateY(-.15em); } }
 
   #hudR #mapBtn { font: inherit; font-size: .78em; font-weight: 700; color: var(--ink); cursor: pointer; padding: .25em .7em; }
 </style>
@@ -3970,28 +3984,30 @@
     });
     return (m._hi = L);
   }
+  /* as placas são HTML por cima do mapa: texto nítido e do tamanho da interface */
+  var HL = { box: null, map: '', els: [], drawn: -1, n: 0 };
+  function hlTick() { if (HL.box && HL.drawn !== HL.n && !HL.box.hidden) HL.box.hidden = true; HL.n++; }
   function houseLabels(m, cx, cy) {
-    var L = houseInfo(m); if (!L.length) return;
-    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-    L.forEach(function (o) {
-      var dx = o.x * TS - cx + 8, mid = o.y * TS - cy;
-      if (dx < -80 || dx > CW + 80 || mid < -30 || mid > CH + 30) return;
+    var L = houseInfo(m);
+    if (!HL.box) { HL.box = document.createElement('div'); HL.box.id = 'hlab'; $('frame').insertBefore(HL.box, $('hud')); }
+    if (HL.map !== m.id) {
+      HL.map = m.id; HL.box.innerHTML = ''; HL.els = L.map(function (o) {
+        var d = document.createElement('div'); d.className = 'hl ' + (o.inn ? 'inn' : 'shop');
+        var a = document.createElement('div'); a.className = 'hl1'; var ic = document.createElement('i'); ic.textContent = o.inn ? '🛏️' : '🧪'; a.appendChild(ic);
+        var t = document.createElement('b'); t.textContent = o.short; a.appendChild(t); d.appendChild(a);
+        var b2 = document.createElement('div'); b2.className = 'hl2'; b2.textContent = o.act; d.appendChild(b2);
+        HL.box.appendChild(d); return { d: d, t: t, near: null, x: null, y: null };
+      });
+    }
+    HL.drawn = HL.n; if (HL.box.hidden) HL.box.hidden = false;
+    var k = cv.clientWidth / CW;
+    L.forEach(function (o, i) {
+      var E = HL.els[i]; if (!E) return;
       var near = Math.abs(U.rx - o.x) <= 3 && U.ry - o.y <= 4 && U.ry - o.y >= -1;
-      var t1 = near ? o.name : o.short, t2 = near ? o.act : '';
-      g.font = '700 7px ' + FONT; var w1 = g.measureText(t1).width; g.font = '600 6px ' + FONT; var w2 = t2 ? g.measureText(t2).width : 0;
-      var tw = Math.ceil(Math.max(w1 + 14, w2 + 8)) + 6, bh = near ? 19 : 11, bx = Math.round(dx - tw / 2), by = Math.round(mid - bh - (near ? 3 : 1) + (near ? Math.sin(time * 3) * 0.8 : 0));
-      var c1 = o.inn ? '#24306e' : '#5a3410', c2 = o.inn ? '#8a9ae8' : '#ffd36a';
-      g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(bx + 1, by + 1, tw, bh);
-      g.fillStyle = c1; g.fillRect(bx, by, tw, bh);
-      g.fillStyle = c2; g.fillRect(bx, by, tw, 1); g.fillRect(bx, by + bh - 1, tw, 1); g.fillRect(bx, by, 1, bh); g.fillRect(bx + tw - 1, by, 1, bh);
-      var ix = Math.round(bx + tw / 2 - (w1 + 12) / 2), iy = by + 3;
-      if (o.inn) { g.fillStyle = '#f4ecd2'; g.fillRect(ix, iy + 1, 2, 2); g.fillStyle = '#5a7ae8'; g.fillRect(ix + 2, iy + 1, 5, 3); g.fillStyle = '#c89a5a'; g.fillRect(ix, iy + 4, 8, 1); g.fillRect(ix, iy - 1, 1, 6); g.fillRect(ix + 7, iy + 2, 1, 4); }
-      else { g.fillStyle = '#d8e4f0'; g.fillRect(ix + 2, iy - 1, 3, 2); g.fillStyle = '#e83a4a'; g.fillRect(ix + 1, iy + 1, 5, 4); g.fillRect(ix + 2, iy + 5, 3, 1); g.fillStyle = '#ffb0b8'; g.fillRect(ix + 2, iy + 2, 1, 1); }
-      g.font = '700 7px ' + FONT; g.fillStyle = '#fffaf0'; g.fillText(t1, ix + 11 + w1 / 2, by + 5.8);
-      if (t2) { g.font = '600 6px ' + FONT; g.fillStyle = c2; g.fillText(t2, bx + tw / 2, by + 13.5); }
-      if (near) { g.fillStyle = c2; var ay = by + bh + 1; g.fillRect(Math.round(dx) - 2, ay, 5, 1); g.fillRect(Math.round(dx) - 1, ay + 1, 3, 1); g.fillRect(Math.round(dx), ay + 2, 1, 1); }
+      if (near !== E.near) { E.near = near; E.d.classList.toggle('near', near); E.t.textContent = near ? o.name : o.short; }
+      var x = Math.round((o.x * TS - cx + 8) * k), y = Math.round((o.y * TS - cy) * k);
+      if (x !== E.x || y !== E.y) { E.x = x; E.y = y; E.d.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-100%)'; }
     });
-    g.restore();
   }
 
   /* ================= v4 · MENU E TELA INICIAL NA HORIZONTAL ================= */
@@ -4981,7 +4997,7 @@
   var last = performance.now();
   function loop(now) {
     var dt = Math.min((now - last) / 1000, 0.05); last = now; time += dt;
-    updateTrans(dt);
+    hlTick(); updateTrans(dt);
     if (scene === 'world' && !trans) updateWorld(dt);
     else if (H && (scene === 'dialog' || scene === 'menu' || scene === 'shop' || scene === 'end' || scene === 'cut')) { updateNpcs(dt); if (U.moving) { var sp = 7.2 * dt; U.rx += clamp(U.x - U.rx, -sp, sp); U.ry += clamp(U.y - U.ry, -sp, sp); if (Math.abs(U.x - U.rx) < 0.001 && Math.abs(U.y - U.ry) < 0.001) { U.rx = U.x; U.ry = U.y; U.moving = false; if (scene !== 'dialog') onArrive(); } } }
     if (scene === 'dialog' && !D.done) {
