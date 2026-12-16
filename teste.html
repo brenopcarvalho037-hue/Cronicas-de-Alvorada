@@ -2678,7 +2678,7 @@
       var bsh = Math.round(36 * SPR.bslime.height / SPR.bslime.width); g.drawImage(SPR.bslime, 0, 0, SPR.bslime.width, SPR.bslime.height, bx, by + 35 - bsh + bob, 36, bsh);
     }
     BOSSES.forEach(function (b) { if (b.map === U.map && !F[b.f]) { var sp = SPR[b.spr], bx = b.x * TS - cx - 2, by = b.y * TS - cy - 6 + Math.sin(time * 3) * 1.2; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(bx + 2, by + 33, 30, 4); var bh2 = Math.min(40, Math.round(36 * sp.height / sp.width)); auraFx(bx + 18, by + 32 - bh2 / 2, 24, 20, sp.aura); g.drawImage(sp, 0, 0, sp.width, sp.height, bx, by + 32 - bh2, 36, bh2); } });
-    xWorldFx(cx, cy); fx(); ambientFx();
+    houseLabels(m, cx, cy); xWorldFx(cx, cy); fx(); ambientFx();
     var vg = g.createRadialGradient(CW / 2, CH / 2, 70, CW / 2, CH / 2, 150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = vg; g.fillRect(0, 0, CW, CH);
     if (/^(caverna|ruinas|torre|minas|portoes)$/.test(U.map)) { var gr = g.createRadialGradient(U.rx * TS + 8 - cx, U.ry * TS + 8 - cy, 30, U.rx * TS + 8 - cx, U.ry * TS + 8 - cy, 120); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(5,3,15,.62)'); g.fillStyle = gr; g.fillRect(0, 0, CW, CH); }
     goalArrow(cx, cy);
@@ -3955,6 +3955,43 @@
     function fix(x, y, ix, iy) { var t = m.t[y][x], n = m.t[iy] && m.t[iy][ix]; if (PATHT[n] && n !== 12 && (TREE[t] || t === 14)) { m.t[y][x] = n; if (MIMG) delete MIMG[m.id]; } }
     for (var x = 0; x < m.w; x++) { fix(x, 0, x, 1); fix(x, m.h - 1, x, m.h - 2); }
     for (var y = 0; y < m.h; y++) { fix(0, y, 1, y); fix(m.w - 1, y, m.w - 2, y); }
+  }
+  /* ================= v4 · IDENTIFICAÇÃO DAS CASAS (loja e pousada) ================= */
+  function houseInfo(m) {
+    if (m._hi) return m._hi;
+    var L = [], hs = m._hs || []; if (!m._hsT) houseScan(m); hs = m._hs || [];
+    Object.keys(m.inter).forEach(function (k) {
+      var it = m.inter[k]; if (it.type !== 'inn' && it.type !== 'shop') return;
+      var p = k.split(','), x = +p[0], y = +p[1], h = null;
+      hs.forEach(function (q) { if (x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) h = q; });
+      var sn = it.type === 'shop' ? (it.sn === undefined ? (it.tier || 0) : it.sn) : 0;
+      L.push({ x: x, y: y, hs: h, inn: it.type === 'inn', short: it.type === 'inn' ? 'Pousada' : 'Loja',
+        name: it.type === 'inn' ? (it.nm ? 'Pousada · ' + it.nm : 'Pousada') : ((SHN[sn] && SHN[sn][1]) || 'Loja'), act: it.type === 'inn' ? 'Descansar e recuperar vida e mana · ' + (it.cost || 20) + ' G' : 'Poções, armas, acessórios e roupas' });
+    });
+    return (m._hi = L);
+  }
+  function houseLabels(m, cx, cy) {
+    var L = houseInfo(m); if (!L.length) return;
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+    L.forEach(function (o) {
+      var dx = o.x * TS - cx + 8, mid = o.y * TS - cy;
+      if (dx < -80 || dx > CW + 80 || mid < -30 || mid > CH + 30) return;
+      var near = Math.abs(U.rx - o.x) <= 3 && U.ry - o.y <= 4 && U.ry - o.y >= -1;
+      var t1 = near ? o.name : o.short, t2 = near ? o.act : '';
+      g.font = '700 7px ' + FONT; var w1 = g.measureText(t1).width; g.font = '600 6px ' + FONT; var w2 = t2 ? g.measureText(t2).width : 0;
+      var tw = Math.ceil(Math.max(w1 + 14, w2 + 8)) + 6, bh = near ? 19 : 11, bx = Math.round(dx - tw / 2), by = Math.round(mid - bh - (near ? 3 : 1) + (near ? Math.sin(time * 3) * 0.8 : 0));
+      var c1 = o.inn ? '#24306e' : '#5a3410', c2 = o.inn ? '#8a9ae8' : '#ffd36a';
+      g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(bx + 1, by + 1, tw, bh);
+      g.fillStyle = c1; g.fillRect(bx, by, tw, bh);
+      g.fillStyle = c2; g.fillRect(bx, by, tw, 1); g.fillRect(bx, by + bh - 1, tw, 1); g.fillRect(bx, by, 1, bh); g.fillRect(bx + tw - 1, by, 1, bh);
+      var ix = Math.round(bx + tw / 2 - (w1 + 12) / 2), iy = by + 3;
+      if (o.inn) { g.fillStyle = '#f4ecd2'; g.fillRect(ix, iy + 1, 2, 2); g.fillStyle = '#5a7ae8'; g.fillRect(ix + 2, iy + 1, 5, 3); g.fillStyle = '#c89a5a'; g.fillRect(ix, iy + 4, 8, 1); g.fillRect(ix, iy - 1, 1, 6); g.fillRect(ix + 7, iy + 2, 1, 4); }
+      else { g.fillStyle = '#d8e4f0'; g.fillRect(ix + 2, iy - 1, 3, 2); g.fillStyle = '#e83a4a'; g.fillRect(ix + 1, iy + 1, 5, 4); g.fillRect(ix + 2, iy + 5, 3, 1); g.fillStyle = '#ffb0b8'; g.fillRect(ix + 2, iy + 2, 1, 1); }
+      g.font = '700 7px ' + FONT; g.fillStyle = '#fffaf0'; g.fillText(t1, ix + 11 + w1 / 2, by + 5.8);
+      if (t2) { g.font = '600 6px ' + FONT; g.fillStyle = c2; g.fillText(t2, bx + tw / 2, by + 13.5); }
+      if (near) { g.fillStyle = c2; var ay = by + bh + 1; g.fillRect(Math.round(dx) - 2, ay, 5, 1); g.fillRect(Math.round(dx) - 1, ay + 1, 3, 1); g.fillRect(Math.round(dx), ay + 2, 1, 1); }
+    });
+    g.restore();
   }
 
   /* ================= v4 · MENU E TELA INICIAL NA HORIZONTAL ================= */
