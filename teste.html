@@ -77,6 +77,8 @@
   #toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); z-index: 6; padding: .35em .9em; font-size: .9em; text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s; max-width: 90%; }
   #toast.on { opacity: 1; }
 
+  #mini { position: absolute; right: .4em; top: 2.7em; width: 8.6em; height: 8.6em; z-index: 3; border-radius: 50%; box-shadow: 0 .2em 0 rgba(0,0,0,.35); pointer-events: none; }
+  .hasMini #qtrack { top: 14.6em; }
   #qtrack { position: absolute; right: .4em; top: 3.1em; z-index: 3; width: 16em; max-width: 46%; padding: .3em .6em .45em; font-size: .8em; line-height: 1.32; cursor: pointer; opacity: .97; }
   #qtrack h3 { margin: 0; font-family: var(--tfont); font-size: 1em; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; gap: .5em; }
   #qtrack .qi { margin-top: .35em; padding-top: .3em; border-top: .1em dashed rgba(244, 236, 210, .3); }
@@ -240,6 +242,7 @@
       <div id="hudR"><button class="win" id="mapBtn" type="button">Mapa</button><div class="win" id="goldBox" style="padding:.25em .6em;font-size:.78em"><span id="hudGold">0</span>&nbsp;G</div><button class="win" id="menuBtn" type="button">Menu</button></div>
     </div>
     <div id="toast" class="win" role="status"></div>
+    <canvas id="mini" width="220" height="220" hidden aria-label="Minimapa"></canvas>
     <div id="qtrack" class="win" role="button" tabindex="-1" aria-label="Painel de missões. Clique ou aperte Q para recolher" hidden></div>
 
     <div id="dlg" class="win" hidden>
@@ -2364,17 +2367,17 @@
   function enterMap(id, x, y) {
     SFX.door();
     fadeTo(function () {
-      U.map = id; U.x = x; U.y = y; U.rx = x; U.ry = y; U.moving = false; U.since = 0; U.path = null; PEND = null; markVis(id); MU.set(MAPS[id].music); saveGame(); toast(MAPS[id].name);
+      var pm = U.map; U.map = id; U.x = x; U.y = y; U.rx = x; U.ry = y; U.moving = false; U.since = 0; U.path = null; PEND = null; markVis(id); if (pm !== id) respawnArea(id); markSeen(); MU.set(MAPS[id].music); saveGame(); toast(MAPS[id].name);
     });
   }
   function onArrive() {
-    var m = MAPS[U.map]; SFX.step(); if (xArrive()) return;
+    var m = MAPS[U.map]; SFX.step(); markSeen(); if (xArrive()) return;
     for (var i = 0; i < m.exits.length; i++) { var e = m.exits[i]; if (e.x === U.x && e.y === U.y) { if (e.to === 'arvoredo' && U.map === 'campo' && !F.boss) { SFX.no(); pushBack(); say([{ n: '', t: 'Um guarda bloqueia a estrada: "Ninguém segue para o Arvoredo enquanto o Rei Gosma estiver secando a nascente de Alvorada!"' }, { n: '', t: 'Derrote o Rei Gosma, na caverna ao norte dos campos.' }]); return; } var rq = LVREQ[e.to]; if (rq && H.lvl < rq) { gateStop(e.to, rq); return; } enterMap(e.to, e.tx, e.ty); return; } }
     if (U.map === 'caverna' && !F.boss && U.y <= 4 && U.x >= 9 && U.x <= 12) { if (H.lvl < GOSMA_LV) { bossStop('Rei Gosma', GOSMA_LV); return; } bossTrigger(); return; }
     for (var bi = 0; bi < BOSSES.length; bi++) { var bb = BOSSES[bi]; if (bb.map === U.map && !F[bb.f] && U.x >= bb.tr[0] && U.x <= bb.tr[1] && U.y >= bb.tr[2] && U.y <= bb.tr[3]) { if (H.lvl < bb.lv) { bossStop(ENEMIES[bb.key].n, bb.lv); return; } held = []; scene = 'cut'; SFX.alert(); say(typeof bb.intro === 'function' ? bb.intro() : bb.intro, function () { startBattle(bb.key, true, bb); }); return; } }
     var enc = false;
     if (m.enc) { enc = m.safe ? !m.safe(U.x, U.y) : m.t[U.y][U.x] === (m.encT || 13); }
-    if (enc && !ROAM.some(function (r) { return r.map === U.map; })) { U.since++; if (U.since > 3 && Math.random() < 0.11) { U.since = 0; held = []; startBattle(pick(m.enc), false); } }
+    /* sem batalhas invisíveis: só os monstros que aparecem no mapa atacam */
   }
   function bossTrigger() {
     held = []; scene = 'cut'; SFX.alert();
@@ -2423,7 +2426,7 @@
   }
   function roamEnd(r, won) {
     if (!r) return;
-    if (won) { ROAM = ROAM.filter(function (x) { return x !== r; }); RESP.push({ map: r.map, t: 30 }); } else { r.cool = 4; r.ch = 0; }
+    if (won) { ROAM = ROAM.filter(function (x) { return x !== r; }); } else { r.cool = 4; r.ch = 0; }
   }
   function roamStep(r, m) {
     var ds = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, dx = U.x - r.x, dy = U.y - r.y, dist = Math.abs(dx) + Math.abs(dy), order = [], i, v, nx, ny;
@@ -2543,7 +2546,7 @@
     cx = Math.round(cx); cy = Math.round(cy); CAM.x = cx; CAM.y = cy;
     g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH);
     var x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS), x, y;
-    for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue; drawTile(m, m.t[y][x], x * TS - cx, y * TS - cy); }
+    for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) { var ft = fillT(m); if (ft != null) { try { drawTile(m, ft, x * TS - cx, y * TS - cy); } catch (e) {} } continue; } drawTile(m, m.t[y][x], x * TS - cx, y * TS - cy); }
     trailPush(); trailFx(cx, cy);
     var ents = [{ y: U.ry, p: true }]; xPetEnt(ents);
     NPCS.forEach(function (n) { if (n.map === U.map) ents.push({ y: n.ry, n: n }); }); ROAM.forEach(function (r) { if (r.map === U.map) ents.push({ y: r.ry, r: r }); });
@@ -2619,7 +2622,7 @@
     battleBg(); g.save(); g.translate(BOX, 0); drawBattle2(); g.restore();
   }
   function drawBattle2() {
-    var d = B.def, sp = B.flash > 0 ? SPRW[d.spr] : SPR[d.spr], w = sp.width, h = sp.height, ep = enemyPose(), hp = heroPose(), it = B.intro, i;
+    var d = B.def, sp = B.flash > 0 ? SPRW[d.spr] : (SPRB2[d.spr] && Math.floor(B.t * 3) % 2 ? SPRB2[d.spr] : SPR[d.spr]), w = sp.width, h = sp.height, ep = enemyPose(), hp = heroPose(), it = B.intro, i;
     var bob = Math.sin(B.t * (d.fly ? 5 : 2.5)) * (d.fly ? 5 : 1.5), ex = 150 + (B.shake > 0 ? rnd(-3, 3) * B.shake * 4 : 0), gy = 92, fy = d.fly ? -16 : 0;
     var alpha = B.over === 'win' ? clamp(1 - B.dead * 1.4, 0, 1) : 1;
     g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(ex + ep.dx, gy + 1, w * 0.45 * ep.sx, 4, 0, 0, TAU); g.fill();
@@ -2845,7 +2848,7 @@
   function isVila(id) { var m = MAPS[id]; return !!m && !m.enc; }
   var arrowOn = load('cr-seta', true);
   function wrapTxt(q, s, w) { var ws = s.split(' '), out = [], cur = ''; ws.forEach(function (x) { var t = cur ? cur + ' ' + x : x; if (q.measureText(t).width > w && cur) { out.push(cur); cur = x; } else cur = t; }); if (cur) out.push(cur); return out.slice(0, 2); }
-  function mapPanel(box) {
+  function mapPanelOld(box) {
     xe('h2', '', 'Mapa do mundo', box);
     var ids = ORD.filter(function (id) { return MAPS[id]; }); if (F.vis && F.vis.gruta) ids.push('gruta');
     var cols = 6, rows = Math.ceil(ids.length / cols), W = 660, RH = 66, HH = rows * RH + 12, CWD = (W - 20) / cols;
@@ -3387,6 +3390,7 @@
   }
   var xT = 0;
   function xTick(dt) {
+    if (zoomH() !== ZL) fit(); miniTick();
     if (!H || !U) return;
     if (scene === 'world' || scene === 'dialog') petTick(dt);
     if (TAPM) { TAPM.t -= dt; if (TAPM.t <= 0) TAPM = null; }
@@ -3413,6 +3417,176 @@
     scene = 'capa'; $('capa').hidden = false; $('title').hidden = true; $('capaGo').focus({ preventScroll: true });
   }
 
+
+  /* ================= ZOOM, LATERAIS, MINIMAPA E MAPA ILUSTRADO ================= */
+  /* zoom: fora das batalhas o jogo mostra 14 tiles de altura (antes 11) */
+  var ZL = 0;
+  function zoomH() { return (B || scene === 'title' || scene === 'cut' || scene === 'end' || scene === 'capa') ? 176 : 224; }
+
+  /* preenche o que fica fora do mapa com o "tile de borda" (árvores, paredes...), em vez de preto */
+  function fillT(m) {
+    if (m._fill !== undefined) return m._fill;
+    var cnt = {}, cs = {}, x, y, t, best = null, bs = null, bn = 0, bsn = 0;
+    function see(t) { cnt[t] = (cnt[t] || 0) + 1; if (SOLID[t]) cs[t] = (cs[t] || 0) + 1; }
+    for (x = 0; x < m.w; x++) { see(m.t[0][x]); see(m.t[m.h - 1][x]); }
+    for (y = 0; y < m.h; y++) { see(m.t[y][0]); see(m.t[y][m.w - 1]); }
+    for (t in cs) if (cs[t] > bsn) { bsn = cs[t]; bs = +t; }
+    for (t in cnt) if (cnt[t] > bn) { bn = cnt[t]; best = +t; }
+    m._fill = bs != null ? bs : best; return m._fill;
+  }
+
+  /* imagem do mapa inteiro (para o minimapa e o mapa do mundo) */
+  var MIMG = {};
+  function mapImg(id) {
+    if (MIMG[id]) return MIMG[id];
+    var m = MAPS[id]; if (!m) return null;
+    var c = document.createElement('canvas'); c.width = m.w * TS; c.height = m.h * TS;
+    var g0 = g, x, y; g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    try { for (y = 0; y < m.h; y++) for (x = 0; x < m.w; x++) drawTile(m, m.t[y][x], x * TS, y * TS); } catch (e) {}
+    g = g0; MIMG[id] = c; return c;
+  }
+
+  /* por onde o jogador já passou: um bit por tile, guardado no save (base64) */
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  function seenArr(id) {
+    var m = MAPS[id], n = m.w * m.h, s = (F.seen && F.seen[id]) || '', a = new Uint8Array(n), i, v, b;
+    for (i = 0; i < s.length; i++) { v = B64.indexOf(s[i]); for (b = 0; b < 6; b++) if (v & (1 << b)) { var k = i * 6 + b; if (k < n) a[k] = 1; } }
+    return a;
+  }
+  var SEENC = {};
+  function markSeen() {
+    if (!F || !U || !MAPS[U.map]) return;
+    var id = U.map, m = MAPS[id], a = SEENC[id] || (SEENC[id] = seenArr(id)), R = 6, x, y, ch = false;
+    for (y = Math.max(0, U.y - R); y <= Math.min(m.h - 1, U.y + R); y++) for (x = Math.max(0, U.x - R); x <= Math.min(m.w - 1, U.x + R); x++) {
+      if ((x - U.x) * (x - U.x) + (y - U.y) * (y - U.y) > R * R) continue;
+      var k = y * m.w + x; if (!a[k]) { a[k] = 1; ch = true; }
+    }
+    if (!ch) return;
+    var s = '', i, v; for (i = 0; i < a.length; i += 6) { v = 0; for (var b = 0; b < 6; b++) if (a[i + b]) v |= 1 << b; s += B64[v]; }
+    F.seen = F.seen || {}; F.seen[id] = s;
+  }
+
+  /* ---------- minimapa (canto superior direito, acompanha o herói em tempo real) ---------- */
+  var MINI = null, MQ = null;
+  function miniTick() {
+    if (!MINI) { MINI = $('mini'); if (!MINI) return; MQ = MINI.getContext('2d'); }
+    var on = !!(H && U && !B && !$('hud').hidden && scene !== 'title' && scene !== 'cut' && scene !== 'end');
+    if (MINI.hidden === on) { MINI.hidden = !on; frame.classList.toggle('hasMini', on); }
+    if (!on) return;
+    var m = MAPS[U.map], img = mapImg(U.map), q = MQ, S = MINI.width, VIEW = 22, k = S / (VIEW * TS);
+    var ox = U.rx * TS + 8 - S / k / 2, oy = U.ry * TS + 8 - S / k / 2;
+    var ft = fillT(m);
+    q.fillStyle = '#16301c'; q.fillRect(0, 0, S, S);
+    q.imageSmoothingEnabled = true;
+    q.save(); q.beginPath(); q.arc(S / 2, S / 2, S / 2 - 1, 0, TAU); q.clip();
+    q.fillStyle = ft != null && SOLID[ft] ? '#1f4a26' : '#2b5a2e'; q.fillRect(0, 0, S, S);
+    if (img) q.drawImage(img, -ox * k, -oy * k, img.width * k, img.height * k);
+    function dot(x, y, col, r) { var px = ((x + 0.5) * TS - ox) * k, py = ((y + 0.5) * TS - oy) * k; q.fillStyle = col; q.beginPath(); q.arc(px, py, r, 0, TAU); q.fill(); q.strokeStyle = 'rgba(0,0,0,.6)'; q.lineWidth = 1; q.stroke(); }
+    m.exits.forEach(function (e) { dot(e.x, e.y, '#ffd36a', 3); });
+    NPCS.forEach(function (n) { if (n.map === U.map) dot(n.rx, n.ry, '#ffffff', 2.6); });
+    ROAM.forEach(function (r) { if (r.map === U.map) dot(r.rx, r.ry, '#ff4d4d', 2.8); });
+    var T = goalTarget && goalTarget();
+    if (T && T.map === U.map) { var gx = ((T.x + 0.5) * TS - ox) * k, gy = ((T.y + 0.5) * TS - oy) * k; q.fillStyle = '#ffd36a'; q.font = 'bold 14px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('★', clamp(gx, 10, S - 10), clamp(gy, 10, S - 10)); }
+    /* herói: seta dourada apontando para onde olha */
+    var a = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 }[U.dir] || 0;
+    q.translate(S / 2, S / 2); q.rotate(a); q.fillStyle = '#ffd36a'; q.strokeStyle = '#1a1206'; q.lineWidth = 1.5;
+    q.beginPath(); q.moveTo(8, 0); q.lineTo(-5, -5.5); q.lineTo(-2.5, 0); q.lineTo(-5, 5.5); q.closePath(); q.fill(); q.stroke();
+    q.restore();
+    q.strokeStyle = '#f0cf7a'; q.lineWidth = 3; q.beginPath(); q.arc(S / 2, S / 2, S / 2 - 2, 0, TAU); q.stroke();
+  }
+
+  /* ---------- mapa do mundo ilustrado (menu) ---------- */
+  function mapPanel(box) {
+    xe('h2', '', 'Mapa do mundo', box);
+    var ids = ORD.filter(function (id) { return MAPS[id]; }); if (F.vis && F.vis.gruta) ids.push('gruta');
+    var cols = 5, rows = Math.ceil(ids.length / cols), W = 660, RH = 128, HH = rows * RH + 20, CWD = (W - 20) / cols;
+    var c = xe('canvas', 'wmap', null, box); c.width = W; c.height = HH; var q = c.getContext('2d'), T = goalTarget(), R = rng(7);
+    var pos = ids.map(function (id, i) { var r = Math.floor(i / cols), k = i % cols; if (r % 2) k = cols - 1 - k; return { id: id, x: 10 + k * CWD + CWD / 2 + (R() - 0.5) * 16, y: 14 + r * RH + 46 + (R() - 0.5) * 10 }; });
+    /* chão: grama com variação */
+    q.fillStyle = '#4f8a3c'; q.fillRect(0, 0, W, HH);
+    var i, j;
+    for (i = 0; i < 900; i++) { q.fillStyle = R() < 0.5 ? 'rgba(40,90,40,.35)' : 'rgba(120,170,80,.25)'; q.fillRect(R() * W, R() * HH, 2 + R() * 5, 2 + R() * 3); }
+    /* trilha entre as regiões, na ordem da aventura */
+    function trail(w, col) {
+      q.strokeStyle = col; q.lineWidth = w; q.lineCap = 'round'; q.lineJoin = 'round'; q.beginPath();
+      pos.forEach(function (p, i) {
+        if (!i) { q.moveTo(p.x, p.y); return; }
+        var o = pos[i - 1], mx = (o.x + p.x) / 2, my = (o.y + p.y) / 2, bend = (i % 2 ? 1 : -1) * 18;
+        if (Math.abs(o.y - p.y) > 20) q.quadraticCurveTo(mx + bend * 2, my, p.x, p.y); else q.quadraticCurveTo(mx, my + bend, p.x, p.y);
+      });
+      q.stroke();
+    }
+    trail(16, '#8a6a3a'); trail(11, '#d9b77a');
+    /* pinheiros e pedras espalhados longe da trilha */
+    function nearNode(x, y) { return pos.some(function (p) { return Math.abs(p.x - x) < CWD * 0.46 && Math.abs(p.y - y) < 64; }); }
+    for (i = 0; i < 170; i++) {
+      var tx = R() * W, ty = R() * HH; if (nearNode(tx, ty)) continue;
+      if (R() < 0.82) { var s = 7 + R() * 7; q.fillStyle = '#5a3a1e'; q.fillRect(tx - 1.5, ty, 3, s * 0.5); for (j = 0; j < 3; j++) { q.fillStyle = j % 2 ? '#2f6b34' : '#255a2c'; q.beginPath(); q.moveTo(tx, ty - s * 1.4 + j * s * 0.45); q.lineTo(tx - s * (0.55 + j * 0.18), ty + j * s * 0.2 - s * 0.2); q.lineTo(tx + s * (0.55 + j * 0.18), ty + j * s * 0.2 - s * 0.2); q.closePath(); q.fill(); } }
+      else { q.fillStyle = '#c9c4b8'; q.beginPath(); q.ellipse(tx, ty, 5 + R() * 4, 3.5 + R() * 2, 0, 0, TAU); q.fill(); q.fillStyle = 'rgba(0,0,0,.18)'; q.fillRect(tx - 4, ty + 2, 8, 2); }
+    }
+    /* cada região: miniatura do mapa de verdade; o que ainda não foi explorado fica borrado */
+    pos.forEach(function (p) {
+      var m = MAPS[p.id], vis = !!(F.vis && F.vis[p.id]), vil = isVila(p.id), cur = p.id === U.map, bw = CWD - 18, bh = 70, x = Math.round(p.x - bw / 2), y = Math.round(p.y - bh / 2);
+      var bo = BOSSES.filter(function (b) { return b.map === p.id; })[0], bdead = bo ? !!F[bo.f] : (p.id === 'caverna' ? !!F.boss : null);
+      if (p.id === 'caverna') bo = { f: 'boss' };
+      q.save();
+      q.fillStyle = 'rgba(0,0,0,.35)'; q.fillRect(x + 3, y + 4, bw, bh);
+      q.beginPath(); if (q.roundRect) q.roundRect(x, y, bw, bh, 8); else q.rect(x, y, bw, bh); q.clip();
+      var img = mapImg(p.id), sc = Math.max(bw / img.width, bh / img.height), iw = img.width * sc, ih = img.height * sc;
+      if (!vis) q.filter = 'blur(4px) saturate(.5) brightness(.6)';
+      q.drawImage(img, x + (bw - iw) / 2, y + (bh - ih) / 2, iw, ih); q.filter = 'none';
+      if (vis) {
+        /* névoa nas partes por onde o jogador ainda não andou */
+        var a = SEENC[p.id] || (SEENC[p.id] = seenArr(p.id)), fc = document.createElement('canvas'); fc.width = m.w; fc.height = m.h;
+        var fq = fc.getContext('2d'), id2 = fq.createImageData(m.w, m.h);
+        for (j = 0; j < a.length; j++) { id2.data[j * 4] = 20; id2.data[j * 4 + 1] = 28; id2.data[j * 4 + 2] = 40; id2.data[j * 4 + 3] = a[j] ? 0 : 170; }
+        fq.putImageData(id2, 0, 0); q.imageSmoothingEnabled = true; q.filter = 'blur(2px)';
+        q.drawImage(fc, x + (bw - iw) / 2, y + (bh - ih) / 2, iw, ih); q.filter = 'none';
+      } else {
+        q.fillStyle = 'rgba(10,14,30,.35)'; q.fillRect(x, y, bw, bh);
+        q.font = '800 34px ' + FONT; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = 'rgba(255,255,255,.85)'; q.fillText('?', p.x, p.y + 2);
+      }
+      q.restore();
+      q.lineWidth = cur ? 4 : 2.5; q.strokeStyle = cur ? '#ffd36a' : !vis ? 'rgba(244,236,210,.45)' : vil ? '#e9b84a' : '#f4ecd2';
+      q.beginPath(); if (q.roundRect) q.roundRect(x, y, bw, bh, 8); else q.rect(x, y, bw, bh); q.stroke();
+      /* nome numa plaquinha */
+      q.font = '700 11px ' + FONT; q.textAlign = 'center'; q.textBaseline = 'middle';
+      var L = vis ? wrapTxt(q, m.name, bw + 6) : ['???'], lh = 13, ph = L.length * lh + 6, py = y + bh + 4;
+      var lw = Math.min(bw + 14, Math.max.apply(null, L.map(function (s) { return q.measureText(s).width; })) + 14);
+      q.fillStyle = vil && vis ? 'rgba(90,60,16,.92)' : 'rgba(14,22,52,.9)'; q.beginPath(); if (q.roundRect) q.roundRect(p.x - lw / 2, py, lw, ph, 5); else q.rect(p.x - lw / 2, py, lw, ph); q.fill();
+      q.fillStyle = vis ? '#fbf8ee' : 'rgba(201,210,247,.7)';
+      L.forEach(function (s, i) { q.fillText(s, p.x, py + 3 + lh / 2 + i * lh); });
+      if (LVREQ[p.id]) { q.font = '700 9px ' + FONT; q.fillStyle = '#ffe9a8'; q.fillText('nível ' + LVREQ[p.id], p.x, py + ph + 7); }
+      q.font = '700 15px ' + FONT;
+      if (bo && vis) { q.textAlign = 'right'; q.fillStyle = bdead ? '#7be08a' : '#ff6b6b'; q.strokeStyle = '#000'; q.lineWidth = 3; q.strokeText(bdead ? '✓' : '☠', x + bw - 4, y + 11); q.fillText(bdead ? '✓' : '☠', x + bw - 4, y + 11); }
+      if (T && T.map === p.id) { q.textAlign = 'left'; q.fillStyle = '#ffd36a'; q.strokeStyle = '#000'; q.lineWidth = 3; q.strokeText('★', x + 4, y + 11); q.fillText('★', x + 4, y + 11); }
+      if (cur) {
+        q.textAlign = 'center'; q.font = '800 10px ' + FONT; var tw = q.measureText('VOCÊ').width + 12;
+        q.fillStyle = '#ffd36a'; q.beginPath(); if (q.roundRect) q.roundRect(p.x - tw / 2, y - 17, tw, 14, 4); else q.rect(p.x - tw / 2, y - 17, tw, 14); q.fill();
+        q.fillStyle = '#2a1a06'; q.fillText('VOCÊ', p.x, y - 9.5);
+      }
+    });
+    xe('p', 'note', 'Molduras douradas: vilas · ★ objetivo · ☠ chefe vivo · ✓ chefe vencido · ? região ainda não descoberta · partes escuras: onde você ainda não andou', box);
+    xe('p', 'note', 'Você está em: ' + MAPS[U.map].name + '. Objetivo: ' + mainGoal() + '.', box);
+    var ab = pbtn(box, arrowOn ? 'Seta do objetivo: ligada' : 'Seta do objetivo: desligada', 'btn ghost', function () { arrowOn = !arrowOn; store('cr-seta', arrowOn); ab.textContent = arrowOn ? 'Seta do objetivo: ligada' : 'Seta do objetivo: desligada'; });
+    pclose(box);
+  }
+
+  /* ---------- lobos de corpo inteiro também na batalha (o mesmo desenho do mapa, maior) ---------- */
+  var SPRB2 = {};
+  ['lobo', 'lobosom', 'lobogelo'].forEach(function (k) {
+    var a = PIXM[k]; if (!a) return; var au = SPR[k] && SPR[k].aura;
+    SPR[k] = mkPix({ sc: 5, pal: a.pal, glow: [], rows: a.rows, aura: au }); SPRW[k] = mkPix({ sc: 5, pal: a.pal, glow: [], rows: a.rows }, true);
+    var R0 = a.rows;
+    SPRB2[k] = mkPix({ sc: 5, pal: a.pal, glow: [], aura: au, rows: ['..b.b............', '.bdbdb...........', '.baaaab..........', 'bbafaaabbbbbbbbbb', 'bcaaaaaaaaaaaaaab', '.bbwwaaaaaaaaabb.'].concat(R0.slice(6)) });
+  });
+
+  /* ---------- monstros voltam só quando o jogador sai da área e volta ---------- */
+  function respawnArea(id) {
+    var m = MAPS[id]; if (!m || !m.enc) return;
+    ROAM = ROAM.filter(function (r) { return r.map !== id; });
+    var n = clamp(Math.round(m.w * m.h / 110), 3, 7), i; for (i = 0; i < n; i++) spawnOne(id);
+  }
 
   /* ================= ENTRADA ================= */
   var DIRS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
@@ -3486,8 +3660,8 @@
     var aw = stage.clientWidth, ah = (stage.clientHeight || window.innerHeight) - (padOn ? ph : 0);
     if (!aw || ah <= 0) return;
     /* tela cheia: a altura lógica fica em 11 tiles e a largura cresce com a janela (até 20 tiles) */
-    var nw = 240, nh = 176, w = aw, h = ah;
-    if (aw / ah < 240 / 176) nh = clamp(Math.round(240 * ah / aw), 176, 480); else nw = clamp(Math.round(176 * aw / ah), 240, 640);
+    var LH = zoomH(), LW = Math.round(LH * 240 / 176), nw = LW, nh = LH, w = aw, h = ah; ZL = LH;
+    if (aw / ah < LW / LH) nh = clamp(Math.round(LW * ah / aw), LH, 640); else nw = clamp(Math.round(LH * aw / ah), LW, 900);
     if (nw !== CW || nh !== CH) { CW = nw; CH = nh; VW = CW / TS; VH = CH / TS; cv.width = CW; cv.height = CH; g.imageSmoothingEnabled = false; }
     BOX = Math.round((CW - 240) / 2);
     frame.style.width = w + 'px'; frame.style.height = h + 'px';
