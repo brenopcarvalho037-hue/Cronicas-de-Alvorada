@@ -347,6 +347,65 @@
   .hl.near::after { content: ""; width: 0; height: 0; margin-top: .15em; border: .4em solid transparent; border-top-color: #ffd36a; border-bottom: 0; }
   .hl.inn.near::after { border-top-color: #a8b8ff; }
   @keyframes hlb { 50% { transform: translateY(-.15em); } }
+  /* v5 · analógico fixo no canto */
+  .joy { position: relative; height: var(--padh); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .joyb { position: absolute; inset: 7%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(46, 70, 170, .75), rgba(11, 20, 66, .9)); border: 3px solid var(--edge); box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .35), 0 3px 0 rgba(0, 0, 0, .4); }
+  .joy.on .joyb { border-color: var(--gold); }
+  .jt { position: absolute; width: 0; height: 0; border: 7px solid transparent; opacity: .55; }
+  .jt.u { left: 50%; top: 6%; margin-left: -7px; border-bottom-color: var(--edge); border-top: 0; }
+  .jt.d { left: 50%; bottom: 6%; margin-left: -7px; border-top-color: var(--edge); border-bottom: 0; }
+  .jt.l { top: 50%; left: 6%; margin-top: -7px; border-right-color: var(--edge); border-left: 0; }
+  .jt.r { top: 50%; right: 6%; margin-top: -7px; border-left-color: var(--edge); border-right: 0; }
+  .joyk { position: absolute; left: 31%; top: 31%; width: 38%; height: 38%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 38% 32%, #fff8e0, #f0cf7a 55%, #b8862a); border: 3px solid #1a1206; box-shadow: 0 4px 0 rgba(0, 0, 0, .45); transition: transform .12s ease-out; }
+  .joy.on .joyk { transition: none; }
+  /* v5 · saves */
+  #slotRow { margin: .2em 0 .5em; }
+  .slothead { font-family: var(--tfont); color: var(--gold); font-size: .8em; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2em; }
+  .slotchips { display: flex; gap: .35em; }
+  .slotc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .05em; padding: .3em 0; font: inherit; color: var(--dim); background: rgba(0, 0, 0, .3); border: .12em dashed var(--edge); border-radius: .45em; cursor: pointer; }
+  .slotc b { font-size: 1.1em; color: var(--ink); } .slotc small { font-size: .68em; }
+  .slotc.has { border-style: solid; background: rgba(26, 44, 122, .7); color: var(--ink); }
+  .slotc[aria-pressed="true"] { outline: .16em solid var(--gold); outline-offset: .06em; background: rgba(120, 90, 20, .55); }
+  .slotinfo { margin: .35em 0 .1em; }
+  .slotdel { font: inherit; font-size: .78em; background: none; border: 0; color: #ff9b8a; text-decoration: underline; cursor: pointer; padding: 0; margin-bottom: .3em; }
+  .slotbox { border: .12em solid var(--edge); border-radius: .5em; padding: .45em .6em; margin: .35em 0; background: rgba(0, 0, 0, .22); }
+  .slotbox.cur { border-color: var(--gold); background: rgba(120, 90, 20, .3); }
+  .slott b { color: var(--gold); } .slota { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .35em; } .slota .btn { width: auto; flex: 1; margin: 0; font-size: .85em; padding: .35em .5em; }
+  .pvh { font-size: .92em; color: var(--gold); margin: .7em 0 .1em; }
+  /* v5 · ícone das armas na loja */
+  .scard.hasico { position: relative; padding-left: 2.9em; }
+  .scard .wico { position: absolute; left: .45em; top: 50%; transform: translateY(-50%); height: 2.9em; width: auto; image-rendering: pixelated; background: rgba(0, 0, 0, .25); border-radius: .3em; }
+  /* v5 · corpo */
+  .sxrow { display: flex; align-items: center; gap: .4em; margin: .1em 0 .45em; }
+  .sxl { font-size: .85em; color: var(--dim); margin-right: .2em; }
+  .sxb { font: inherit; font-size: .85em; font-weight: 700; color: var(--ink); background: rgba(0, 0, 0, .3); border: .12em solid var(--edge); border-radius: .4em; padding: .25em .8em; cursor: pointer; }
+  .sxb[aria-pressed="true"] { background: var(--gold); color: #1a1206; border-color: var(--gold); }
+  /* v5 · nomes animados */
+  .nm { display: inline-block; font-weight: 800; text-shadow: none !important; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; background-size: 220% 100%; animation: nmMove 2.6s linear infinite; }
+  @keyframes nmMove { from { background-position: 0 0; } to { background-position: 220% 0; } }
+  @keyframes nmPulse { 0%, 100% { filter: drop-shadow(0 0 .12em var(--nmg)); } 50% { filter: drop-shadow(0 0 .42em var(--nmg)); } }
+  .nm-ouro { --nmg: rgba(255, 211, 106, .8); background-image: linear-gradient(100deg, #b8862a 0%, #ffd36a 30%, #fffbe8 42%, #ffd36a 54%, #b8862a 100%); animation: nmMove 2.2s linear infinite, nmPulse 2.2s ease-in-out infinite; }
+  .nm-gelo { --nmg: rgba(127, 208, 255, .8); background-image: linear-gradient(100deg, #7fd0ff, #ffffff, #b8e2ff, #4a9ad8, #e4f6ff, #7fd0ff); animation: nmMove 3s linear infinite, nmPulse 3s ease-in-out infinite; }
+  .nm-veneno { --nmg: rgba(90, 255, 58, .7); background-image: linear-gradient(100deg, #3a8a1a, #9be070, #5aff3a, #c8f08a, #3a8a1a); background-size: 220% 100%; animation: nmMove 1.8s linear infinite, nmPulse 1.2s ease-in-out infinite; }
+  .nm-fogo { --nmg: rgba(255, 106, 26, .9); background-image: linear-gradient(0deg, #ff2a1a 0%, #ff8a3a 45%, #ffe066 80%, #fff6c0 100%); background-size: 100% 200%; animation: nmFire 0.9s ease-in-out infinite alternate, nmPulse .6s ease-in-out infinite; }
+  @keyframes nmFire { from { background-position: 0 0; } to { background-position: 0 100%; } }
+  .nm-neon { --nmg: rgba(255, 79, 210, 1); background-image: linear-gradient(90deg, #ff4fd2, #ffb0f0, #ff4fd2); animation: nmMove 2s linear infinite, nmPulse 1s ease-in-out infinite; }
+  .nm-arco { --nmg: rgba(255, 255, 255, .5); background-image: linear-gradient(90deg, #ff4d4d, #ffb84d, #fff04d, #5dff6a, #4dd2ff, #9a6bff, #ff4dd2, #ff4d4d); animation: nmMove 2.4s linear infinite, nmPulse 2.4s ease-in-out infinite; }
+  .nm-galaxia { --nmg: rgba(154, 107, 255, .9); background-image: radial-gradient(circle at 20% 40%, #fff 0 2%, transparent 3%), radial-gradient(circle at 70% 60%, #fff 0 2%, transparent 3%), linear-gradient(90deg, #2a1a6a, #9a6bff, #4dd2ff, #ff4fd2, #2a1a6a); animation: nmMove 4s linear infinite, nmPulse 2s ease-in-out infinite; }
+  .nm-aurora { --nmg: rgba(93, 255, 200, .8); background-image: linear-gradient(90deg, #3affb0, #4dd2ff, #9a6bff, #ff8ad8, #3affb0); animation: nmMove 3.5s ease-in-out infinite alternate, nmPulse 3s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .nm { animation: none !important; } }
+  #htag { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; font-size: 15px; font-weight: 800; white-space: nowrap; text-shadow: none; }
+  #htag .nm { filter: drop-shadow(0 .08em 0 rgba(0, 0, 0, .9)) drop-shadow(0 0 .2em var(--nmg)); }
+  .nmpv { display: block; margin: .1em 0; }
+  /* v5 · coleção */
+  canvas.room { display: block; width: 100%; max-width: 40em; margin: .3em auto .5em; image-rendering: pixelated; border: .14em solid var(--edge); border-radius: .4em; background: #000; }
+  .colg .bc.card { border: .14em solid var(--rc); box-shadow: inset 0 0 .6em color-mix(in srgb, var(--rc) 35%, transparent); }
+  .colg .bc.card.un, .colg .bc.est.un { opacity: .55; }
+  .colg .bc.card.r3.own { animation: cardShine 2.4s ease-in-out infinite; }
+  @keyframes cardShine { 50% { box-shadow: inset 0 0 1.1em color-mix(in srgb, var(--rc) 60%, transparent), 0 0 .5em var(--rc); } }
+  .colg .bc.est.own img { filter: drop-shadow(0 .25em 0 #c8a04a); }
+  .navrow.wrap { flex-wrap: wrap; }
 
   #hudR #mapBtn { font: inherit; font-size: .78em; font-weight: 700; color: var(--ink); cursor: pointer; padding: .25em .7em; }
 </style>
@@ -1608,9 +1667,9 @@
       }, false).dataset.k = k;
     });
     var cl = CLS[H.cls];
-    if (H.wLv < GL()) { var wp = [120, 400, 750, 1500, 2600, 4200][H.wLv], wn = cl.w[H.wLv + 1]; row(wn, '+' + (WEAP[H.wLv + 1] - WEAP[H.wLv]) + ' de poder', wp + ' G', function () { buyGear('w', wp); }).dataset.k = 'w'; }
+    if (H.wLv < GL()) { var wp = WPR[H.wLv], wn = cl.w[H.wLv + 1]; row(wn, '+' + (WEAP[H.wLv + 1] - WEAP[H.wLv]) + ' de poder', wp + ' G', function () { buyGear('w', wp); }).dataset.k = 'w'; }
     else { row(cl.w[H.wLv], 'equipada' + (SHT > 3 ? ', melhor arma' : ''), '—', function () {}, true); }
-    if (H.aLv < GL()) { var ap = [100, 350, 700, 1400, 2400, 3800][H.aLv], an = ARMN[H.aLv + 1]; row(an, '+' + (ARM[H.aLv + 1] - ARM[H.aLv]) + ' de defesa', ap + ' G', function () { buyGear('a', ap); }).dataset.k = 'a'; }
+    if (H.aLv < GL()) { var ap = APR[H.aLv], an = ARMN[H.aLv + 1]; row(an, '+' + (ARM[H.aLv + 1] - ARM[H.aLv]) + ' de defesa', ap + ' G', function () { buyGear('a', ap); }).dataset.k = 'a'; }
     else { row(ARMN[H.aLv], 'equipada' + (SHT > 3 ? ', melhor armadura' : ''), '—', function () {}, true); }
     extraShop(row); accShop(row, box); wardrobeShop(row, box);
     var sep = document.createElement('div'); sep.className = 'sep'; box.appendChild(sep);
@@ -1620,7 +1679,7 @@
   function focusKey(k) { var b = $('shopBox').querySelector('[data-k="' + k + '"]'); if (b && !b.disabled) b.focus({ preventScroll: true }); else { var f = $('shopBox').querySelector('.opt:not(:disabled)'); if (f) f.focus({ preventScroll: true }); } }
   function buyGear(kind, price) {
     if (H.gold < price) { SFX.no(); toast('Ouro insuficiente'); return; }
-    H.gold -= price; if (kind === 'w') H.wLv++; else H.aLv++; SFX.buy(); SFX.equip(); toast(kind === 'w' ? 'Nova arma equipada!' : 'Nova armadura equipada!'); renderShop(); focusKey(kind);
+    H.gold -= price; if (kind === 'w') { H.wLv++; H.wpn = ''; } else H.aLv++; SFX.buy(); SFX.equip(); toast(kind === 'w' ? 'Nova arma equipada!' : 'Nova armadura equipada!'); renderShop(); focusKey(kind);
   }
 
   /* ================= MENU ================= */
@@ -1635,7 +1694,7 @@
       var a = document.createElement('span'); a.textContent = p[0]; var b = document.createElement('span'); b.textContent = p[1]; st.appendChild(a); st.appendChild(b);
     });
     box.appendChild(st);
-    var eq = document.createElement('div'); eq.className = 'note'; eq.textContent = 'Arma: ' + CLS[H.cls].w[H.wLv] + ' · Armadura: ' + ARMN[H.aLv] + (H.bLv ? ' · Arco: ' + BOWN[H.bLv] + ' (flechas ' + H.inv.arrow + '/' + H.inv.farrow + '/' + H.inv.rarrow + ')' : '') + (H.rq ? ' · Relíquia: ' + RELICS[H.rq].n : '') + (H.acc && ACCI[H.acc] ? ' · Acessório: ' + ACCI[H.acc].n : '') + (H.pet && PETS[H.pet] ? ' · Mascote: ' + PETS[H.pet].n : ''); box.appendChild(eq);
+    var eq = document.createElement('div'); eq.className = 'note'; eq.textContent = 'Arma: ' + wName() + ' · Armadura: ' + ARMN[H.aLv] + (H.bLv ? ' · Arco: ' + BOWN[H.bLv] + ' (flechas ' + H.inv.arrow + '/' + H.inv.farrow + '/' + H.inv.rarrow + ')' : '') + (H.rq ? ' · Relíquia: ' + RELICS[H.rq].n : '') + (H.acc && ACCI[H.acc] ? ' · Acessório: ' + ACCI[H.acc].n : '') + (H.pet && PETS[H.pet] ? ' · Mascote: ' + PETS[H.pet].n : ''); box.appendChild(eq);
     var sk = document.createElement('div'); sk.className = 'note'; sk.style.marginTop = '.3em'; sk.textContent = 'Habilidades: ' + mySkills().map(function (s) { return s.n; }).join(', '); box.appendChild(sk);
     var qn = document.createElement('div'); qn.className = 'note'; qn.style.marginTop = '.3em';
     var ql = Object.keys(F.q).filter(function (k) { return F.q[k] === 1; }).map(function (k) { return QD[k].n + ': ' + QD[k].d; });
@@ -1654,7 +1713,7 @@
     ['potion', 'super', 'elixir', 'ether', 'ether2'].forEach(function (k) { if (H.inv[k] > 0 || k === 'potion' || k === 'ether') use(k); });
     var sep2 = document.createElement('div'); sep2.className = 'sep'; box.appendChild(sep2);
     var mg = document.createElement('div'); mg.className = 'mgrid'; box.appendChild(mg);
-    [['Atributos' + (H.pts ? ' (' + H.pts + ' pts)' : ''), 'pts'], ['Aparência', 'look'], ['Relíquias', 'rel'], ['Acessórios', 'acc'], ['Mapa do mundo', 'map'], ['Bestiário', 'best'], ['Conquistas (' + achCount() + '/' + ACH.length + ')', 'ach'], ['Mascote', 'pet'], ['Missões', 'mis'], ['Visual do menu', 'ui'], [VISIT ? 'Criar conta' : 'Minha conta', 'conta']].concat(VISIT ? [] : [['Código do save', 'code']]).concat([['Tutorial', 'tut']]).forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = p[0]; b.addEventListener('click', function () { if (p[1] === 'tut') { openTut('menu'); return; } if (XPAN[p[1]]) { openPanel(XPAN[p[1]], 'menu', XWIDE[p[1]]); return; } MT = p[1]; MF = ''; renderMenu(); }); mg.appendChild(b); });
+    [['Atributos' + (H.pts ? ' (' + H.pts + ' pts)' : ''), 'pts'], ['Aparência', 'look'], ['Relíquias', 'rel'], ['Acessórios', 'acc'], ['Mapa do mundo', 'map'], ['Bestiário', 'best'], ['Conquistas (' + achCount() + '/' + ACH.length + ')', 'ach'], ['Mascote', 'pet'], ['Missões', 'mis'], ['Coleção', 'colec'], ['Visual do menu', 'ui'], [VISIT ? 'Criar conta' : 'Minha conta', 'conta']].concat(VISIT ? [] : [['Código do save', 'code'], ['Saves (em uso: ' + SLOT + ')', 'slots']]).concat([['Privacidade e dados', 'priv'], ['Tutorial', 'tut']]).forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = p[0]; b.addEventListener('click', function () { if (p[1] === 'tut') { openTut('menu'); return; } if (XPAN[p[1]]) { openPanel(XPAN[p[1]], 'menu', XWIDE[p[1]]); return; } MT = p[1]; MF = ''; renderMenu(); }); mg.appendChild(b); });
     var sv = document.createElement('button'); sv.type = 'button'; sv.className = 'btn'; sv.textContent = VISIT ? 'Criar conta para salvar' : 'Salvar jogo';
     sv.addEventListener('click', function () { if (VISIT) { AP.step = 'email'; openPanel(acctPanel, 'menu'); return; } toast(saveGame() ? 'Jogo salvo' : 'Não foi possível salvar neste navegador'); }); box.appendChild(sv);
     var sd = document.createElement('button'); sd.type = 'button'; sd.className = 'btn ghost'; sd.textContent = muted ? 'Som: desligado' : 'Som: ligado';
@@ -2054,7 +2113,7 @@
   }
   /* equipamento de cada classe, no mapa: mago (chapéu, túnica, cajado), guerreiro (faixa, espada, escudo), ladino (capuz, máscara, adagas) */
   function classGear(rc, p, dir, bob, al) {
-    var G = GEAR[p.cls]; if (!G) return;
+    var G = wGear(p); if (!G) return;
     var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3), up = dir === 'up', L = dir === 'left', Rt = dir === 'right', i;
     if (p.cls === 'mago') {
       rc(shade(p.body, -0.12), 3, 12 + bob, 10, 2); rc(G.tr, 3, 13 + bob, 10, 1);
@@ -2084,7 +2143,7 @@
   }
   /* equipamento da classe visto de costas, na batalha (grade de 13 de largura) */
   function classGearBack(r, p, al) {
-    var G = GEAR[p.cls]; if (!G) return; var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3);
+    var G = wGear(p); if (!G) return; var hd = p.hd || (p.o ? p.o.gear : G.hd), dk = shade(hd, -0.3);
     if (p.cls === 'mago') { r(shade(p.body, -0.12), 2, 12, 9, 3); r(G.tr, 2, 14, 9, 1); r(hd, 0, 0, 13, 2); r(dk, 1, 1, 11, 1); r(hd, 3, -2, 7, 2); r(G.tr, 3, -1, 7, 1); r(hd, 4, -4, 5, 2); r(hd, 5, -6, 3, 2); r(hd, 7, -7, 3, 1); r(hd, 9, -8, 2, 1); }
     else if (p.cls === 'guerreiro') { if (al < 2) { r(hd, 3, 2, 7, 1); r(hd, 5, 3, 1, 3); r(hd, 7, 3, 1, 2); } r(G.sh, 3, 7, 7, 6); r(G.tr, 3, 7, 7, 1); r(shade(G.sh, -0.3), 3, 12, 7, 1); r(G.tr, 6, 9, 1, 2); r(G.tr, 5, 10, 3, 1); }
     else { if (al < 2) { r(hd, 2, -1, 9, 8); r(dk, 6, 0, 1, 6); } r(dk, 2, 6, 9, 5); r(hd, 2, 6, 9, 1); r('#5a3a1c', 2, 10, 9, 1); }
@@ -2306,7 +2365,7 @@
     var st = $('bstat'); st.innerHTML = '';
     function line(a, b) { var r = document.createElement('div'); r.className = 'row'; var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b; r.appendChild(x); r.appendChild(y); st.appendChild(r); }
     function bar(cls, f) { var d = document.createElement('div'); d.className = 'bar ' + cls; var i = document.createElement('i'); i.style.width = Math.round(clamp(f, 0, 1) * 100) + '%'; d.appendChild(i); st.appendChild(d); }
-    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nível ' + H.lvl); line('Vida', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('Mana', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
+    line(H.name + (H.poison > 0 ? ' ☠' : ''), 'Nível ' + H.lvl); nmApply(st.lastChild.firstChild); line('Vida', H.hp + '/' + H.maxhp); bar('hp', H.hp / H.maxhp); line('Mana', H.mp + '/' + H.maxmp); bar('mp', H.mp / H.maxmp);
     line(B.name + (B.poison > 0 ? ' ☠' : '') + (B.frozen > 0 ? ' ❄' : ''), weakTxt()); bar('hp', B.hp / B.maxhp);
     var c = $('bcmd'); c.innerHTML = ''; c.className = 'win';
     function opt(label, right, fn, dis, wide) {
@@ -2667,7 +2726,8 @@
     if (dir === 'down') { g.fillRect(x + 5, y + 5 + bob, 2, 2); g.fillRect(x + 9, y + 5 + bob, 2, 2); }
     else if (dir === 'left') g.fillRect(x + 5, y + 5 + bob, 2, 2);
     else if (dir === 'right') g.fillRect(x + 9, y + 5 + bob, 2, 2);
-    if (pal.cls) classGear(arc, pal, dir, bob, al | 0);
+    sxChar(x, y, dir, pal, bob);
+    if (pal.cls) { classGear(arc, pal, dir, bob, al | 0); wMini(arc, pal, dir, bob); }
     if (pal.mn) manaFx(x + 8, y + 9, 8, 4, pal.mn, 4, 1);
   }
   function drawTile(m, id, px, py) {
@@ -2721,15 +2781,13 @@
     var lc = legc(al, p.legs); r(lc, 3, 12, 3, 4); r(lc, 7, 12, 3, 4);
     r(p.body, 2, 6, 9, 7); r('rgba(0,0,0,.2)', 2, 12, 9, 1); if (o) skinArmor(r, o, 2, 6, 9, 7); else armorTorso(r, al, 2, 6, 9, 7, true);
     r(p.skin, 3, 0, 7, 7); r(p.hair, 3, 0, 7, 5); hairX(r, p); r(p.hair, 2, 1, 1, 3); r(p.hair, 10, 1, 1, 3); if (cl !== 'mago') armorHead(r, al, 2, 0, 9, true);
-    classGearBack(r, p, al);
+    sxBack(r, p); classGearBack(r, p, al);
     if (bow) {
       var bx = ox + 13 * sc, by = y + 8 * sc; g.strokeStyle = '#8a5a2b'; g.lineWidth = 2; g.beginPath(); g.arc(bx, by, 9, -1.3, 1.3); g.stroke();
       g.strokeStyle = '#e8e8e8'; g.lineWidth = 1; g.beginPath(); g.moveTo(bx + 9 * Math.cos(-1.3), by + 9 * Math.sin(-1.3)); g.lineTo(bx + 9 * Math.cos(1.3), by + 9 * Math.sin(1.3)); g.stroke(); return;
     }
     var px = ox + 12.5 * sc, py = y + 11 * sc; g.save(); g.translate(px, py); g.rotate(ang || 0); g.translate(-px, -py);
-    if (cl === 'guerreiro') { r('#c8ccd8', 12, 1, 1, 9); r('#8a8fa0', 11, 9, 3, 1); r('#6b4423', 12, 10, 1, 3); }
-    else if (cl === 'mago') { r('#6b4423', 12, 0, 1, 14); r('#7de3ff', 11, -2, 3, 3); r('#fff', 12, -1, 1, 1); }
-    else { r('#c8ccd8', 12, 6, 1, 5); r('#6b4423', 12, 11, 1, 2); }
+    wDrawBack(r);
     g.restore();
   }
   function battleBg() {
@@ -2838,7 +2896,7 @@
     if (!H || $('hud').hidden) return;
     var s = H.name + ' · Nível ' + H.lvl + '|' + (H.title || '') + '|' + H.hp + '|' + H.maxhp + '|' + H.mp + '|' + H.maxmp + '|' + H.xp + '|' + H.gold;
     if (s === hudCache) return; hudCache = s;
-    $('hudName').textContent = H.name + ' · Nível ' + H.lvl; hudTitle();
+    hudNameSet(); hudTitle();
     $('hudHpT').innerHTML = '<span>Vida</span><span>' + H.hp + ' / ' + H.maxhp + '</span>'; $('hudMpT').innerHTML = '<span>Mana</span><span>' + H.mp + ' / ' + H.maxmp + '</span>'; $('hudXpT').innerHTML = '<span>Experiência</span><span>' + H.xp + ' / ' + need(H.lvl) + '</span>';
     $('hudHp').style.width = Math.round(H.hp / H.maxhp * 100) + '%'; $('hudMp').style.width = Math.round(H.mp / H.maxmp * 100) + '%'; $('hudXp').style.width = Math.round(H.xp / need(H.lvl) * 100) + '%';
     $('hudGold').textContent = H.gold;
@@ -3040,7 +3098,7 @@
   }
   var GC = { k: '', e: null }, CAM = { x: 0, y: 0 }, TAPM = null, PEND = null;
   function goalArrow(cx, cy) {
-    if (!arrowOn || scene !== 'world' || !F) return;
+    return;
     var T = goalTarget(); if (!T) return; var tx, ty;
     if (T.map === U.map) { tx = T.x; ty = T.y; }
     else { var k = U.map + '>' + T.map; if (GC.k !== k) { GC.k = k; GC.e = routeExit(U.map, T.map); } if (!GC.e) return; tx = GC.e.x; ty = GC.e.y; }
@@ -3627,8 +3685,6 @@
     m.exits.forEach(function (e) { dot(e.x, e.y, '#ffd36a', 3); });
     NPCS.forEach(function (n) { if (n.map === U.map) dot(n.rx, n.ry, '#ffffff', 2.6); });
     ROAM.forEach(function (r) { if (r.map === U.map) dot(r.rx, r.ry, '#ff4d4d', 2.8); });
-    var T = goalTarget && goalTarget();
-    if (T && T.map === U.map) { var gx = ((T.x + 0.5) * TS - ox) * k, gy = ((T.y + 0.5) * TS - oy) * k; q.fillStyle = '#ffd36a'; q.font = 'bold 14px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('★', clamp(gx, 10, S - 10), clamp(gy, 10, S - 10)); }
     /* herói: seta dourada apontando para onde olha */
     var a = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 }[U.dir] || 0;
     q.translate(S / 2, S / 2); q.rotate(a); q.fillStyle = '#ffd36a'; q.strokeStyle = '#1a1206'; q.lineWidth = 1.5;
@@ -3709,8 +3765,8 @@
       }
     });
     xe('p', 'note', 'Molduras douradas: vilas · ★ objetivo · ☠ chefe vivo · ✓ chefe vencido · ? região ainda não descoberta · partes escuras: onde você ainda não andou', box);
+    xe('p', 'note', 'No minimapa: ★ dourada = missão principal (ou a saída que leva até ela) · ! azul = missão secundária (quem pede, onde buscar ou a quem entregar).', box);
     xe('p', 'note', 'Você está em: ' + MAPS[U.map].name + '. Objetivo: ' + mainGoal() + '.', box);
-    var ab = pbtn(box, arrowOn ? 'Seta do objetivo: ligada' : 'Seta do objetivo: desligada', 'btn ghost', function () { arrowOn = !arrowOn; store('cr-seta', arrowOn); ab.textContent = arrowOn ? 'Seta do objetivo: ligada' : 'Seta do objetivo: desligada'; });
     pclose(box);
   }
 
@@ -4478,7 +4534,7 @@
     var box = $('shopBox'); box.innerHTML = ''; box.classList.add('shop2');
     var hd = xe('div', 'shead', null, box), h = xe('h2', '', SHN[SHS][1], hd); h.id = 'shopH'; xe('span', 'sgold', H.gold + ' G', hd);
     H.acco = H.acco || {}; var accL = ACC.filter(function (a) { return a.t <= SHT || H.acco[a.id]; }), petL = Object.keys(PETS).filter(function (k) { return PETS[k].p && PETS[k].t <= SHT; }), cosL = COS.filter(function (o) { return o.t <= SHT; });
-    var TABS = [['itens', 'Poções e itens', 1], ['equip', 'Armas e magias', 1], ['acess', 'Acessórios', accL.length], ['masc', 'Mascotes', petL.length], ['roupa', 'Guarda-roupa', cosL.length]].filter(function (t) { return t[2]; });
+    var TABS = [['itens', 'Poções e itens', 1], ['equip', 'Armas e magias', 1], ['acess', 'Acessórios', accL.length], ['masc', 'Mascotes', petL.length], ['roupa', 'Guarda-roupa', cosL.length], ['colec', 'Coleção', 1]].filter(function (t) { return t[2]; });
     if (!TABS.some(function (t) { return t[0] === SHTAB; })) SHTAB = 'itens';
     var tb = xe('div', 'stabs', null, box); tb.setAttribute('role', 'tablist');
     TABS.forEach(function (t) {
@@ -4504,10 +4560,11 @@
     } else if (SHTAB === 'equip') {
       var cl = CLS[H.cls];
       sec('Arma e armadura', 'trocam sozinhas, a nova já vem equipada');
-      if (H.wLv < GL()) { var wp = [120, 400, 750, 1500, 2600, 4200][H.wLv], wn = cl.w[H.wLv + 1]; row(wn, '+' + (WEAP[H.wLv + 1] - WEAP[H.wLv]) + ' de poder · agora: ' + cl.w[H.wLv], wp + ' G', function () { buyGear('w', wp); }).dataset.k = 'w'; }
-      else row(cl.w[H.wLv], 'equipada' + (SHT > 3 ? ' · a melhor arma' : ' · procure armas melhores em outras vilas'), '—', function () {}, true);
-      if (H.aLv < GL()) { var ap = [100, 350, 700, 1400, 2400, 3800][H.aLv], an = ARMN[H.aLv + 1]; row(an, '+' + (ARM[H.aLv + 1] - ARM[H.aLv]) + ' de defesa · agora: ' + ARMN[H.aLv], ap + ' G', function () { buyGear('a', ap); }).dataset.k = 'a'; }
-      else row(ARMN[H.aLv], 'equipada' + (SHT > 3 ? ' · a melhor armadura' : ' · procure armaduras melhores em outras vilas'), '—', function () {}, true);
+      if (H.wLv < GL()) { var wp = WPR[H.wLv], wn = cl.w[H.wLv + 1]; row(wn, '+' + (WEAP[H.wLv + 1] - WEAP[H.wLv]) + ' de poder · agora: ' + wName(), wp + ' G', function () { buyGear('w', wp); }).dataset.k = 'w'; }
+      else row(cl.w[H.wLv], 'equipada' + (SHT > 3 ? (H.wLv < 8 ? ' · as lendárias chegam na última loja, depois de vencer Malakar' : ' · a melhor arma') : ' · procure armas melhores em outras vilas'), '—', function () {}, true);
+      if (H.aLv < GL()) { var ap = APR[H.aLv], an = ARMN[H.aLv + 1]; row(an, '+' + (ARM[H.aLv + 1] - ARM[H.aLv]) + ' de defesa · agora: ' + ARMN[H.aLv], ap + ' G', function () { buyGear('a', ap); }).dataset.k = 'a'; }
+      else row(ARMN[H.aLv], 'equipada' + (SHT > 3 ? (H.aLv < 8 ? ' · as lendárias chegam na última loja, depois de vencer Malakar' : ' · a melhor armadura') : ' · procure armaduras melhores em outras vilas'), '—', function () {}, true);
+      armsShop(row, sec);
       sec('Arco, flechas e magias', 'o arco atira de longe; os tomos ensinam magias novas');
       extraShop(row);
     } else if (SHTAB === 'acess') {
@@ -4530,6 +4587,8 @@
           buyX(P.p, function () { H.pets[k] = 1; H.pet = k; SFX.equip(); toast('Novo mascote: ' + P.n + '!'); }, 'p' + k);
         }).dataset.k = 'p' + k;
       });
+    } else if (SHTAB === 'colec') {
+      colecShop(row, sec);
     } else if (SHTAB === 'roupa') {
       wardrobeShop(function (label, desc, price, fn, dis) { return row(label, desc, price, fn, dis); }, { appendChild: function (n) { var t = n.textContent.split('·'); var s = sec(t[0].trim(), (t[1] || '').trim()); return s; } });
     }
@@ -4731,11 +4790,11 @@
   function cloudQ() { if (VISIT || !ACCT || !API) return; CS.dirty = true; if (CS.timer) return; var w = CS.last ? Math.max(3000, 45000 - (Date.now() - CS.last)) : 3000; CS.timer = setTimeout(function () { cloudFlush(); }, w); }
   function cloudFlush(kp) {
     if (CS.timer) { clearTimeout(CS.timer); CS.timer = null; }
-    if (!CS.dirty || CS.busy || !ACCT || !API) return Promise.resolve(false);
-    CS.dirty = false; CS.busy = true;
+    if (!CS.dirty || CS.busy || !ACCT || !API || (SLOT > 1 && !CS.v2)) return Promise.resolve(false);
+    CS.dirty = false; CS.busy = true; var sl0 = SLOT;
     return packSave().then(function (code) {
       if (!code) return false;
-      return api('save', { t: ACCT.t, s: code, lv: H ? H.lvl : 0, mp: H && U && MAPS[U.map] ? MAPS[U.map].name : '', at: (F && F.sv) || Date.now(), kp: kp ? 1 : 0 }).then(function (j) { CS.last = Date.now(); CS.at = j.at || Date.now(); CS.st = 'ok'; return true; });
+      return api('save', { t: ACCT.t, sl: sl0, s: code, lv: H ? H.lvl : 0, mp: H && U && MAPS[U.map] ? MAPS[U.map].name : '', at: (F && F.sv) || Date.now(), kp: kp ? 1 : 0 }).then(function (j) { CS.last = Date.now(); CS.at = j.at || Date.now(); CS.st = 'ok'; return true; });
     }).catch(function (e) { CS.dirty = true; CS.st = 'erro'; if (e.code === 'auth') acctLost(); else if (!CS.timer) CS.timer = setTimeout(function () { cloudFlush(); }, 60000); return false; })
       .then(function (r) { CS.busy = false; return r; });
   }
@@ -4833,7 +4892,7 @@
       xe('p', 'note', 'Seu progresso continua guardado na conta. Para voltar, é só entrar de novo com ' + ACCT.e + '.', box);
       var sb = pbtn(box, 'Sair da conta', 'btn', function () {
         sb.disabled = true; sb.textContent = 'Saindo...'; if (H && !VISIT) saveGame();
-        cloudFlush().then(function () { try { localStorage.removeItem('cr-acc'); localStorage.removeItem(SAVE_KEY); sessionStorage.removeItem('cr-mode'); sessionStorage.removeItem('cr-capa'); } catch (e) { } ACCT = null; H = null; location.reload(); });
+        cloudFlush().then(function () { try { localStorage.removeItem('cr-acc'); for (var sn = 1; sn <= NSLOT; sn++) localStorage.removeItem(slotKey(sn)); sessionStorage.removeItem('cr-mode'); sessionStorage.removeItem('cr-capa'); } catch (e) { } ACCT = null; H = null; location.reload(); });
       });
       pbtn(box, 'Cancelar', 'btn ghost', function () { AP.step = 'conta'; drawPanel(); });
       return;
@@ -4887,7 +4946,7 @@
   function acctFinish(E) {
     if (!ACCT || !API || F.fsent) return; F.fsent = 1;
     var s = E.s;
-    api('fim', { t: ACCT.t, ti: E.got.map(function (e) { return e.n; }), nv: E.fresh.map(function (e) { return e.n; }), df: DIFF[s.diff].n, tm: fmtTime(s.time), lv: s.lvl, sc: s.sec + ' de ' + s.secT, dr: s.trk ? s.lost : -1, hn: H.name, cl: CLS[H.cls].n })
+    api('fim', { t: ACCT.t, ml: load('cr-mlfim', true) ? 1 : 0, ti: E.got.map(function (e) { return e.n; }), nv: E.fresh.map(function (e) { return e.n; }), df: DIFF[s.diff].n, tm: fmtTime(s.time), lv: s.lvl, sc: s.sec + ' de ' + s.secT, dr: s.trk ? s.lost : -1, hn: H.name, cl: CLS[H.cls].n })
       .then(function () { toast('Parabéns! Mandamos um e-mail para você.'); }, function () { F.fsent = 0; });
   }
 
@@ -4921,7 +4980,750 @@
   }
   function confirmLose() { return window.confirm('Você está como visitante: se voltar ao título, perde todo o progresso desta jornada. Voltar mesmo assim?'); }
   XPAN.conta = acctPanel; XPAN.fb = fbPanel;
-  setTimeout(acctBoot, 400);
+  setTimeout(function () { acctBoot(); }, 400);
+  /* ================= v5 · MISSÕES NO MINIMAPA (sem a seta embaixo do herói) ================= */
+  /* principal: estrela dourada piscando · secundárias: exclamação azul-ciano */
+  function npcById(id) { for (var i = 0; i < NPCS.length; i++) if (NPCS[i].id === id) return NPCS[i]; return null; }
+  function npcPt(n) { return n ? { map: n.map, x: n.rx != null ? n.rx : n.x, y: n.ry != null ? n.ry : n.y } : null; }
+  function secTargets() {
+    var out = []; if (!F || !H) return out;
+    function add(p) { if (p && p.map) out.push(p); }
+    /* Lia e Ruan */
+    [['erva', 'lia'], ['esq', 'ruan']].forEach(function (a) {
+      var st = (F.q || {})[a[0]] || 0, q = QD[a[0]];
+      if (st === 0 || (st === 1 && q.cur() >= q.max)) add(npcPt(npcById(a[1])));
+    });
+    /* pedidos dos moradores */
+    SQ.forEach(function (q) {
+      var st = (F.q || {})[q.k] || 0;
+      if (st === 0) { if (H.lvl >= (q.lvl || 1)) add(npcPt(npcById(q.id))); return; }
+      if (st !== 1) return;
+      if (sqCur(q) >= sqMax(q)) add(npcPt(npcById(q.id)));
+      else if (q.type === 'find' && q.fm && q.fh) add({ map: q.fm, x: q.fh[0], y: q.fh[1] });
+    });
+    /* problema de cada vila */
+    VILAS.forEach(function (o) {
+      var st0 = VST[o.id]; if (!st0 || F['vs_' + o.id]) return;
+      var heard = !!F['vt_' + o.id], ready = !!(st0.bf && F[st0.bf]);
+      if (!heard || ready) add(npcPt(npcById(o.np[0].id)) || { map: o.id, x: o.np[0].x, y: o.np[0].y });
+    });
+    return out;
+  }
+  /* para onde a estrela aponta: o alvo, se estiver neste mapa, ou a saída que leva até ele */
+  function goalHere() {
+    var T = goalTarget(); if (!T) return null;
+    if (T.map === U.map) return { x: T.x, y: T.y, out: false };
+    var k = U.map + '>' + T.map; if (GC.k !== k) { GC.k = k; GC.e = routeExit(U.map, T.map); }
+    if (!GC.e) return null;
+    var rq = LVREQ[GC.e.to] || 0; return { x: GC.e.x, y: GC.e.y, out: true, lock: rq && H.lvl < rq ? rq : 0 };
+  }
+  function miniMark(q, S, ox, oy, k, x, y, kind) {
+    var px = ((x + 0.5) * TS - ox) * k, py = ((y + 0.5) * TS - oy) * k, R = S / 2 - 9, dx = px - S / 2, dy = py - S / 2, d = Math.sqrt(dx * dx + dy * dy), edge = d > R;
+    if (edge) { px = S / 2 + dx / d * R; py = S / 2 + dy / d * R; }
+    var pul = 1 + 0.12 * Math.sin(time * 6);
+    q.save(); q.translate(px, py); q.scale(pul, pul);
+    q.font = 'bold ' + (kind === 'main' ? 17 : 15) + 'px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle';
+    q.lineWidth = 3.2; q.strokeStyle = 'rgba(10,8,20,.9)';
+    if (kind === 'lock') { q.strokeText('★', 0, 1); q.fillStyle = '#9aa0b4'; q.fillText('★', 0, 1); q.font = 'bold 9px sans-serif'; q.lineWidth = 2.6; q.strokeText('🔒', 6, 6); q.fillText('🔒', 6, 6); }
+    else if (kind === 'main') { q.strokeText('★', 0, 1); q.fillStyle = Math.floor(time * 3) % 2 ? '#ffd36a' : '#fff1b0'; q.fillText('★', 0, 1); }
+    else { q.beginPath(); q.arc(0, 0, 6.2, 0, TAU); q.fillStyle = '#1aa8d8'; q.fill(); q.lineWidth = 1.6; q.stroke(); q.fillStyle = '#ffffff'; q.font = 'bold 10px sans-serif'; q.fillText('!', 0, 0.6); }
+    q.restore();
+  }
+  var miniTickOld = miniTick;
+  miniTick = function () {
+    miniTickOld();
+    if (!MINI || MINI.hidden || !H || !U || B) return;
+    var q = MQ, S = MINI.width, VIEW = 22, k = S / (VIEW * TS);
+    var ox = U.rx * TS + 8 - S / k / 2, oy = U.ry * TS + 8 - S / k / 2;
+    q.save(); q.beginPath(); q.arc(S / 2, S / 2, S / 2 - 1, 0, TAU); q.clip();
+    secTargets().forEach(function (p) { if (p.map === U.map) miniMark(q, S, ox, oy, k, p.x, p.y, 'sec'); });
+    var G = goalHere(); if (G) miniMark(q, S, ox, oy, k, G.x, G.y, G.lock ? 'lock' : 'main');
+    q.restore();
+  };
+  /* ================= v5 · ANALÓGICO NO CELULAR (no lugar das setas) ================= */
+  (function () {
+    var dp = pad.querySelector('.dpad'); if (!dp) return;
+    dp.innerHTML = ''; dp.className = 'joy'; dp.setAttribute('role', 'application'); dp.setAttribute('aria-label', 'Analógico: arraste o círculo para andar');
+    var base = document.createElement('div'); base.className = 'joyb'; dp.appendChild(base);
+    ['u', 'r', 'd', 'l'].forEach(function (k) { var t = document.createElement('i'); t.className = 'jt ' + k; base.appendChild(t); });
+    var knob = document.createElement('div'); knob.className = 'joyk'; dp.appendChild(knob);
+    var pid = null, cur = null, ox = 0, oy = 0, R = 1, navT = null;
+    function navStep(d) {
+      if (scene === 'tut' && TP.page >= 0 && (d === 'left' || d === 'right')) tutGo(d === 'left' ? -1 : 1);
+      else navFocus(d === 'up' || d === 'left' ? -1 : 1);
+    }
+    function setDir(d) {
+      if (d === cur) { if (d && scene === 'world' && held.indexOf(d) < 0) pushDir(d); return; }
+      if (cur) popDir(cur); cur = d; clearInterval(navT); navT = null;
+      if (!d) return;
+      if (scene === 'world') pushDir(d);
+      else { navStep(d); navT = setInterval(function () { if (cur && scene !== 'world') navStep(cur); }, 260); }
+      if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) { }
+    }
+    function move(e) {
+      var dx = e.clientX - ox, dy = e.clientY - oy, dist = Math.sqrt(dx * dx + dy * dy), max = R * 0.42, k = dist > max ? max / dist : 1;
+      knob.style.transform = 'translate(' + (dx * k).toFixed(1) + 'px,' + (dy * k).toFixed(1) + 'px)';
+      if (dist < R * 0.18) { setDir(null); return; }
+      /* zona morta nas diagonais: só troca de direção com folga, para não ficar pulando */
+      var ax = Math.abs(dx), ay = Math.abs(dy), d;
+      if (cur && (cur === 'left' || cur === 'right') && ax > ay * 0.75) d = dx > 0 ? 'right' : 'left';
+      else if (cur && (cur === 'up' || cur === 'down') && ay > ax * 0.75) d = dy > 0 ? 'down' : 'up';
+      else d = ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      setDir(d);
+    }
+    function end(e) {
+      if (pid === null || (e && e.pointerId !== pid)) return;
+      pid = null; dp.classList.remove('on'); knob.style.transform = ''; setDir(null);
+    }
+    dp.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); AU.init(); if (pid !== null) return;
+      pid = e.pointerId; try { dp.setPointerCapture(pid); } catch (er) { }
+      var r = base.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; R = r.width / 2;
+      dp.classList.add('on'); move(e);
+    });
+    dp.addEventListener('pointermove', function (e) { if (e.pointerId === pid) { e.preventDefault(); move(e); } });
+    dp.addEventListener('pointerup', end); dp.addEventListener('pointercancel', end); dp.addEventListener('lostpointercapture', end);
+    dp.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  })();
+  /* ================= v5 · ARMAS: CADA UMA COM SEU DESENHO, 2 FAMÍLIAS NOVAS POR CLASSE E 2 LENDÁRIAS ================= */
+  /* letras dos desenhos: m metal, h brilho, d sombra, r ferrugem, g guarda, G brilho da guarda, w cabo, W brilho do cabo, p pomo, e gema, x brilho que pulsa */
+  var WMAT = {
+    gasta: { m: '#8a8478', h: '#b4ada0', d: '#5e5850', r: '#9a5a32', g: '#6b5a44', G: '#8a7458', w: '#5a3a1c', W: '#7a5430', p: '#6b5a44' },
+    ferro: { m: '#a8aeb8', h: '#e2e6ec', d: '#6c727e', g: '#6c727e', G: '#9aa0ac', w: '#6b4423', W: '#8a5a2b', p: '#8a90a0' },
+    aco: { m: '#cfd5e0', h: '#ffffff', d: '#8a90a0', g: '#7a6248', G: '#c8a46a', w: '#3a2a1a', W: '#5a4028', p: '#c8a46a' },
+    runa: { m: '#9fb4d8', h: '#e8f2ff', d: '#5a6e98', x: '#7de3ff', e: '#3ab8ff', g: '#3a4a78', G: '#7d8ec8', w: '#22284a', W: '#3a4478', p: '#7d8ec8' },
+    aurora: { m: '#ffe9a8', h: '#fffbe8', d: '#d6a92a', x: '#ff9ad5', e: '#ff4f9b', g: '#d6a92a', G: '#fff1b0', w: '#7a2a4a', W: '#a8406a', p: '#ffd36a' },
+    mithril: { m: '#c8f4ff', h: '#ffffff', d: '#7ab8cc', e: '#3ad0ff', g: '#8acbe0', G: '#e8fbff', w: '#2a4a5a', W: '#3a6a7a', p: '#c8f4ff' },
+    dragao: { m: '#d8402a', h: '#ff8a5a', d: '#6a160c', e: '#ffd36a', g: '#3a2418', G: '#efe2c4', w: '#2a1a12', W: '#4a2a1a', p: '#efe2c4' },
+    celeste: { m: '#e8f0ff', h: '#ffffff', d: '#8aa8e8', x: '#9fd8ff', e: '#4a7aff', g: '#c8d6ff', G: '#ffffff', w: '#2a3a8a', W: '#4a5ab8', p: '#ffd36a' },
+    sol: { m: '#ffcf4a', h: '#fff6c0', d: '#e0701a', x: '#ff8a3a', e: '#ff2a1a', g: '#e0701a', G: '#ffe066', w: '#6a1a0a', W: '#9a2a10', p: '#ffd36a' },
+    madeira: { m: '#8a5a2b', h: '#b8843f', d: '#5a3416', e: '#5ab84a', w: '#6b4423', W: '#8a5a2b', g: '#5a3416', G: '#8a5a2b', p: '#5a3416', x: '#9be070' },
+    carvalho: { m: '#6b4423', h: '#9a6a3a', d: '#3a2410', e: '#7de3ff', x: '#c8f4ff', w: '#5a3416', W: '#7a4a24', g: '#3a2410', G: '#9a6a3a', p: '#3a2410' },
+    lua: { m: '#d8dcf0', h: '#ffffff', d: '#8a90b8', e: '#c8a0ff', x: '#e8e0ff', w: '#3a3a6a', W: '#5a5a9a', g: '#8a90b8', G: '#d8dcf0', p: '#8a90b8' },
+    vazio: { m: '#3a1a5a', h: '#8a4ad8', d: '#14081f', e: '#1a0a2a', x: '#c86aff', w: '#24123a', W: '#3a1f5a', g: '#5a2a8a', G: '#a86ae8', p: '#5a2a8a' },
+    cometa: { m: '#bfe8ff', h: '#ffffff', d: '#4a8ac8', e: '#ffffff', x: '#7fd0ff', w: '#1a2a5a', W: '#2a4a8a', g: '#4a8ac8', G: '#bfe8ff', p: '#ffd36a' },
+    criacao: { m: '#fff1c8', h: '#ffffff', d: '#c8a04a', e: '#ff6ab8', x: '#a8f0ff', w: '#5a2a8a', W: '#8a4ab8', g: '#ffd36a', G: '#ffffff', p: '#ffd36a' },
+    bronze: { m: '#c0803a', h: '#e8b070', d: '#7a4a1a', w: '#5a3416', W: '#7a4a24', g: '#7a4a1a', G: '#c0803a', p: '#7a4a1a', e: '#3ab86a' },
+    trovao: { m: '#8a9ab8', h: '#e8f0ff', d: '#3a4a6a', x: '#ffe85c', e: '#ffe85c', w: '#2a2a3a', W: '#4a4a5a', g: '#3a4a6a', G: '#8a9ab8', p: '#ffe85c' },
+    estrela: { m: '#2a2a6a', h: '#8a8aff', d: '#0a0a2a', x: '#ffffff', e: '#ffd36a', w: '#1a1a3a', W: '#3a3a6a', g: '#ffd36a', G: '#fff6c0', p: '#ffd36a' },
+    vidro: { m: '#bfe8f0', h: '#ffffff', d: '#6ab0c0', e: '#ffffff', x: '#e8ffff', w: '#6b4423', W: '#8a5a2b', g: '#8a90a0', G: '#cfd5e0', p: '#8a90a0' },
+    ambar: { m: '#f0a030', h: '#ffe08a', d: '#a05a10', e: '#5a2a0a', x: '#ffd36a', w: '#3a2410', W: '#5a3416', g: '#3a2410', G: '#6b4423', p: '#3a2410' },
+    tempestade: { m: '#5a6a9a', h: '#c8d6ff', d: '#2a3458', e: '#ffe85c', x: '#9fd8ff', w: '#2a2a3a', W: '#4a4a5a', g: '#8a90a0', G: '#cfd5e0', p: '#8a90a0' },
+    abismo: { m: '#1a3a4a', h: '#4ad8c8', d: '#08141a', e: '#ff3a6a', x: '#3affd0', w: '#14202a', W: '#24384a', g: '#2a4a5a', G: '#4a7a8a', p: '#2a4a5a' },
+    fenix: { m: '#ff6a2a', h: '#ffd36a', d: '#a02a0a', e: '#fff6c0', x: '#ffb04a', w: '#5a2a0a', W: '#8a3a10', g: '#ffd36a', G: '#fff6c0', p: '#ffd36a' },
+    coral: { m: '#ff7a8a', h: '#ffc8d0', d: '#b03a4a', e: '#7de3ff', x: '#ffc8d0', w: '#2a5a6a', W: '#3a7a8a', g: '#2a5a6a', G: '#3a7a8a', p: '#2a5a6a' },
+    sombra: { m: '#3a3a4a', h: '#7a7a9a', d: '#14141f', e: '#c86aff', x: '#8a5aff', w: '#1a1a24', W: '#2a2a3a', g: '#2a2a3a', G: '#5a5a7a', p: '#5a5a7a' },
+    eclipse: { m: '#2a1a3a', h: '#ffd36a', d: '#0a0612', e: '#ffd36a', x: '#ff9a3a', w: '#1a1024', W: '#2a1a3a', g: '#5a3a1a', G: '#ffd36a', p: '#ffd36a' },
+    espectro: { m: '#b8f0e0', h: '#ffffff', d: '#5aa898', x: '#d0fff0', e: '#5affc8', w: '#2a4a44', W: '#3a6a5a', g: '#5aa898', G: '#b8f0e0', p: '#5aa898' },
+    lunarubra: { m: '#e8d0d8', h: '#ffffff', d: '#9a2a3a', x: '#ff4a5a', e: '#d81a2a', w: '#3a0a14', W: '#5a1424', g: '#9a2a3a', G: '#e8d0d8', p: '#d81a2a' },
+    eterna: { m: '#d8fff0', h: '#ffffff', d: '#3ab890', x: '#ffd36a', e: '#ff6ab8', w: '#1a3a3a', W: '#2a5a5a', g: '#ffd36a', G: '#fff6c0', p: '#ffd36a' },
+    veneno: { m: '#7ac83a', h: '#c8f08a', d: '#3a6a1a', x: '#9be070', e: '#5aff3a', w: '#2a3a1a', W: '#3a5a24', g: '#3a6a1a', G: '#7ac83a', p: '#3a6a1a' },
+    osso: { m: '#efe2c4', h: '#ffffff', d: '#a8946a', e: '#ff3a3a', x: '#ffd0d0', w: '#5a3a1c', W: '#7a5430', g: '#a8946a', G: '#efe2c4', p: '#a8946a' }
+  };
+  var WT = {
+    /* ---------- guerreiro · espadas (a família de sempre, agora com 9 níveis) ---------- */
+    g_b0: ['...h...', '...m...', '...r...', '...m...', '...m...', '...d...', '...m...', '..ggg..', '...w...', '...w...', '...p...'],
+    g_b1: ['...h...', '..hm...', '..hm...', '..hm...', '..hm...', '..hm...', '..hm...', '..hm...', '.gGGgg.', '...w...', '...w...', '..ppp..'],
+    g_b2: ['...h...', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', 'gGGGGgg', '...w...', '...W...', '...w...', '..ppp..'],
+    g_b3: ['...h...', '..hmd..', '..hxd..', '..hmd..', '..hmd..', '..hxd..', '..hmd..', '..hmd..', '..hxd..', 'g.GeG.g', 'gGGGGGg', '...w...', '...W...', '...w...', '...p...'],
+    g_b4: ['...x...', '..hmd..', '..hmd..', '..hmd..', '..hed..', '..hmd..', '..hmd..', '..hmd..', 'G.hmd.G', 'gG.e.Gg', '.gGGGg.', '...w...', '...W...', '...w...', '..pep..'],
+    g_b5: ['...h...', '...h...', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '.g.e.g.', 'gGGGGGg', '...w...', '...W...', '...w...', '...e...'],
+    g_b6: ['...h...', '..hmd..', '..hmdd.', '.hhmd..', '..hmdd.', '.hhmd..', '..hmdd.', '.hhmd..', '..hmd..', 'G.geg.G', 'GggGggG', '...w...', '...W...', '...w...', '..ppp..', '.p...p.'],
+    g_b7: ['...x...', '..xhx..', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '..hed..', '..hmd..', '..hmd..', '..hmd..', 'x.hmd.x', 'gGGeGGg', '.g...g.', '...w...', '...W...', '...w...', '..xex..'],
+    g_b8: ['..x.x..', '...x...', '..xhx..', '..hmd..', '.xhmdx.', '..hmd..', '..hmd..', '.xhmdx.', '..hmd..', '..hed..', '..hmd..', 'gG.e.Gg', 'GGGGGGG', '.g.w.g.', '...W...', '...w...', '..pep..'],
+    /* machados */
+    g_m1: ['...dm..', '...wmmh', '...wmmh', '...dm..', '...w...', '...w...', '...w...', '...w...', '...w...', '...p...'],
+    g_m2: ['.mdgdm.', 'hmmwmmh', 'hmmwmmh', '.mdwdm.', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...p...'],
+    g_m3: ['...x...', '...gdmm', '...wmmh', '...wmxh', '...wmmh', '...wdm.', '...wm..', '...W...', '...w...', '...w...', '...w...', '..ppp..'],
+    g_m4: ['h..g..h', 'mm.w.mm', 'mmmwmmm', 'mmewemm', 'mmmwmmm', 'mm.w.mm', 'h..W..h', '...w...', '...w...', '...w...', '...w...', '..pep..'],
+    g_m5: ['..xgx..', 'hmmgmmh', 'mmxwxmm', 'mmmwmmm', '.mmwmm.', '..mwm..', '...W...', '...w...', '...w...', '...w...', '...w...', '...w...', '..ppp..'],
+    /* lanças */
+    g_l1: ['...h...', '..hm...', '..hmd..', '...d...', '...g...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...p...'],
+    g_l2: ['...h...', '..hm...', '..hmd..', '..hmd..', '...d...', '..ggg..', '..e.e..', '...w...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '...p...'],
+    g_l3: ['...h...', '..hmd..', '..hmd..', 'mm.g...', 'hmmgd..', 'hmmw...', 'mm.w...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '..ppp..'],
+    g_l4: ['h..h..h', 'm..m..m', 'm.hmd.m', 'mmmgmmm', '.ddgdd.', '...e...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '...w...', '...p...'],
+    g_l5: ['...x...', '..xhx..', '..hmd..', '.xhmdx.', '..hmd..', '..hed..', '.gGGGg.', '..x.x..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '..pep..'],
+    /* ---------- mago · cajados ---------- */
+    m_b0: ['..e....', '..ww...', '...w.e.', '...ww..', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...', '...w...'],
+    m_b1: ['..w.w..', '..wew..', '...w...', '...W...', '...w...', '..ww...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '...w...'],
+    m_b2: ['.g...g.', '.gxex..', '.g.e.g.', '..ggg..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '...w...', '...g...'],
+    m_b3: ['.hm....', 'hm.....', 'm...e..', 'm......', 'hm...m.', '.hmmmh.', '...g...', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...g...'],
+    m_b4: ['..xxx..', '.x.g.x.', 'x.geg.x', '.x.g.x.', '..xgx..', '...g...', '..GwG..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...p...'],
+    m_b5: ['...x...', '...e...', '.xeeex.', '..eee..', '.e.g.e.', '...g...', '..gwg..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '..ppp..'],
+    m_b6: ['.x...x.', 'g.xex.g', 'gxeeexg', 'g.xex.g', '.g...g.', '..ggg..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '...g...'],
+    m_b7: ['....xe.', '...xee.', '..x.e..', '.x..g..', 'x...g..', '...gwg.', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '..ppp..'],
+    m_b8: ['G..x..G', 'gG.e.Gg', '.gGeGg.', '..geg..', '.x.g.x.', '...g...', '..GwG..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...w...', '..pep..'],
+    /* varinhas (curtas: o herói segura pelo meio) */
+    m_v1: ['...e...', '...w...', '...w...', '...W...', '...w...', '...w...', '...w...', '...p...'],
+    m_v2: ['...x...', '..xex..', '...e...', '...g...', '...w...', '...W...', '...w...', '...w...', '...p...'],
+    m_v3: ['..e.e..', '..mmm..', '...m...', '...g...', '...w...', '...W...', '...w...', '...w...', '..ppp..'],
+    m_v4: ['....x..', '...hm..', '..hmd..', '..md...', '...g...', '...w...', '...W...', '...w...', '...w...', '...p...'],
+    m_v5: ['.x.x.x.', '..xex..', '.xeeex.', '..xex..', '...g...', '..GwG..', '...W...', '...w...', '...w...', '..pep..'],
+    /* orbes (flutuam acima da mão) */
+    m_o1: ['..hm...', '.hmmd..', '.mmmd..', '..dd...', '.......', '..g.g..', '...w...', '...p...'],
+    m_o2: ['..hmm..', '.hmemd.', '.mmmmd.', '..mdd..', '.......', '.g...g.', '..ggg..', '...w...', '...p...'],
+    m_o3: ['.x.h.x.', '..hmm..', '.hmemd.', 'xmmmmdx', '..mdd..', '.x...x.', '.g...g.', '..ggg..', '...w...', '...p...'],
+    m_o4: ['..hmm..', '.hmmmd.', 'hmmemdd', 'mmeeemd', '.mmmdd.', '..mdd..', '.......', 'G.g.g.G', '.ggggg.', '...w...', '...p...'],
+    m_o5: ['x..x..x', '.xhmmx.', '.hmmmd.', 'xmmemdx', '.mmmdd.', '.xmddx.', 'x..x..x', '.G...G.', '.gGGGg.', '...w...', '..pep..'],
+    /* ---------- ladino · adagas ---------- */
+    l_b0: ['...h...', '...r...', '...m...', '...d...', '..ggg..', '...w...', '...w...'],
+    l_b1: ['...h...', '..hm...', '..hm...', '..hm...', '..gGg..', '...w...', '...w...', '...p...'],
+    l_b2: ['...h...', '..hmd..', '..hmd..', '..hmd..', '..hmd..', '.gGGGg.', '...w...', '...W...', '...p...'],
+    l_b3: ['...h...', '..hm...', '..hmd..', '..hxd..', '..hmd..', '.g.e.g.', '..ggg..', '...w...', '...W...', '...p...'],
+    l_b4: ['...x...', '..hmd..', '..hmd..', '..hed..', '..hmd..', 'gG.e.Gg', '.gGGGg.', '...w...', '...W...', '..pep..'],
+    l_b5: ['...h...', '...h...', '..hmd..', '..hxd..', '..hmd..', '..hmd..', '.g.e.g.', '.gGGGg.', '...w...', '...W...', '...e...'],
+    l_b6: ['..x....', '..hm...', '..hmd..', '.xhxd..', '..hmdx.', '..hmd..', 'g.geg.g', '.gGGGg.', '...w...', '...W...', '..xpx..'],
+    l_b7: ['....h..', '...hm..', '..hmd..', '..hmd..', '..hxd..', '..hmd..', '..hmd..', 'x.geg.x', '.gGGGg.', '...w...', '...W...', '..pep..'],
+    l_b8: ['..x.x..', '...h...', '..hmd..', '.xhed.x', '..hmd..', '..hmd..', '..hmd..', 'gGGeGGg', '.g...g.', '...w...', '...W...', '..xex..'],
+    /* garras (lâminas que sugam vida) */
+    l_g1: ['.h.h...', '.m.m...', '.m.m...', '.dmd...', '..g....', '..w....', '..w....'],
+    l_g2: ['.h.h.h.', '.m.m.m.', '.m.m.m.', '.d.m.d.', '.ggggg.', '...w...', '...w...'],
+    l_g3: ['h.....h', 'm.h.h.m', '.mm.mm.', '.mmemm.', '..ggg..', '...w...', '...W...', '...w...'],
+    l_g4: ['.x...x.', 'h.h.h.h', 'm.m.m.m', 'm.m.m.m', 'dmdedmd', '.ggggg.', '...w...', '...W...', '...w...'],
+    l_g5: ['x.x.x.x', 'h.h.h.h', 'm.m.m.m', 'mxm.mxm', 'dmdedmd', 'xgGGGgx', '..gwg..', '...W...', '...w...'],
+    /* foices (envenenam) */
+    l_f1: ['.hmm...', 'hm.....', 'm......', '...w...', '...w...', '...w...', '...p...'],
+    l_f2: ['..hmm..', '.hm..m.', 'hm.....', 'm..w...', '...w...', '...W...', '...w...', '...p...'],
+    l_f3: ['.hmmmh.', 'hm...x.', 'm......', 'm..g...', '...w...', '...W...', '...w...', '...w...', '...p...'],
+    l_f4: ['..hmmx.', '.hm..mx', 'hm...x.', 'm..e...', '...w...', '...W...', '...w...', '...w...', '..ppp..'],
+    l_f5: ['x.hmmmx', '.hm...m', 'hmx..x.', 'm..e...', 'm..g...', '...w...', '...W...', '...w...', '...w...', '..pep..']
+  };
+  /* famílias: b = a de sempre; as outras chegam com a v5 */
+  var WFAM = {
+    guerreiro: [{ k: 'b', n: 'Espadas' }, { k: 'm', n: 'Machados', fx: 'crit', d: 'mais golpes críticos' }, { k: 'l', n: 'Lanças', fx: 'def', d: 'mais defesa' }],
+    mago: [{ k: 'b', n: 'Cajados' }, { k: 'v', n: 'Varinhas', fx: 'mpr', d: 'recupera mana a cada turno' }, { k: 'o', n: 'Orbes', fx: 'mag', d: 'mais magia' }],
+    ladino: [{ k: 'b', n: 'Adagas' }, { k: 'g', n: 'Garras', fx: 'drain', d: 'cada golpe recupera vida' }, { k: 'f', n: 'Foices', fx: 'poison', d: 'chance de envenenar' }]
+  };
+  var WNEW = {
+    guerreiro: { m: [['Machado de ferro', 'ferro'], ['Machado de aço', 'aco'], ['Machado de guerra', 'runa'], ['Machado rúnico', 'aurora'], ['Machado do Trovão', 'trovao']], l: [['Lança de ferro', 'ferro'], ['Lança de aço', 'aco'], ['Alabarda', 'runa'], ['Tridente das Marés', 'mithril'], ['Lança Estelar', 'celeste']] },
+    mago: { v: [['Varinha de bétula', 'madeira'], ['Varinha de cristal', 'vidro'], ['Varinha de coral', 'coral'], ['Pena de fênix', 'fenix'], ['Varinha da Aurora', 'aurora']], o: [['Orbe de vidro', 'vidro'], ['Orbe de âmbar', 'ambar'], ['Orbe da tempestade', 'tempestade'], ['Orbe abissal', 'abismo'], ['Orbe do Sol', 'sol']] },
+    ladino: { g: [['Garras de bronze', 'bronze'], ['Garras de aço', 'aco'], ['Garras de osso', 'osso'], ['Garras sombrias', 'sombra'], ['Garras do Eclipse', 'eclipse']], f: [['Foice de ferro', 'ferro'], ['Foice venenosa', 'veneno'], ['Foice de osso', 'osso'], ['Foice espectral', 'espectro'], ['Foice da Lua Rubra', 'lunarubra']] }
+  };
+  var WBASEMAT = {
+    guerreiro: ['gasta', 'ferro', 'aco', 'runa', 'aurora', 'mithril', 'dragao', 'celeste', 'sol'],
+    mago: ['madeira', 'carvalho', 'runa', 'lua', 'aurora', 'estrela', 'vazio', 'cometa', 'criacao'],
+    ladino: ['gasta', 'ferro', 'aco', 'sombra', 'aurora', 'espectro', 'vazio', 'lunarubra', 'eterna']
+  };
+  /* 2 lendárias acima de tudo (só depois de vencer Malakar, na última loja) */
+  WEAP.push(48, 62); ARM.push(36, 46); ARMN.push('Armadura Celestial', 'Égide da Alvorada');
+  CLS.guerreiro.w.push('Espada Celeste', 'Lâmina do Primeiro Sol'); CLS.mago.w.push('Cajado do Cometa', 'Cetro da Criação'); CLS.ladino.w.push('Adaga da Lua Rubra', 'Presa da Eternidade');
+  var WPR = [120, 400, 750, 1500, 2600, 4200, 12000, 20000], APR = [100, 350, 700, 1400, 2400, 3800, 11000, 18000];
+  var WNPR = [250, 700, 1500, 2800, 4800], WNPW = [3, 7, 12, 18, 26];
+  var WFXV = { crit: [0.03, 0.04, 0.05, 0.07, 0.09], def: [2, 4, 6, 9, 12], mpr: [1, 1, 2, 2, 3], mag: [2, 4, 7, 10, 14], drain: [0.05, 0.07, 0.09, 0.12, 0.15], poison: [0.15, 0.2, 0.25, 0.3, 0.35] };
+  var WPN = {};
+  ['guerreiro', 'mago', 'ladino'].forEach(function (c) {
+    var p = c[0];
+    CLS[c].w.forEach(function (n, t) { WPN[p + '_b' + t] = { id: p + '_b' + t, cls: c, fam: 'b', t: t, n: n, mat: WBASEMAT[c][t], spr: p + '_b' + t }; });
+    Object.keys(WNEW[c]).forEach(function (f) {
+      var fam = WFAM[c].filter(function (x) { return x.k === f; })[0];
+      WNEW[c][f].forEach(function (a, i) { WPN[p + '_' + f + (i + 1)] = { id: p + '_' + f + (i + 1), cls: c, fam: f, t: i + 1, n: a[0], mat: a[1], spr: p + '_' + f + (i + 1), pw: WNPW[i], pr: WNPR[i], fx: fam.fx, fv: WFXV[fam.fx][i] }; });
+    });
+  });
+  function wCur() { if (!H) return null; var w = H.wpn && WPN[H.wpn]; return w && w.cls === H.cls ? w : WPN[H.cls[0] + '_b' + H.wLv]; }
+  function wName() { var w = wCur(); return w ? w.n : ''; }
+  function wFxTxt(w) {
+    if (!w || !w.fx) return '';
+    var v = w.fv; return { crit: '+' + Math.round(v * 100) + '% de crítico', def: '+' + v + ' de defesa', mpr: '+' + v + ' de mana por turno', mag: '+' + v + ' de magia', drain: 'recupera ' + Math.round(v * 100) + '% do dano como vida', poison: Math.round(v * 100) + '% de chance de envenenar' }[w.fx];
+  }
+  wb = function () { var w = wCur(); return w && w.fam !== 'b' ? w.pw : WEAP[H.wLv]; };
+  var relBOld = relB;
+  relB = function (k) { var v = relBOld(k), w = H && wCur(); if (w && w.fx === k && (k === 'crit' || k === 'def' || k === 'mpr' || k === 'mag')) v += w.fv; return v; };
+  GL = function () { var b = [2, 3, 4, 5, 6, 6][SHT]; return SHT >= 5 && F && (F.b5 || F.ended) ? 8 : b; };
+  /* golpe físico do herói: garras sugam vida, foices envenenam */
+  var hurtEnemyOld = hurtEnemy;
+  hurtEnemy = function (r, kind) {
+    hurtEnemyOld(r, kind);
+    var w = kind === 'magic' ? null : wCur(); if (!w || !B) return;
+    if (w.fx === 'drain' && r.d > 0) { var hv = Math.max(1, Math.round(r.d * w.fv)); H.hp = Math.min(H.maxhp, H.hp + hv); pop('+' + hv, 40, 60, '#7be08a'); }
+    if (w.fx === 'poison' && B.hp > 0 && !(B.poison > 0) && Math.random() < w.fv) { B.poison = 3; B.pdmg = 4 + H.lvl; pop('veneno', 150, 50, '#7be08a'); }
+  };
+
+  /* --- desenho --- */
+  function wPix(w) {
+    var T = WT[w.spr]; if (!T) return null; if (T.px) return T;
+    var M = WMAT[w.mat] || WMAT.ferro, px = [], ay = -1, W = 0;
+    T.forEach(function (row, y) { W = Math.max(W, row.length); for (var x = 0; x < row.length; x++) { var ch = row[x]; if (ch === '.') continue; if ((ch === 'w' || ch === 'W') && ay < 0 && x === 3) ay = y; px.push([x, y, ch]); } });
+    var o = { px: px, w: W, h: T.length, M: M, ay: ay < 0 ? T.length - 2 : ay };
+    WT[w.spr] = o; return o;
+  }
+  /* desenha a arma com o cabo na posição (gx, gy) da grade r() */
+  function wDraw(r, w, gx, gy) {
+    var P = wPix(w); if (!P) return;
+    var bot = { b: 1, m: 3, l: 4, v: 2, o: 0, g: 1, f: 2 }[w.fam]; if (w.cls === 'mago' && w.fam === 'b') bot = 3; if (bot == null) bot = 1;
+    var ox = gx - 3, oy = gy + bot - (P.h - 1), pul = 0.55 + 0.45 * Math.sin(time * 6);
+    P.px.forEach(function (q) {
+      var c = P.M[q[2]] || P.M.m; if (q[2] === 'x') { g.globalAlpha = pul; r(c, ox + q[0], oy + q[1], 1, 1); g.globalAlpha = 1; } else r(c, ox + q[0], oy + q[1], 1, 1);
+    });
+  }
+  function wDrawBack(r) { var w = wCur(); if (w) wDraw(r, w, 13, 11); }
+  /* no mapa a arma é pequena: muda a cor e o formato de cada família */
+  function wGear(p) {
+    var G = GEAR[p.cls]; if (!G || !H || p.cls !== H.cls) return G;
+    var w = wCur(), M = w && (WMAT[w.mat] || WMAT.ferro); if (!M) return G;
+    var o = {}; for (var k in G) o[k] = G[k]; o.wp = w.cls === 'mago' ? (M.x || M.e || M.m) : M.m; return o;
+  }
+  function wMini(rc, p, dir, bob) {
+    if (!H || p.cls !== H.cls || dir === 'up') return; var w = wCur(); if (!w || w.fam === 'b') return;
+    var M = WMAT[w.mat] || WMAT.ferro, L = dir === 'left', x = 14;
+    if (w.fam === 'm' && !L) { rc(M.m, 15, 2 + bob, 1, 3); rc(M.h, 15, 2 + bob, 1, 1); rc(M.d, 13, 3 + bob, 1, 2); }
+    else if (w.fam === 'l' && !L) { rc('#6b4423', x, 0 + bob, 1, 3); rc(M.h, x, -2 + bob, 1, 2); rc(M.m, x - 1, -1 + bob, 3, 1); }
+    else if (w.fam === 'o') { var sx = L ? 1 : 14; rc(M.m, sx - 1, 0 + bob, 3, 3); rc(M.h, sx - 1, 0 + bob, 1, 1); }
+    else if (w.fam === 'v') { var vx = L ? 1 : 14; rc(M.e || M.m, vx, 2 + bob, 1, 2); }
+    else if (w.fam === 'g' && !L) { rc(M.m, 13, 13 + bob, 1, 2); rc(M.m, 15, 13 + bob, 1, 2); }
+    else if (w.fam === 'f' && !L) { rc(M.m, 13, 9 + bob, 2, 1); rc(M.h, 12, 10 + bob, 1, 1); }
+  }
+  /* ícone grande da arma (loja e menu) */
+  function wIcon(w, sz) {
+    var c = document.createElement('canvas'), P = wPix(w), s = sz || 3; c.className = 'wico'; if (!P) return c;
+    c.width = 9 * s; c.height = 19 * s; var q = c.getContext('2d'), oy = Math.floor((19 - P.h) / 2);
+    P.px.forEach(function (p) { q.fillStyle = P.M[p[2]] || P.M.m; q.fillRect((p[0] + 1) * s, (p[1] + oy) * s, s, s); });
+    return c;
+  }
+
+  /* --- loja: as outras armas --- */
+  function wIco(b, w) { b.classList.add('hasico'); b.insertBefore(wIcon(w, 2), b.firstChild); }
+  function armsShop(row, sec) {
+    var c = H.cls, cur = wCur(); H.wown = H.wown || {};
+    var nx = $('shopBox').querySelector('[data-k="w"]'); if (nx && WPN[c[0] + '_b' + (H.wLv + 1)]) wIco(nx, WPN[c[0] + '_b' + (H.wLv + 1)]);
+    var base = WPN[c[0] + '_b' + H.wLv];
+    if (cur.fam !== 'b') { var bb = row(base.n, 'sua ' + WFAM[c][0].n.toLowerCase().slice(0, -1) + ' · +' + WEAP[H.wLv] + ' de poder', 'usar', function () { H.wpn = ''; SFX.equip(); renderShop(); }); wIco(bb, base); }
+    WFAM[c].slice(1).forEach(function (fam) {
+      sec(fam.n, fam.d);
+      for (var t = 1; t <= 5; t++) (function (t) {
+        var w = WPN[c[0] + '_' + fam.k + t], own = !!H.wown[w.id], on = cur.id === w.id, ok = t <= GL() - 1;
+        var prev = t === 1 || H.wown[c[0] + '_' + fam.k + (t - 1)];
+        if (!own && (!ok || !prev)) { if (t === 1 || prev) { var lk = row(w.n, 'chega numa loja mais adiante', '—', function () { }, true); wIco(lk, w); } return; }
+        var b = row((on ? '★ ' : '') + w.n, '+' + w.pw + ' de poder · ' + wFxTxt(w) + (own ? (on ? ' · em uso' : ' · sua') : ''), own ? (on ? 'em uso' : 'usar') : w.pr + ' G', function () {
+          if (own) { if (!on) { H.wpn = w.id; SFX.equip(); toast('Arma equipada: ' + w.n); renderShop(); } return; }
+          if (H.gold < w.pr) { SFX.no(); toast('Ouro insuficiente'); return; }
+          H.gold -= w.pr; H.wown[w.id] = 1; H.wpn = w.id; SFX.buy(); SFX.equip(); toast('Nova arma: ' + w.n + '!'); renderShop();
+        }, own && on);
+        b.dataset.k = 'w' + w.id; wIco(b, w);
+      })(t);
+    });
+  }
+
+  /* --- armaduras lendárias: visual próprio --- */
+  ARMC.push({ m: '#e8f0ff', d: '#6a8ad8', h: '#ffffff', l: '#8aa8e8' }, { m: '#ffd36a', d: '#b8701a', h: '#fff6c0', l: '#c8a04a' });
+  var armorTorsoOld = armorTorso, armorHeadOld = armorHead;
+  armorTorso = function (rc, al, bx, by, bw, bh, back) {
+    if (al < 7) return armorTorsoOld(rc, al, bx, by, bw, bh, back);
+    var c = ARMC[al], mx = bx + (bw >> 1), pul = 0.5 + 0.5 * Math.sin(time * 4);
+    rc(c.m, bx, by, bw, bh); rc(c.d, bx, by + bh - 2, bw, 1); rc(c.h, bx - 1, by, 2, 2); rc(c.h, bx + bw - 1, by, 2, 2); rc(c.d, bx - 1, by + 2, 2, 1); rc(c.d, bx + bw - 1, by + 2, 2, 1);
+    if (al === 7) { rc(c.d, mx, by + 1, 1, bh - 3); if (!back) { g.globalAlpha = 0.6 + 0.4 * pul; rc('#4a7aff', mx - 1, by + 2, 3, 1); rc('#4a7aff', mx, by + 1, 1, 3); g.globalAlpha = 1; } rc('#ffffff', bx + 1, by + 1, 1, 1); }
+    else { rc(c.d, bx + 1, by + 1, bw - 2, 1); rc('#ff4f9b', mx, by + 2, 1, 2); rc(c.h, mx - 2, by + 3, 1, 1); rc(c.h, mx + 2, by + 3, 1, 1); if (back) { rc(c.h, bx - 2, by - 1, 1, 3); rc(c.h, bx + bw + 1, by - 1, 1, 3); } }
+  };
+  armorHead = function (rc, al, hx, hy, hw, back) {
+    if (al < 7) return armorHeadOld(rc, al, hx, hy, hw, back);
+    var c = ARMC[al], n = back ? 6 : 3, mx = hx + (hw >> 1);
+    rc(c.m, hx, hy - 1, hw, n); rc(c.h, hx + 1, hy - 1, hw - 2, 1); rc(c.d, hx, hy + n - 2, hw, 1);
+    if (al === 7) { rc('#ffffff', hx - 1, hy - 2, 1, 3); rc('#ffffff', hx + hw, hy - 2, 1, 3); rc('#9fd8ff', mx, hy - 3, 1, 2); }
+    else { rc(c.h, mx - 2, hy - 3, 1, 2); rc(c.h, mx, hy - 4, 1, 3); rc(c.h, mx + 2, hy - 3, 1, 2); rc('#ff4f9b', mx, hy - 1, 1, 1); }
+  };
+  /* ================= v5 · CORPO (MASCULINO/FEMININO) E NOMES ANIMADOS ================= */
+  var SELSX = load('cr-sx', 'm');
+  var heroPalOld = heroPal;
+  heroPal = function () { var p = heroPalOld(); p.sx = (H && H.sx) || 'm'; return p; };
+  /* no mapa (16 px): cabelo comprido, cílios e a roupa abrindo em saia */
+  function sxChar(x, y, dir, pal, bob) {
+    if (pal.sx !== 'f') return;
+    var hs = pal.hs | 0;
+    g.fillStyle = pal.body;
+    g.fillRect(x + 2, y + 11 + bob, 12, 2);
+    g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x + 2, y + 12 + bob, 12, 1);
+    if (hs !== 3 && !(pal.cls === 'ladino' && !pal.o)) {
+      g.fillStyle = pal.hair;
+      if (dir === 'up') g.fillRect(x + 3, y + 7 + bob, 10, 3);
+      else if (dir === 'left') g.fillRect(x + 11, y + 4 + bob, 2, 6);
+      else if (dir === 'right') g.fillRect(x + 3, y + 4 + bob, 2, 6);
+      else { g.fillRect(x + 3, y + 4 + bob, 1, 6); g.fillRect(x + 12, y + 4 + bob, 1, 6); g.fillRect(x + 2, y + 6 + bob, 1, 3); g.fillRect(x + 13, y + 6 + bob, 1, 3); }
+    }
+    g.fillStyle = '#111';
+    if (dir === 'down') { g.fillRect(x + 4, y + 4 + bob, 1, 1); g.fillRect(x + 11, y + 4 + bob, 1, 1); g.fillStyle = '#d8707a'; g.fillRect(x + 7, y + 7 + bob, 2, 1); }
+    else if (dir === 'left') g.fillRect(x + 4, y + 4 + bob, 1, 1);
+    else if (dir === 'right') g.fillRect(x + 11, y + 4 + bob, 1, 1);
+  }
+  /* na batalha (de costas): cabelo descendo pelas costas e saia */
+  function sxBack(r, p) {
+    if (p.sx !== 'f') return;
+    r(p.body, 1, 11, 11, 2); r('rgba(0,0,0,.2)', 1, 12, 11, 1);
+    if ((p.hs | 0) !== 3 && !(p.cls === 'ladino' && !p.o)) { r(p.hair, 3, 5, 7, 3); r(p.hair, 4, 8, 5, 1); }
+  }
+  var newGameOld = newGame;
+  newGame = function (name, cls) { newGameOld(name, cls); H.sx = SELSX; };
+
+  /* título: escolher o corpo */
+  var titleXSx = titleX;
+  titleX = function () {
+    titleXSx();
+    var cl = $('classes'), row = $('sxRow');
+    if (!row) { row = document.createElement('div'); row.id = 'sxRow'; row.className = 'sxrow'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Corpo do herói'); cl.parentNode.insertBefore(row, cl); }
+    row.innerHTML = ''; xe('span', 'sxl', 'Corpo', row);
+    [['m', 'Masculino'], ['f', 'Feminino']].forEach(function (o) {
+      var b = xe('button', 'sxb', o[1], row); b.type = 'button'; b.setAttribute('aria-pressed', SELSX === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { SELSX = o[0]; store('cr-sx', SELSX); SFX.cur(); titleX(); var nb = $('sxRow').querySelectorAll('.sxb')[o[0] === 'm' ? 0 : 1]; if (nb) nb.focus({ preventScroll: true }); });
+    });
+  };
+
+  /* ----- nomes animados ----- */
+  var NMS = [
+    { id: 'ouro', n: 'Ouro reluzente', p: 3000 },
+    { id: 'gelo', n: 'Gelo cintilante', p: 4000 },
+    { id: 'veneno', n: 'Veneno borbulhante', p: 4000 },
+    { id: 'fogo', n: 'Chama viva', p: 6000 },
+    { id: 'neon', n: 'Neon', p: 7000 },
+    { id: 'arco', n: 'Arco-íris', p: 9000 },
+    { id: 'galaxia', n: 'Galáxia', p: 12000 },
+    { id: 'aurora', n: 'Aurora boreal', p: 15000 }
+  ];
+  function nmCls() { return H && H.nm && H.nmo && H.nmo[H.nm] ? 'nm nm-' + H.nm : ''; }
+  function nmApply(el) { var c = nmCls(); if (el && c) { el.className = (el.className ? el.className + ' ' : '') + c; el.setAttribute('data-t', el.textContent); } }
+  function hudNameSet() {
+    var el = $('hudName'); el.innerHTML = ''; var s = xe('span', '', H.name, el); nmApply(s); el.appendChild(document.createTextNode(' · Nível ' + H.lvl));
+  }
+  /* nome em cima do herói no mapa (texto de verdade, acompanha o boneco) */
+  var NT = { el: null, k: '', x: null, y: null, n: 0, drawn: -1 };
+  function nameTag(cx, cy) {
+    var c = nmCls();
+    if (!NT.el) { NT.el = document.createElement('div'); NT.el.id = 'htag'; $('frame').insertBefore(NT.el, $('hud')); }
+    if (!c || H.nmTag === 0 || scene !== 'world') { if (!NT.el.hidden) NT.el.hidden = true; return; }
+    var k = c + '|' + H.name;
+    if (NT.k !== k) { NT.k = k; NT.el.innerHTML = ''; var s = xe('span', '', H.name, NT.el); nmApply(s); }
+    if (NT.el.hidden) NT.el.hidden = false;
+    var kk = cv.clientWidth / CW, x = Math.round((U.rx * TS - cx + 8) * kk), y = Math.round((U.ry * TS - cy - (H.cls === 'mago' ? 9 : 3)) * kk);
+    if (x !== NT.x || y !== NT.y) { NT.x = x; NT.y = y; NT.el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-100%)'; }
+    NT.drawn = NT.n;
+  }
+  var houseLabelsNm = houseLabels;
+  houseLabels = function (m, cx, cy) { houseLabelsNm(m, cx, cy); nameTag(cx, cy); };
+  var hlTickNm = hlTick;
+  hlTick = function () { hlTickNm(); if (NT.el && NT.drawn !== NT.n && !NT.el.hidden) NT.el.hidden = true; NT.n++; };
+
+  /* loja (guarda-roupa): corpo e nomes */
+  var wardrobeShopOld = wardrobeShop;
+  wardrobeShop = function (row, box) {
+    wardrobeShopOld(row, box);
+    H.nmo = H.nmo || {};
+    var h = document.createElement('div'); h.textContent = 'Corpo · muda o corpo do herói'; box.appendChild(h);
+    var to = H.sx === 'f' ? 'masculino' : 'feminino';
+    row('Elixir da Metamorfose', 'troca o corpo do herói para ' + to + ' (agora: ' + (H.sx === 'f' ? 'feminino' : 'masculino') + ')', '5000 G', function () {
+      if (H.gold < 5000) { SFX.no(); toast('Ouro insuficiente'); return; }
+      H.gold -= 5000; H.sx = H.sx === 'f' ? 'm' : 'f'; SFX.lvl(); toast('Metamorfose! Corpo ' + (H.sx === 'f' ? 'feminino' : 'masculino')); renderShop();
+    }).dataset.k = 'sx';
+    var h2 = document.createElement('div'); h2.textContent = 'Nome animado · brilha no painel, sobre o herói e na batalha'; box.appendChild(h2);
+    NMS.forEach(function (o) {
+      var own = !!H.nmo[o.id], on = H.nm === o.id && own;
+      var b = row((on ? '★ ' : '') + o.n, own ? (on ? 'em uso' : 'seu') : 'estilo de nome', own ? (on ? 'tirar' : 'usar') : o.p + ' G', function () {
+        if (own) { H.nm = on ? '' : o.id; hudCache = ''; SFX.equip(); renderShop(); return; }
+        if (H.gold < o.p) { SFX.no(); toast('Ouro insuficiente'); return; }
+        H.gold -= o.p; H.nmo[o.id] = 1; H.nm = o.id; hudCache = ''; SFX.buy(); toast('Nome novo: ' + o.n + '!'); renderShop();
+      });
+      b.dataset.k = 'nm' + o.id;
+      var pv = document.createElement('span'); pv.className = 'nmpv'; var s = xe('span', 'nm nm-' + o.id, H.name, pv); s.setAttribute('data-t', H.name); b.insertBefore(pv, b.querySelector('small'));
+    });
+    if (Object.keys(H.nmo).length) row('Nome sobre o herói no mapa', H.nmTag === 0 ? 'escondido' : 'aparecendo', H.nmTag === 0 ? 'mostrar' : 'esconder', function () { H.nmTag = H.nmTag === 0 ? 1 : 0; SFX.cur(); renderShop(); }).dataset.k = 'nmtag';
+  };
+  /* ================= v5 · COLEÇÃO: ESTATUETAS, CARTAS RARAS E A CASA DO HERÓI ================= */
+  function colInit() { H.est = H.est || {}; H.cards = H.cards || {}; H.furn = H.furn || {}; H.crw = H.crw || {}; }
+  function estNeed(k) { return ENEMIES[k].boss ? 1 : 10; }
+  function estPrice(k) { var e = ENEMIES[k]; return Math.round(clamp(e.hp * (e.boss ? 2.5 : 1.6), 300, 9000) / 50) * 50; }
+  function cardRar(k) { var e = ENEMIES[k]; return e.boss ? 3 : e.hp >= 800 ? 2 : e.hp >= 250 ? 1 : 0; }
+  var RARN = ['Comum', 'Rara', 'Épica', 'Lendária'], RARC = ['#c9d2f7', '#5ab8ff', '#c86aff', '#ffd36a'];
+  var CMILE = [[10, 1000], [25, 3000], [50, 6000], [0, 15000]];
+  function cardCount() { colInit(); return Object.keys(H.cards).filter(function (k) { return ENEMIES[k]; }).length; }
+  /* cartas: caem ao vencer (5% monstro comum, 30% chefe) */
+  var victoryCol = victory;
+  victory = function () {
+    var was = B && B.over, key = B && B.key, boss = B && B.boss;
+    victoryCol();
+    if (was || !B || B.over !== 'win' || !key || !ENEMIES[key]) return;
+    colInit();
+    if (Math.random() < (boss ? 0.3 : 0.05)) {
+      var nova = !H.cards[key]; H.cards[key] = (H.cards[key] || 0) + 1;
+      setTimeout(function () { toast(nova ? 'Carta nova: ' + ENEMIES[key].n + ' (' + RARN[cardRar(key)] + ')!' : 'Carta repetida: ' + ENEMIES[key].n); }, 900);
+      if (nova) cardMile();
+    }
+  };
+  function cardMile() {
+    var n = cardCount(), tot = Object.keys(ENEMIES).length;
+    CMILE.forEach(function (m) { var need = m[0] || tot; if (n >= need && !H.crw[need]) { H.crw[need] = 1; H.gold += m[1]; setTimeout(function () { toast('Álbum: ' + need + ' cartas! +' + m[1] + ' G'); SFX.lvl(); }, 1800); } });
+  }
+
+  /* --- móveis da casa (cada um tem seu lugar no quarto) --- */
+  var FURN = [
+    { id: 'cama', n: 'Cama de palha', p: 300, s: 'cama' }, { id: 'cama2', n: 'Cama de dossel', p: 2500, s: 'cama' },
+    { id: 'tapete', n: 'Tapete de lã', p: 250, s: 'chao' }, { id: 'tapete2', n: 'Tapete real', p: 1800, s: 'chao' },
+    { id: 'mesa', n: 'Mesa e banco', p: 350, s: 'mesa' }, { id: 'estante', n: 'Estante (mostra as estatuetas)', p: 900, s: 'estante' },
+    { id: 'lareira', n: 'Lareira', p: 1500, s: 'lareira' }, { id: 'planta', n: 'Vaso de planta', p: 150, s: 'planta' },
+    { id: 'quadro', n: 'Quadro da vila', p: 600, s: 'quadro' }, { id: 'quadro2', n: 'Quadro do Dragão', p: 3500, s: 'quadro' },
+    { id: 'bau', n: 'Baú de carvalho', p: 450, s: 'bau' }, { id: 'lustre', n: 'Lustre de velas', p: 1200, s: 'lustre' },
+    { id: 'aquario', n: 'Aquário', p: 2800, s: 'aquario' }, { id: 'armadura', n: 'Armadura de exibição', p: 4000, s: 'armadura' },
+    { id: 'estandarte', n: 'Estandarte de Alvorada', p: 800, s: 'estandarte' }, { id: 'trono', n: 'Trono dourado', p: 12000, s: 'trono' }
+  ];
+  function furnOn(slot) { var id = H.furn['@' + slot]; return id && H.furn[id] ? id : ''; }
+  function drawRoom(cv2) {
+    var q = cv2.getContext('2d'), W = 200, Hh = 120, t = time;
+    function R(c, x, y, w, h) { q.fillStyle = c; q.fillRect(x, y, w, h); }
+    q.imageSmoothingEnabled = false;
+    /* parede e chão */
+    R('#6a4a7a', 0, 0, W, 54); for (var i = 0; i < W; i += 10) R('rgba(0,0,0,.08)', i, 0, 1, 54); R('#3a2a4a', 0, 52, W, 3);
+    R('#8a5a2b', 0, 55, W, Hh - 55); for (var j = 58; j < Hh; j += 7) R('#6b4423', 0, j, W, 1); for (i = 0; i < W; i += 24) R('#6b4423', i + ((Math.floor(i / 24) % 2) * 12), 55, 1, Hh - 55);
+    /* janela com céu */
+    R('#3a2410', 84, 10, 32, 26); R('#7ec8ff', 86, 12, 28, 22); R('#d6f0ff', 86, 26, 28, 8); R('#fff6a0', 104, 15, 5, 5); R('#3a2410', 99, 12, 2, 22); R('#3a2410', 86, 22, 28, 2); R('#5a3a1c', 82, 36, 36, 3);
+    var f;
+    if ((f = furnOn('chao'))) { var tc = f === 'tapete2' ? ['#a42626', '#ffd36a'] : ['#3a6a9a', '#c9d2f7']; R(tc[0], 62, 84, 76, 26); R(tc[1], 64, 86, 72, 1); R(tc[1], 64, 107, 72, 1); R(tc[1], 64, 86, 1, 22); R(tc[1], 135, 86, 1, 22); if (f === 'tapete2') R('#ffd36a', 96, 94, 8, 8); }
+    if ((f = furnOn('quadro'))) { R('#c8a04a', 30, 14, 26, 20); if (f === 'quadro2') { R('#2a1030', 32, 16, 22, 16); R('#d8402a', 38, 20, 10, 6); R('#d8402a', 36, 18, 3, 3); R('#d8402a', 47, 18, 3, 3); R('#ffd36a', 40, 22, 2, 1); R('#ffd36a', 44, 22, 2, 1); } else { R('#7ec8ff', 32, 16, 22, 10); R('#4f8a3c', 32, 26, 22, 6); R('#c0392b', 39, 22, 8, 6); R('#8a3a2a', 38, 20, 10, 2); } }
+    if ((f = furnOn('estandarte'))) { R('#5a3a1c', 128, 6, 20, 2); R('#2b46a6', 130, 8, 16, 26); R('#2b46a6', 130, 34, 7, 4); R('#2b46a6', 139, 34, 7, 4); R('#ffd36a', 135, 14, 6, 6); R('#ffd36a', 137, 12, 2, 10); }
+    if (furnOn('lustre')) { R('#3a2410', 99, 0, 2, 6); R('#c8a04a', 90, 6, 20, 2); for (i = 0; i < 4; i++) { R('#fff6c0', 91 + i * 6, 3, 2, 3); q.globalAlpha = 0.6 + 0.4 * Math.sin(t * 8 + i); R('#ffb04a', 91 + i * 6, 1, 2, 2); q.globalAlpha = 1; } }
+    if (furnOn('lareira')) { R('#7a7a8a', 156, 24, 36, 36); R('#5a5a6a', 156, 24, 36, 4); R('#1a1010', 162, 36, 24, 24); for (i = 0; i < 5; i++) { var hh = 6 + Math.round(4 * Math.abs(Math.sin(t * 7 + i * 1.7))); R(i % 2 ? '#ffb04a' : '#ff6a2a', 165 + i * 4, 58 - hh, 3, hh); } R('#5a3416', 164, 56, 20, 3); }
+    if ((f = furnOn('cama'))) { if (f === 'cama2') { R('#5a3416', 6, 40, 3, 40); R('#5a3416', 49, 40, 3, 40); R('#a42626', 6, 38, 46, 6); R('#a42626', 6, 44, 3, 22); R('#a42626', 49, 44, 3, 22); R('#efe2c4', 10, 62, 38, 8); R('#7a2a4a', 10, 68, 38, 12); R('#ffd36a', 10, 68, 38, 1); } else { R('#c8a04a', 8, 66, 40, 6); R('#efe2c4', 10, 62, 14, 6); R('#4a7a3a', 22, 64, 26, 10); R('#5a3416', 8, 72, 40, 6); } }
+    if (furnOn('estante')) {
+      R('#5a3416', 58, 14, 22, 44); R('#3a2410', 60, 16, 18, 40); for (i = 0; i < 3; i++) R('#7a4a24', 60, 28 + i * 13, 18, 2);
+      var ks = Object.keys(H.est).filter(function (k) { return ENEMIES[k] && SPR[ENEMIES[k].spr]; }).slice(0, 9);
+      ks.forEach(function (k, n) { var s = SPR[ENEMIES[k].spr], sx = 61 + (n % 3) * 6, sy = 16 + Math.floor(n / 3) * 13, ww = 5, hh = Math.min(11, Math.round(5 * s.height / s.width)); R('#ffd36a', sx, sy + 11, ww, 1); q.drawImage(s, sx, sy + 11 - hh, ww, hh); });
+    }
+    if (furnOn('mesa')) { R('#7a4a24', 78, 70, 34, 4); R('#5a3416', 80, 74, 3, 12); R('#5a3416', 107, 74, 3, 12); R('#efe2c4', 88, 66, 6, 4); R('#c0392b', 98, 67, 4, 3); R('#7a4a24', 116, 78, 12, 3); R('#5a3416', 117, 81, 2, 6); R('#5a3416', 125, 81, 2, 6); }
+    if (furnOn('bau')) { R('#6b4423', 54, 74, 18, 12); R('#8a5a2b', 54, 72, 18, 4); R('#ffd36a', 61, 78, 4, 3); R('#3a2410', 54, 80, 18, 1); }
+    if (furnOn('aquario')) { R('#3a2410', 8, 110, 32, 4); R('#bfe8f0', 8, 90, 32, 20); R('#4a9ad8', 9, 96, 30, 13); var fx2 = 10 + Math.round((Math.sin(t * 1.3) + 1) * 12); R('#ff8a3a', fx2, 100, 4, 3); R('#ffd36a', 26 - Math.round((Math.sin(t) + 1) * 7), 104, 3, 2); R('#4fb344', 12, 102, 2, 7); R('#4fb344', 34, 100, 2, 9); }
+    if (furnOn('armadura')) { R('#3a2410', 132, 96, 14, 3); R('#8f96a2', 135, 66, 8, 8); R('#cdd3dc', 136, 67, 6, 2); R('#1a1a24', 137, 70, 4, 1); R('#8f96a2', 133, 74, 12, 12); R('#cdd3dc', 134, 75, 4, 6); R('#555c68', 135, 86, 3, 10); R('#555c68', 140, 86, 3, 10); R('#c8ccd8', 146, 62, 1, 26); R('#8a8fa0', 144, 84, 5, 1); }
+    if (furnOn('planta')) { R('#a0522d', 190, 98, 8, 8); R('#4fb344', 189, 88, 3, 10); R('#3f9a34', 194, 86, 3, 12); R('#6ad04a', 191, 84, 4, 5); }
+    if (furnOn('trono')) { R('#c8a04a', 160, 92, 22, 4); R('#ffd36a', 162, 78, 18, 16); R('#a42626', 165, 82, 12, 10); R('#ffd36a', 160, 72, 4, 24); R('#ffd36a', 178, 72, 4, 24); R('#ff4f9b', 170, 74, 2, 2); R('#c8a04a', 160, 104, 4, 8); R('#c8a04a', 178, 104, 4, 8); R('#ffd36a', 160, 96, 22, 8); }
+    /* o herói em casa */
+    var og = g; g = q; drawChar(92, 94, 'down', heroPal(), 0, false, H.aLv); g = og;
+  }
+
+  /* --- painel do menu --- */
+  var CTAB = 'est';
+  function colPanel(box) {
+    colInit();
+    xe('h2', '', 'Coleção', box);
+    var tb = xe('div', 'navrow', null, box);
+    [['est', 'Estatuetas'], ['alb', 'Álbum de cartas'], ['casa', 'Minha casa']].forEach(function (t) { pbtn(tb, t[1], CTAB === t[0] ? 'btn' : 'btn ghost', function () { CTAB = t[0]; drawPanel(); }); });
+    var keys = Object.keys(ENEMIES);
+    if (CTAB === 'est') {
+      var n = keys.filter(function (k) { return H.est[k]; }).length;
+      xe('p', 'note', n + ' de ' + keys.length + ' estatuetas. Vença um monstro 10 vezes (ou um chefe uma vez) para a miniatura dele aparecer à venda na aba Coleção das lojas.', box);
+      var gr = xe('div', 'bgrid colg', null, box);
+      keys.forEach(function (k) {
+        var e = ENEMIES[k], own = !!H.est[k], c = xe('div', 'bc est' + (own ? ' own' : ' un'), null, gr);
+        var im = xe('img', '', null, c); im.alt = own ? 'Estatueta: ' + e.n : 'Estatueta que falta'; im.src = bImg(e.spr, own);
+        xe('b', '', own ? e.n : '???', c); xe('small', '', own ? (e.boss ? 'chefe' : 'monstro') : (H.kc[k] || 0) >= estNeed(k) ? 'à venda nas lojas' : 'vencidos: ' + Math.min(H.kc[k] || 0, estNeed(k)) + '/' + estNeed(k), c);
+      });
+    } else if (CTAB === 'alb') {
+      var cn = cardCount();
+      xe('p', 'note', cn + ' de ' + keys.length + ' cartas. Elas caem das batalhas: 5% dos monstros e 30% dos chefes. Prêmios com 10, 25, 50 e o álbum completo.', box);
+      var gr2 = xe('div', 'bgrid colg', null, box);
+      keys.forEach(function (k) {
+        var e = ENEMIES[k], qn = H.cards[k] || 0, rr = cardRar(k), c = xe('div', 'bc card r' + rr + (qn ? ' own' : ' un'), null, gr2);
+        c.style.setProperty('--rc', RARC[rr]);
+        var im = xe('img', '', null, c); im.alt = qn ? 'Carta: ' + e.n : 'Carta que falta'; im.src = bImg(e.spr, !!qn);
+        xe('b', '', qn ? e.n : '???', c); xe('small', '', RARN[rr] + (qn > 1 ? ' · x' + qn : ''), c);
+      });
+    } else {
+      if (!H.furn.key) { xe('p', 'note', 'Você ainda não tem casa. Compre a Chave da casa na aba Coleção de qualquer loja e decore com móveis.', box); pclose(box); return; }
+      xe('p', 'note', 'Sua casa em Alvorada. Os móveis comprados nas lojas aparecem aqui; a estante mostra suas estatuetas.', box);
+      var c3 = xe('canvas', 'room', null, box); c3.width = 200; c3.height = 120; c3.setAttribute('role', 'img'); c3.setAttribute('aria-label', 'Sua casa decorada');
+      drawRoom(c3); var iv = setInterval(function () { if (!c3.isConnected) { clearInterval(iv); return; } drawRoom(c3); }, 120);
+      var own = FURN.filter(function (f) { return H.furn[f.id]; });
+      if (own.length) {
+        xe('p', 'note', 'Toque num móvel para colocar ou guardar:', box); var fr = xe('div', 'navrow wrap', null, box);
+        own.forEach(function (f) { var on = H.furn['@' + f.s] === f.id; pbtn(fr, (on ? '★ ' : '') + f.n, on ? 'btn' : 'btn ghost', function () { H.furn['@' + f.s] = on ? '' : f.id; drawPanel(); }); });
+      }
+    }
+    pclose(box);
+  }
+  XPAN.colec = colPanel; XWIDE.colec = 1;
+
+  /* --- loja: aba Coleção --- */
+  function colecShop(row, sec) {
+    colInit();
+    sec('Casa', H.furn.key ? 'decore a sua casa (Menu > Coleção > Minha casa)' : 'compre a chave e ganhe uma casa em Alvorada');
+    if (!H.furn.key) row('Chave da casa', 'uma casa só sua, para decorar', '1500 G', function () { if (H.gold < 1500) { SFX.no(); toast('Ouro insuficiente'); return; } H.gold -= 1500; H.furn.key = 1; SFX.buy(); toast('A casa é sua! Veja em Menu > Coleção.'); renderShop(); }).dataset.k = 'casa';
+    else FURN.forEach(function (f) {
+      var own = !!H.furn[f.id];
+      row(f.n, own ? 'é seu' : 'móvel', own ? '—' : f.p + ' G', function () {
+        if (own) return; if (H.gold < f.p) { SFX.no(); toast('Ouro insuficiente'); return; }
+        H.gold -= f.p; H.furn[f.id] = 1; H.furn['@' + f.s] = f.id; SFX.buy(); toast('Novo móvel: ' + f.n); renderShop();
+      }, own).dataset.k = 'f' + f.id;
+    });
+    var av = Object.keys(ENEMIES).filter(function (k) { return !H.est[k] && (H.kc[k] || 0) >= estNeed(k); });
+    sec('Estatuetas', av.length ? 'miniaturas dos monstros que você já venceu bastante' : 'vença um monstro 10 vezes (ou um chefe) para liberar a miniatura');
+    av.forEach(function (k) {
+      var e = ENEMIES[k], pr = estPrice(k);
+      var b = row('Estatueta: ' + e.n, e.boss ? 'chefe' : 'monstro', pr + ' G', function () { if (H.gold < pr) { SFX.no(); toast('Ouro insuficiente'); return; } H.gold -= pr; H.est[k] = 1; SFX.buy(); toast('Estatueta nova: ' + e.n); renderShop(); });
+      b.dataset.k = 'e' + k; var im = document.createElement('img'); im.className = 'wico'; im.alt = ''; im.src = bImg(e.spr, true); b.classList.add('hasico'); b.insertBefore(im, b.firstChild);
+    });
+  }
+  /* ================= v5 · 5 SLOTS DE SAVE (aparelho e nuvem) ================= */
+  /* slot 1 continua na chave antiga (ninguém perde o save); slots 2 a 5 em "<chave>-s2" ... "-s5" */
+  var SAVE_BASE = SAVE_KEY, NSLOT = 5, SLOT = Math.max(1, Math.min(NSLOT, +load('cr-slot:' + SAVE_BASE, 1) || 1));
+  function slotKey(n) { return n > 1 ? SAVE_BASE + '-s' + n : SAVE_BASE; }
+  SAVE_KEY = slotKey(SLOT);
+  function slotData(n) { var d = load(slotKey(n), null); return d && d.H ? d : null; }
+  function slotMine(d) { return !!(d && d.F && (!ACCT || !d.F.own || d.F.own === ACCT.e)); }
+  function setSlot(n) {
+    if (n === SLOT) return;
+    if (CS.dirty && ACCT) cloudFlush();
+    SLOT = n; SAVE_KEY = slotKey(n); store('cr-slot:' + SAVE_BASE, n); CS.dirty = false; CS.at = 0; CS.st = '';
+  }
+  function slotLine(d) {
+    if (!d) return 'vazio';
+    var h = d.H, m = d.U && MAPS[d.U.map];
+    return h.name + ' · ' + (CLS[h.cls] ? CLS[h.cls].n : '') + ' · nível ' + h.lvl + (m ? ' · ' + m.name : '') + (h.time ? ' · ' + fmtTime(h.time) : '') + (d.F && d.F.ended2 ? ' · zerado' : '');
+  }
+  function slotWhen(d) { return d && d.F && d.F.sv ? 'salvo em ' + new Date(d.F.sv).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; }
+  function packKey(k) { var s = localStorage.getItem(k) || ''; if (!s) return Promise.resolve(''); if (window.CompressionStream) return zipS(new TextEncoder().encode(s)).then(function (u) { return 'CRA2.' + b64(u); }); return Promise.resolve('CRA1.' + btoa(unescape(encodeURIComponent(s)))); }
+  function pushSlot(n) {
+    if (!ACCT || !API || !CS.v2) return Promise.resolve(false);
+    var d = slotData(n); if (!d) return Promise.resolve(false);
+    return packKey(slotKey(n)).then(function (code) {
+      if (!code) return false;
+      return api('save', { t: ACCT.t, sl: n, s: code, lv: d.H.lvl, mp: d.U && MAPS[d.U.map] ? MAPS[d.U.map].name : '', at: d.F.sv || Date.now() }).then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+  /* compara cada slot do aparelho com a nuvem: o mais novo vence */
+  function syncOthers(sls) {
+    if (!ACCT || !sls) return;
+    var C = {}; sls.forEach(function (x) { C[x.sl] = x; });
+    var chain = Promise.resolve();
+    for (var n = 1; n <= NSLOT; n++) (function (n) {
+      if (n === SLOT) return;
+      var c = C[n], d = slotData(n), mine = slotMine(d);
+      if (d && !mine && !c) { try { localStorage.removeItem(slotKey(n)); } catch (e) { } return; }
+      if (c && c.at && (!d || !mine || (d.F.sv || 0) < c.at)) chain = chain.then(function () {
+        return api('load', { t: ACCT.t, sl: n }).then(function (j) { if (!j.s || j.sl !== n) return; return unpackSave(j.s).then(function (dd) { dd.F.own = ACCT.e; store(slotKey(n), dd); if (scene === 'title') buildTitle(); }); }).catch(function () { });
+      });
+      else if (d && mine && (!c || (d.F.sv || 0) > (c.at || 0))) chain = chain.then(function () { return pushSlot(n); });
+    })(n);
+  }
+  acctBoot = function () {
+    if (!ACCT || !API) return;
+    api('load', { t: ACCT.t, sl: SLOT }).then(function (j) {
+      if (j.n && j.n !== ACCT.n) { ACCT.n = j.n; ACCT.news = j.nw; store('cr-acc', ACCT); if (scene === 'capa') capaRender(); }
+      if (j.v >= 2) CS.v2 = true;
+      if (SLOT > 1 && !CS.v2) return;
+      var loc = localSave();
+      if (j.s && (!loc || !loc.F || !slotMine(loc) || (loc.F.sv || 0) < (j.at || 0))) unpackSave(j.s).then(function (d) { if (H) return; d.F.own = ACCT.e; store(SAVE_KEY, d); if (scene === 'title') buildTitle(); });
+      else if (loc && loc.F && slotMine(loc) && (!j.s || (loc.F.sv || 0) > (j.at || 0))) { CS.dirty = true; cloudFlush(); }
+      if (j.sls) setTimeout(function () { syncOthers(j.sls); }, 800);
+    }).catch(function (e) { if (e.code === 'auth') acctLost(); });
+  };
+  var acctAfterOld = acctAfter;
+  acctAfter = function (j) {
+    function go() { acctAfterOld(j); if (j.sls) setTimeout(function () { syncOthers(j.sls); }, 1500); }
+    if (j.v >= 2) { CS.v2 = true; if (SLOT !== 1) { api('load', { t: j.t, sl: SLOT }).then(function (k) { j.s = k.s; j.at = k.at; j.lv = k.lv; j.mp = k.mp; go(); }, function () { j.s = ''; go(); }); return; } }
+    else if (SLOT !== 1) j.s = '';
+    go();
+  };
+  function slotRemove(n) {
+    try { localStorage.removeItem(slotKey(n)); } catch (e) { }
+    if (ACCT && API && CS.v2) api('apaga', { t: ACCT.t, sl: n }).catch(function () { });
+  }
+
+  /* --- tela de título: escolher o slot --- */
+  var titleXOld = titleX;
+  titleX = function () {
+    titleXOld();
+    var nb = $('newBtn'), row = $('slotRow');
+    if (!row) { row = document.createElement('div'); row.id = 'slotRow'; nb.parentNode.insertBefore(row, nb); }
+    row.innerHTML = ''; row.hidden = VISIT; if (VISIT) return;
+    var head = xe('div', 'slothead', null, row); xe('span', '', 'Save', head);
+    var chips = xe('div', 'slotchips', null, row); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Escolha um dos 5 saves');
+    for (var n = 1; n <= NSLOT; n++) (function (n) {
+      var d = slotData(n), b = xe('button', 'slotc' + (d ? ' has' : ''), null, chips); b.type = 'button';
+      xe('b', '', String(n), b); xe('small', '', d ? 'nv ' + d.H.lvl : 'vazio', b);
+      b.setAttribute('aria-pressed', n === SLOT ? 'true' : 'false'); b.setAttribute('aria-label', 'Save ' + n + ': ' + slotLine(d));
+      b.addEventListener('click', function () { SFX.cur(); setSlot(n); buildTitle(); var nb2 = $('slotRow').querySelectorAll('.slotc')[n - 1]; if (nb2) nb2.focus({ preventScroll: true }); });
+    })(n);
+    var d0 = slotData(SLOT), info = xe('p', 'note slotinfo', null, row);
+    xe('b', '', 'Save ' + SLOT + ': ', info); info.appendChild(document.createTextNode(slotLine(d0) + (d0 ? ' · ' + slotWhen(d0) : ' · comece uma aventura nova aqui')));
+    if (d0) { var del = xe('button', 'slotdel', 'Apagar este save', row); del.type = 'button'; del.addEventListener('click', function () { if (!window.confirm('Apagar o save ' + SLOT + ' (' + slotLine(d0) + ')? Isso não dá para desfazer.')) return; slotRemove(SLOT); SFX.no(); buildTitle(); }); }
+    nb.textContent = d0 ? 'Nova aventura no save ' + SLOT : 'Começar aventura';
+  };
+  var beginGameOld = beginGame;
+  beginGame = function (isNew) {
+    if (isNew && !VISIT) { var d = slotData(SLOT); if (d && !window.confirm('O save ' + SLOT + ' já tem um jogo (' + slotLine(d) + '). Começar uma aventura nova vai apagar esse jogo. Continuar?')) return; }
+    beginGameOld(isNew);
+  };
+
+  /* --- menu: painel de saves durante o jogo --- */
+  function slotPanel(box) {
+    xe('h2', '', 'Saves', box);
+    xe('p', 'note', 'Você tem 5 saves. O jogo de agora está no save ' + SLOT + '.' + (ACCT ? (CS.v2 ? ' Todos ficam guardados na sua conta.' : ' Por enquanto só o save 1 vai para a sua conta; os outros ficam neste aparelho.') : ''), box);
+    for (var n = 1; n <= NSLOT; n++) (function (n) {
+      var cur = n === SLOT, d = cur ? null : slotData(n), w = xe('div', 'slotbox' + (cur ? ' cur' : ''), null, box);
+      var t = xe('div', 'slott', null, w); xe('b', '', 'Save ' + n + (cur ? ' · em uso' : ''), t);
+      xe('div', 'note', cur ? slotLine({ H: H, F: F, U: U }) : slotLine(d) + (d ? ' · ' + slotWhen(d) : ''), t);
+      if (cur) return;
+      var a = xe('div', 'slota', null, w);
+      if (d) pbtn(a, 'Jogar este', 'btn', function () {
+        saveGame(); setSlot(n); $('xP').hidden = true; $('menuP').hidden = true; scene = 'title'; beginGameOld(false);
+      });
+      pbtn(a, d ? 'Gravar o de agora aqui' : 'Copiar o de agora para cá', 'btn ghost', function () {
+        if (d && !window.confirm('Gravar o jogo de agora no save ' + n + '? O jogo que está lá (' + slotLine(d) + ') será substituído.')) return;
+        saveGame(); try { localStorage.setItem(slotKey(n), localStorage.getItem(SAVE_KEY)); } catch (e) { toast('Não deu para gravar neste navegador'); return; }
+        pushSlot(n); toast('Jogo copiado para o save ' + n); drawPanel();
+      });
+      if (d) pbtn(a, 'Apagar', 'btn ghost', function () { if (!window.confirm('Apagar o save ' + n + ' (' + slotLine(d) + ')? Isso não dá para desfazer.')) return; slotRemove(n); drawPanel(); });
+    })(n);
+    pclose(box);
+  }
+  XPAN.slots = slotPanel;
+  if (scene === 'title') buildTitle();
+  /* ================= v5 · PRIVACIDADE E DADOS ================= */
+  var PV = { j: null, busy: false, err: '' };
+  function privPanel(box) {
+    xe('h2', '', 'Privacidade e dados', box);
+    xe('h3', 'pvh', 'O que fica neste aparelho', box);
+    xe('p', 'note', 'Seus saves (até 5), as preferências (som, visual, fontes, minimapa) e, se você entrou numa conta, seu nome, e-mail e uma chave de acesso. Nada disso sai do aparelho sozinho.', box);
+    xe('h3', 'pvh', 'O que vai para a planilha do jogo', box);
+    if (ACCT) xe('p', 'note', 'Com a conta: e-mail, nome, se quer novidades, quando criou a conta e o último acesso, nível e lugar do último save, quando zerou e os títulos, os seus saves e os feedbacks que você mandar. A planilha fica na conta Google do Breno, criador do jogo.', box);
+    else xe('p', 'note', VISIT ? 'Como visitante, nada vai para a planilha. Só se você mandar um feedback: a nota, a mensagem e, se quiser, o e-mail.' : 'Sem conta, nada vai para a planilha. Só se você mandar um feedback: a nota, a mensagem e, se quiser, o e-mail.', box);
+    xe('p', 'note', 'O jogo não tem anúncios nem rastreadores e não vende ou repassa seus dados. As letras do jogo vêm do Google Fonts.', box);
+    var er = xe('p', 'note aerr', PV.err || '', box); er.setAttribute('role', 'alert'); PV.err = '';
+    if (ACCT) {
+      xe('h3', 'pvh', 'Suas escolhas', box);
+      var nb = pbtn(box, 'E-mails de novidades: ' + (ACCT.news ? 'sim' : 'não'), 'btn ghost', function () {
+        var v = !ACCT.news; nb.disabled = true;
+        api('news', { t: ACCT.t, v: v ? 1 : 0 }).then(function () { ACCT.news = v; store('cr-acc', ACCT); drawPanel(); }, function (e) { nb.disabled = false; er.textContent = aerr(e); if (e.code === 'auth') acctLost(); });
+      });
+      var mf = load('cr-mlfim', true);
+      pbtn(box, 'E-mail de parabéns ao zerar: ' + (mf ? 'sim' : 'não'), 'btn ghost', function () { store('cr-mlfim', !mf); drawPanel(); });
+    }
+    xe('h3', 'pvh', 'Seus dados', box);
+    if (PV.j) {
+      var c = PV.j.conta || {}, g2 = xe('div', 'grid2', null, box);
+      [['E-mail', c.email], ['Nome', c.nome], ['Novidades', c.novidades], ['Conta criada', pvDate(c.criadoEm)], ['Último acesso', pvDate(c.ultimoAcesso)], ['Nível e lugar', (c.nivel || '-') + (c.onde ? ', ' + c.onde : '')], ['Zerou', c.zerouEm ? pvDate(c.zerouEm) : 'ainda não'], ['Títulos', c.titulos || '-'], ['Saves na nuvem', String((PV.j.saves || []).length)], ['Feedbacks enviados', String((PV.j.feedbacks || []).length)]].forEach(function (p) { xe('span', '', p[0], g2); xe('span', '', p[1] || '-', g2); });
+    }
+    if (ACCT && !PV.j) {
+      var vb = pbtn(box, 'Ver o que a planilha guarda', 'btn ghost', function () {
+        if (PV.busy) return; PV.busy = true; vb.disabled = true; vb.textContent = 'Buscando...';
+        api('dados', { t: ACCT.t }).then(function (j) { PV.busy = false; PV.j = j; drawPanel(); }, function (e) { PV.busy = false; PV.err = e.code === 'x' ? 'O servidor do jogo ainda não tem essa função. Ela chega quando o Breno atualizar a planilha.' : aerr(e); if (e.code === 'auth') acctLost(); drawPanel(); });
+      });
+    }
+    pbtn(box, 'Baixar meus dados (arquivo)', 'btn', function () { pvDownload(); });
+    pclose(box);
+  }
+  function pvDate(v) { if (!v) return ''; var d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function pvDownload() {
+    if (H && !VISIT) saveGame();
+    var out = { jogo: 'Crônicas de Alvorada', geradoEm: new Date().toISOString(), aparelho: { conta: ACCT ? { nome: ACCT.n, email: ACCT.e, novidades: !!ACCT.news } : null, saves: [], preferencias: {} } };
+    for (var n = 1; n <= NSLOT; n++) { var d = slotData(n); out.aparelho.saves.push({ slot: n, resumo: slotLine(d), dados: d }); }
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i); if (!/^cr-/.test(k) || k === 'cr-acc' || k.indexOf(SAVE_BASE) === 0 || /^cr-save/.test(k)) continue;
+        var v = localStorage.getItem(k); try { v = JSON.parse(v); } catch (e) { } out.aparelho.preferencias[k] = v;
+      }
+    } catch (e) { }
+    function save(o) {
+      var blob = new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'meus-dados-cronicas-de-alvorada.json'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('Arquivo com seus dados baixado');
+    }
+    if (!ACCT) { save(out); return; }
+    api('dados', { t: ACCT.t }).then(function (j) { delete j.ok; delete j.v; out.planilha = j; PV.j = j; save(out); }, function () { out.planilha = 'não deu para buscar agora (sem internet ou servidor ainda sem essa função)'; save(out); });
+  }
+  XPAN.priv = privPanel;
 
   /* ================= ENTRADA ================= */
   var DIRS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
