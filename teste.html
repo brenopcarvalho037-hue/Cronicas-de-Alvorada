@@ -320,14 +320,16 @@
   .mbtns .btn:first-child { grid-column: 1 / -1; }
   @container (max-width: 36em) { .mcols { grid-template-columns: 1fr; } }
   /* v4: tela inicial na horizontal */
-  #title .win.twin { max-width: 60em; container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2em; grid-template-areas: "h h" "s s" "c c" "n d" "b b" "a a" "cr cr"; }
-  .twin #titleH { grid-area: h; } .twin .sub { grid-area: s; margin-bottom: .6em; } .twin label.field { grid-area: n; align-self: start; }
+  #title .win.twin { max-width: 60em; container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2em; grid-template-areas: "h h" "s s" "c c" "n d" "x d" "b b" "a a" "cr cr"; }
+  .twin #titleH { grid-area: h; } .twin .sub { grid-area: s; margin-bottom: .6em; } .twin label.field { grid-area: n; align-self: start; } .twin #sxRow { grid-area: x; align-self: start; margin: .15em 0 .5em; }
   .twin #classes { grid-area: c; grid-template-columns: repeat(3, 1fr); margin-bottom: .55em; } .twin #diffRow { grid-area: d; align-self: start; }
   .twin #tBtns { grid-area: b; display: flex; flex-wrap: wrap; gap: 0 .5em; } .twin #tBtns .btn { flex: 1 1 9em; width: auto; }
   .twin #titleAcc { grid-area: a; display: flex; flex-wrap: wrap; gap: 0 .5em; align-items: center; } .twin #titleAcc .note { flex: 1 1 100%; margin: .5em 0 0; }
   .twin #titleAcc .btn { flex: 1 1 12em; width: auto; } .twin .tcred { grid-area: cr; }
   #diffRow .swrow { flex-wrap: nowrap; } #diffRow .sw.t.dif { flex: 1; min-width: 0; }
-  @container (max-width: 34em) { #title .win.twin { grid-template-columns: 1fr; grid-template-areas: "h" "s" "n" "c" "d" "b" "a" "cr"; } .twin #classes { grid-template-columns: 1fr; } }
+  @container (max-width: 34em) { #title .win.twin { grid-template-columns: 1fr; grid-template-areas: "h" "s" "n" "x" "c" "d" "b" "a" "cr"; } .twin #classes { grid-template-columns: 1fr; } }
+  /* a janela não consegue medir a si mesma: no celular em pé, uma coluna só (nada corta na direita) */
+  @media (max-width: 34em) { #title .win.twin { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "s" "n" "x" "c" "d" "b" "a" "cr"; } .twin #classes { grid-template-columns: minmax(0, 1fr); } }
   .wmap { image-rendering: auto; }
   .mcol .mgrid .btn, .mbtns .btn { min-height: 2.05em; padding: .35em .6em; margin-top: .28em; font-size: .94em; }
   .mbtns .btn:first-child { grid-column: auto; }
@@ -2570,7 +2572,7 @@
     if (U.map === 'caverna' && !F.boss && U.y <= 4 && U.x >= 9 && U.x <= 12) { if (H.lvl < GOSMA_LV) { bossStop('Rei Gosma', GOSMA_LV); return; } bossTrigger(); return; }
     for (var bi = 0; bi < BOSSES.length; bi++) { var bb = BOSSES[bi]; if (bb.map === U.map && !F[bb.f] && U.x >= bb.tr[0] && U.x <= bb.tr[1] && U.y >= bb.tr[2] && U.y <= bb.tr[3]) { if (H.lvl < bb.lv) { bossStop(ENEMIES[bb.key].n, bb.lv); return; } held = []; scene = 'cut'; SFX.alert(); say(typeof bb.intro === 'function' ? bb.intro() : bb.intro, function () { startBattle(bb.key, true, bb); }); return; } }
     var enc = false;
-    if (m.enc) { enc = m.safe ? !m.safe(U.x, U.y) : m.t[U.y][U.x] === (m.encT || 13); }
+    if (m.enc) { enc = m.safe ? !m.safe(U.x, U.y) : m.t[U.y][U.x] === (m.encT != null ? m.encT : 13); }
     /* sem batalhas invisíveis: só os monstros que aparecem no mapa atacam */
   }
   function bossTrigger() {
@@ -2579,23 +2581,32 @@
   }
   function updateWorld(dt) {
     H.time += dt; var i, n, sp = 7.2;
+    var left = 0, OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
+    /* analógico/teclado para o lado oposto no meio do passo: volta na hora, sem esperar chegar */
+    if (U.moving && scene === 'world' && !trans && held.length && held[held.length - 1] === OPP[U.dir] && !U.path) {
+      var bv = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[U.dir]; U.x -= bv[0]; U.y -= bv[1]; U.dir = held[held.length - 1];
+    }
     if (U.moving) {
       var dx = U.x - U.rx, dy = U.y - U.ry, st = sp * dt;
       U.rx += clamp(dx, -st, st); U.ry += clamp(dy, -st, st); U.walkT += dt * 9;
-      if (Math.abs(U.x - U.rx) < 0.001 && Math.abs(U.y - U.ry) < 0.001) { U.rx = U.x; U.ry = U.y; U.moving = false; onArrive(); }
+      if (Math.abs(U.x - U.rx) < 0.001 && Math.abs(U.y - U.ry) < 0.001) { left = Math.max(0, st - Math.abs(dx) - Math.abs(dy)); U.rx = U.x; U.ry = U.y; U.moving = false; onArrive(); }
     }
     if (!U.moving && scene === 'world' && !trans && !held.length && U.path && U.path.length) xPathStep();
     if (!U.moving && scene === 'world' && !trans && held.length) {
       var d = held[held.length - 1], v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[d];
       U.dir = d;
       var nx = U.x + v[0], ny = U.y + v[1];
-      if (!blocked(U.map, nx, ny)) { U.x = nx; U.y = ny; U.moving = true; } else SFX.bump();
+      if (!blocked(U.map, nx, ny)) {
+        U.x = nx; U.y = ny; U.moving = true;
+        /* o resto do passo deste quadro já anda: sem a paradinha a cada quadrado */
+        if (left > 0) { U.rx += clamp(U.x - U.rx, -left, left); U.ry += clamp(U.y - U.ry, -left, left); }
+      } else SFX.bump();
     }
     updateNpcs(dt); updateRoam(dt);
   }
   /* ================= INIMIGOS ANDANDO PELO MAPA ================= */
   var ROAM = [], RESP = [];
-  function encTile(m, x, y) { return m.safe ? !m.safe(x, y) : m.t[y][x] === (m.encT || 13); }
+  function encTile(m, x, y) { return m.safe ? !m.safe(x, y) : m.t[y][x] === (m.encT != null ? m.encT : 13); }
   function rok(m, x, y, init) {
     if (x < 0 || y < 0 || x >= m.w || y >= m.h || SOLID[m.t[y][x]] || !encTile(m, x, y)) return false;
     if (m.id === 'caverna' && y <= 5) return false;
@@ -2611,8 +2622,14 @@
       if (!rok(m, x, y, true)) continue;
       if (U && U.map === id && Math.abs(U.x - x) + Math.abs(U.y - y) < 7) continue;
       if (m.exits.some(function (e) { return Math.abs(e.x - x) + Math.abs(e.y - y) < 4; })) continue;
-      ROAM.push({ map: id, key: pick(m.enc), x: x, y: y, rx: x, ry: y, hx: x, hy: y, dir: 'down', t: rnd(0.5, 2), mv: false, wt: 0, cool: 0, ch: 0 }); return;
+      ROAM.push({ map: id, key: questKey(m) || pick(m.enc), x: x, y: y, rx: x, ry: y, hx: x, hy: y, dir: 'down', t: rnd(0.5, 2), mv: false, wt: 0, cool: 0, ch: 0 }); return;
     }
+  }
+  /* monstro de missão de abate ativa aparece bem mais no mapa dele (metade das vezes) */
+  function questKey(m) {
+    if (typeof SQ === 'undefined' || !F || !F.q || Math.random() >= 0.5) return null;
+    var q = SQ.filter(function (q) { return q.type === 'kill' && F.q[q.k] === 1 && sqCur(q) < q.n && m.enc.indexOf(q.en) >= 0; })[0];
+    return q ? q.en : null;
   }
   function initRoam() {
     ROAM = []; RESP = [];
@@ -2731,9 +2748,40 @@
     if (pal.mn) manaFx(x + 8, y + 9, 8, 4, pal.mn, 4, 1);
   }
   function drawTile(m, id, px, py) {
+    if (GREC && (GREC.length || id === 3 || id === 24)) { GREC.push(['t', id === 24 ? 3 : id]); return; }
     if (id === 3) id = Math.floor(time * 2) % 2 ? 24 : 3;
     if (id === 9 || id === 10 || DECO[id]) { g.drawImage(AT, m.under * 16, 0, 16, 16, px, py, 16, 16); }
     g.drawImage(AT, id * 16, 0, 16, 16, px, py, 16, 16);
+  }
+  /* chão pronto por mapa: os quadrados parados ficam guardados numa imagem e, a cada quadro,
+     só a grama ao vento e a água são redesenhadas (no celular o chão era o que mais pesava) */
+  var GC = null, GREC = null;
+  function gSum(m) { var h = m.w * 31 + m.h, y, x, r; for (y = 0; y < m.h; y++) { r = m.t[y]; for (x = 0; x < m.w; x++) h = (h * 33 + r[x]) | 0; } return h; }
+  function groundCache(m) {
+    var mx = m.w * TS <= CW ? Math.ceil((CW - m.w * TS) / 2 / TS) + 2 : 2, my = m.h * TS <= CH ? Math.ceil((CH - m.h * TS) / 2 / TS) + 2 : 2, sum = gSum(m);
+    if (GC && GC.id === m.id && GC.m === m && GC.sum === sum && GC.cw === CW && GC.ch === CH && GC.T === m._hsT) return GC;
+    var W = m.w + mx * 2, Hh = m.h + my * 2, c = pxc(W * TS, Hh * TS), q = c.getContext('2d'), ops = new Array(W * Hh), g0 = g, wq0 = WQ.slice(), ft = fillT(m), x, y;
+    q.imageSmoothingEnabled = false; g = q; GREC = []; WQ.length = 0;
+    try {
+      for (y = -my; y < m.h + my; y++) for (x = -mx; x < m.w + mx; x++) {
+        GREC.length = 0; var px = (x + mx) * TS, py = (y + my) * TS;
+        if (x < 0 || y < 0 || x >= m.w || y >= m.h) { try { wOut(m, ft, x, y, px, py); } catch (e) { } } else wTile(m, m.t[y][x], x, y, px, py);
+        if (GREC.length || WQ.length) ops[(y + my) * W + (x + mx)] = { a: GREC.slice(), q: WQ.slice() };
+        WQ.length = 0;
+      }
+    } finally { g = g0; GREC = null; WQ.length = 0; Array.prototype.push.apply(WQ, wq0); }
+    GC = { id: m.id, m: m, sum: gSum(m), cw: CW, ch: CH, T: m._hsT, c: c, mx: mx, my: my, W: W, H: Hh, ops: ops }; return GC;
+  }
+  function drawGround(m, cx, cy, x0, y0) {
+    var C = groundCache(m), x, y, i, o, a, px, py, ix, iy;
+    g.drawImage(C.c, cx + C.mx * TS, cy + C.my * TS, CW, CH, 0, 0, CW, CH);
+    for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) {
+      ix = x + C.mx; iy = y + C.my; if (ix < 0 || iy < 0 || ix >= C.W || iy >= C.H) continue;
+      o = C.ops[iy * C.W + ix]; if (!o) continue;
+      px = x * TS - cx; py = y * TS - cy;
+      for (i = 0; i < o.a.length; i++) { a = o.a[i]; if (a[0] === 'g') grassFx(a[1], x, y, px, py); else if (a[0] === 'w') waterFx(a[1], a[2], x, y, px, py); else if (a[0] === 'p') puddle(px, py, x, y, a[1]); else if (a[0] === 'h') hole(px, py); else if (a[0] === 'n') { g.fillStyle = 'rgba(200,230,255,.75)'; g.fillRect(px + 3, py + 6, 10, 4); g.fillStyle = '#ffffff'; g.fillRect(px + 5, py + 6, 4, 1); } else drawTile(m, a[1], px, py); }
+      for (i = 0; i < o.q.length; i++) WQ.push(o.q[i]);
+    }
   }
   function drawWorld() {
     var m = MAPS[U.map]; pathFix(m);
@@ -2741,7 +2789,8 @@
     cx = Math.round(cx); cy = Math.round(cy); CAM.x = cx; CAM.y = cy;
     g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH);
     var x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS), x, y;
-    for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) { try { wOut(m, fillT(m), x, y, x * TS - cx, y * TS - cy); } catch (e) {} continue; } wTile(m, m.t[y][x], x, y, x * TS - cx, y * TS - cy); }
+    var gok = false; try { drawGround(m, cx, cy, x0, y0); gok = true; } catch (e) { GC = null; GREC = null; WQ.length = 0; }
+    if (!gok) for (y = y0; y <= y0 + VH + 1; y++) for (x = x0; x <= x0 + Math.ceil(VW) + 1; x++) { if (x < 0 || y < 0 || x >= m.w || y >= m.h) { try { wOut(m, fillT(m), x, y, x * TS - cx, y * TS - cy); } catch (e) {} continue; } wTile(m, m.t[y][x], x, y, x * TS - cx, y * TS - cy); }
     trailPush(); trailFx(cx, cy);
     var ents = [{ y: U.ry, p: true }]; xPetEnt(ents);
     NPCS.forEach(function (n) { if (n.map === U.map) ents.push({ y: n.ry, n: n }); }); ROAM.forEach(function (r) { if (r.map === U.map) ents.push({ y: r.ry, r: r }); });
@@ -3784,6 +3833,12 @@
     var m = MAPS[id]; if (!m || !m.enc) return;
     ROAM = ROAM.filter(function (r) { return r.map !== id; });
     var n = clamp(Math.round(m.w * m.h / 110), 3, 7), i; for (i = 0; i < n; i++) spawnOne(id);
+    /* garante ao menos 2 do monstro da missão ativa nesta área */
+    SQ.forEach(function (q) {
+      if (q.type !== 'kill' || !F.q || F.q[q.k] !== 1 || sqCur(q) >= q.n || m.enc.indexOf(q.en) < 0) return;
+      var mine = ROAM.filter(function (r) { return r.map === id; }), have = mine.filter(function (r) { return r.key === q.en; }).length;
+      mine.filter(function (r) { return r.key !== q.en; }).slice(0, Math.max(0, 2 - have)).forEach(function (r) { r.key = q.en; });
+    });
   }
 
 
@@ -3896,7 +3951,7 @@
     var h = hsh(x * 31 + 17, y * 19 + 23) % 100, s = null;
     if (b === 'areia') { s = h < 30 ? treeSpr(m, ft === 57 ? 57 : 33, x, y) : h < 48 ? dsp('ra' + (h % 3), function () { return rockSpr('areia', 50 + h % 3); }) : h < 52 ? dsp('bone', boneSpr) : null; }
     else if (b === 'neve') { s = h < 58 ? treeSpr(m, ft, x, y) : h < 72 ? dsp('rn' + (h % 3), function () { return rockSpr('neve', 50 + h % 3); }) : h < 78 ? dsp('bn' + (h % 2), function () { return bushSpr(TPAL.pinho, 60 + h % 2, true); }) : null;
-      if (!s && h < 84) { g.fillStyle = 'rgba(200,230,255,.75)'; g.fillRect(px + 3, py + 6, 10, 4); g.fillStyle = '#ffffff'; g.fillRect(px + 5, py + 6, 4, 1); } }
+      if (!s && h < 84 && GREC && GREC.length) GREC.push(['n']); else if (!s && h < 84) { g.fillStyle = 'rgba(200,230,255,.75)'; g.fillRect(px + 3, py + 6, 10, 4); g.fillStyle = '#ffffff'; g.fillRect(px + 5, py + 6, 4, 1); } }
     else if (b === 'morta') { s = h < 42 ? treeSpr(m, 35, x, y) : h < 66 ? dsp('rd' + (h % 3), function () { return rockSpr('escura', 50 + h % 3); }) : h < 70 ? dsp('bone', boneSpr) : null;
       if (!s && h < 78) hole(px, py); }
     else {
@@ -3908,11 +3963,12 @@
     if (s) WQ.push(x, y, s);
   }
   function puddle(px, py, x, y, swamp) {
+    if (GREC) { GREC.push(['p', swamp]); return; }
     g.fillStyle = swamp ? '#2a4a3a' : '#2a5a9a'; g.fillRect(px + 2, py + 6, 12, 6); g.fillRect(px + 4, py + 5, 8, 8);
     g.fillStyle = swamp ? '#3a6a4a' : '#4a86d0'; g.fillRect(px + 3, py + 7, 10, 4); g.fillRect(px + 5, py + 6, 6, 6);
     var t = (time * 0.8 + (x * 7 + y * 3) % 10 / 10) % 1; g.fillStyle = swamp ? 'rgba(160,220,170,.5)' : 'rgba(210,235,255,.75)'; g.fillRect(px + 4 + Math.round(t * 5), py + 8, 3, 1); g.fillRect(px + 6, py + 10, 2, 1);
   }
-  function hole(px, py) { g.fillStyle = '#4a3220'; g.fillRect(px + 3, py + 5, 10, 8); g.fillRect(px + 2, py + 6, 12, 6); g.fillStyle = '#1a0e08'; g.fillRect(px + 4, py + 6, 8, 6); g.fillRect(px + 3, py + 7, 10, 4); g.fillStyle = '#000'; g.fillRect(px + 5, py + 8, 6, 3); }
+  function hole(px, py) { if (GREC && GREC.length) { GREC.push(['h']); return; } g.fillStyle = '#4a3220'; g.fillRect(px + 3, py + 5, 10, 8); g.fillRect(px + 2, py + 6, 12, 6); g.fillStyle = '#1a0e08'; g.fillRect(px + 4, py + 6, 8, 6); g.fillRect(px + 3, py + 7, 10, 4); g.fillStyle = '#000'; g.fillRect(px + 5, py + 8, 6, 3); }
 
   /* ================= v4 · MORADORES: HOMENS, MULHERES, CRIANÇAS E IDOSOS, CADA UM COM SEU ESTILO ================= */
   /* g: m homem, f mulher, km menino, kf menina · ca: cabelo · ba: barba (1 bigode/curta, 2 cheia) · ro: roupa · ch: chapéu · x: extra */
@@ -4128,10 +4184,12 @@
   function windF(x, y) { var gs = 0.55 + 0.45 * Math.sin(time * 0.4 + x * 0.06 - y * 0.03), s = Math.sin(time * 1.6 - x * 0.42 - y * 0.18) * gs; return s > 0.38 ? 2 : s < -0.38 ? 0 : 1; }
   function grassFx(id, x, y, px, py) {
     var ti = GTY[id]; if (ti === undefined) return;
+    if (GREC) { GREC.push(['g', id]); return; }
     var v = hsh(x, y) % 3; g.drawImage(GBL, (v * 3 + windF(x, y)) * 16, ti * 16, 16, 16, px, py, 16, 16);
   }
   /* --- água: reflexos que deslizam devagar e um brilho de vez em quando --- */
   function waterFx(base, hi, x, y, px, py) {
+    if (GREC) { GREC.push(['w', base, hi]); return; }
     g.drawImage(AT, base * 16, 0, 16, 16, px, py, 16, 16);
     var h = hsh(x, y), i;
     for (i = 0; i < 2; i++) {
