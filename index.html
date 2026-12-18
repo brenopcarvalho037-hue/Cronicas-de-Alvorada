@@ -4707,7 +4707,7 @@
 
   /* ================= v3 · CONTA (CÓDIGO POR E-MAIL), VISITANTE, SAVE NA NUVEM E FEEDBACK ================= */
   /* o servidor é uma planilha Google do Breno com um script (Apps Script) publicado como app da web */
-  var API = 'https://script.google.com/macros/s/AKfycbxHB4y_GGjoc4NoNEAplaeJWY_JpUJFlvPnVhBiJwDDBelClyq3OLjLo_l3KX1iNL5Q/exec';
+  var API = 'https://script.google.com/macros/s/AKfycby6QYj_aHYYH0h-nTTVibYK7NXyidlPJZJr-trXNqfGvA-IhajFoW1XA03Y0o2JlguL/exec';
   (function () { var m = /[?&]api=([^&]+)/.exec(location.search); if (m && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = decodeURIComponent(m[1]); })();
   var ACCT = load('cr-acc', null), VISIT = false, CS = { dirty: false, timer: null, last: 0, busy: false, st: '', at: 0 };
   (function () { var md = ''; try { md = sessionStorage.getItem('cr-mode') || ''; } catch (e) { } if (!ACCT && md === 'v') VISIT = true; })();
